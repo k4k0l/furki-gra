@@ -1,0 +1,697 @@
+<meta charset="utf-8">
+<title>FURKI — v219</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: test-track sheet, as the driving demo — camera view (4:3) left, instruments and the rule sheet right; stacks on phones */
+:root {
+  --paper: #eef1ec; --sheet: #f8f9f6; --ink: #17201c; --muted: #5b6862; --rule: #d6ddd8;
+  --road: #d9ded9; --pave: #eceee8; --line: #f8f9f6; --roof: #8e9a93; --roof-edge: #5f6b65; --roof-top: #a3aea8; --plaza: #e4e8df;
+  --car: #2c4fc4; --carB: #6b7280; --carC: #8a8f7a; --carD: #0f766e; --bus: #c2791b; --booth: #2563eb;
+  --vel: #c2410c; --skid: #2a302d; --brake: #b42318; --blood: #8f1d1d; --ok: #1f7a4d;
+  --p1: #b45309; --p2: #7c3aed; --p3: #be185d; --p4: #0e7490; --p5: #4d7c0f; --p6: #1d4ed8;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121815; --sheet: #19211d; --ink: #e5ece7; --muted: #95a59d; --rule: #2a3530;
+  --road: #202925; --pave: #2b3530; --line: #4b5a53; --roof: #3e4a44; --roof-edge: #59675f; --roof-top: #4a5751; --plaza: #26302b;
+  --car: #8aa5ff; --carB: #b8bec8; --carC: #b9bea6; --carD: #2dd4bf; --bus: #f2a541; --booth: #60a5fa;
+  --vel: #fb923c; --skid: #c9d3cc; --brake: #f97066; --blood: #e05a5a; --ok: #4ade80;
+  --p1: #f59e0b; --p2: #a78bfa; --p3: #f472b6; --p4: #22d3ee; --p5: #a3e635; --p6: #93c5fd; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #121815; --sheet: #19211d; --ink: #e5ece7; --muted: #95a59d; --rule: #2a3530;
+  --road: #202925; --pave: #2b3530; --line: #4b5a53; --roof: #3e4a44; --roof-edge: #59675f; --roof-top: #4a5751; --plaza: #26302b;
+  --car: #8aa5ff; --carB: #b8bec8; --carC: #b9bea6; --carD: #2dd4bf; --bus: #f2a541; --booth: #60a5fa;
+  --vel: #fb923c; --skid: #c9d3cc; --brake: #f97066; --blood: #e05a5a; --ok: #4ade80;
+  --p1: #f59e0b; --p2: #a78bfa; --p3: #f472b6; --p4: #22d3ee; --p5: #a3e635; --p6: #93c5fd; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--body); }
+/* Z114/Z120: the start screen (view_title.js) and the game full screen; the sandbox's panel only on request (settings) */
+#title { position: fixed; inset: 0; z-index: 50; background: radial-gradient(ellipse at 50% 40%, rgba(46,24,10,0.55), rgba(8,5,3,0.92)); cursor: pointer; }
+#title canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#title::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 3px), radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55)); }
+body.titled, body.clean { overflow: hidden; background: #0b0806; }
+body.clean .wrap > header, body.clean aside, body.clean .toolbar, body.clean .stage > :not(.view) { display: none; }
+body.clean .view { position: fixed; inset: 0; margin: auto; width: min(100vw, calc(100vh * 4 / 3)); height: min(100vh, calc(100vw * 3 / 4)); aspect-ratio: auto;
+  border: 0; border-radius: 0; z-index: 10; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 6px; margin-bottom: 16px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(26px, 4vw, 38px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 70ch; color: var(--muted); }
+.lede a { color: var(--car); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+.stage { display: grid; gap: 10px; min-width: 0; }
+.view { position: relative; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+canvas#world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+canvas#world:focus-visible { box-shadow: inset 0 0 0 2px var(--car); }
+.badge { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+.chip { font: 500 11px/1 var(--mono); letter-spacing: .06em; padding: 5px 7px; border-radius: 4px; background: var(--sheet); color: var(--muted); border: 1px solid var(--rule); }
+.chip.on { color: var(--sheet); background: var(--ink); border-color: var(--ink); }
+.chip.brk.on { background: var(--brake); border-color: var(--brake); }
+.score { position: absolute; right: 10px; top: 10px; font: 700 20px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 9px; pointer-events: none; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--sheet); }
+.seg button { font: 500 13px var(--body); padding: 7px 12px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.seg button:focus-visible, .btn:focus-visible, .pad button:focus-visible { outline: 2px solid var(--car); outline-offset: 2px; }
+.btn { font: 500 13px var(--body); padding: 7px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.lbl { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink); }
+.pad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.pad button { font: 600 15px var(--body); padding: 16px 0; border-radius: 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad button.held { background: var(--ink); color: var(--sheet); }
+@media (hover: hover) and (pointer: fine) { .pad { display: none; } }
+aside { display: grid; gap: 14px; min-width: 0; }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; min-width: 0; }
+.panel h2 { font: 700 15px/1.2 var(--display); margin: 0; }
+.read { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font: 400 13px/1.6 var(--body); margin: 0; }
+.read dt { color: var(--muted); }
+.read dd { margin: 0; font: 500 13px/1.6 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font: 400 12.5px/1.45 var(--body); min-height: 9em; }
+.log li { display: grid; grid-template-columns: 4.2em 1fr; gap: 6px; }
+.log .c { font: 500 11.5px/1.6 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.log .k { font-weight: 600; }
+.keys { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+kbd { font: 500 11px var(--mono); padding: 1px 5px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; background: var(--paper); }
+.rules { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.rules th, .rules td { text-align: left; padding: 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.rules td.v { font: 500 12px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px; text-align: right; }
+.conf { display: inline-block; font: 500 10.5px/1 var(--mono); letter-spacing: .04em; padding: 3px 5px; border-radius: 3px; margin-top: 3px; border: 1px solid currentColor; }
+.conf.two { color: var(--ok); } .conf.one { color: var(--vel); } .conf.ass { color: var(--muted); }
+.note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.note b { color: var(--ink); font-weight: 600; }
+/* Z138: the scene card (js/scenes.js, ?scena=…) — bottom right, clear of the game's own labels (bottom left), over the start screen too; I hides it */
+#scena-card { position: fixed; right: 12px; bottom: 12px; z-index: 60; max-width: min(560px, calc(100vw - 24px)); padding: 9px 12px; border-radius: 6px;
+  background: rgba(16,10,6,0.86); color: #ffe1a8; border: 1px solid rgba(255,170,80,0.45); font: 13px/1.45 var(--body); }
+#scena-card[hidden] { display: none; }
+#scena-card b { color: #fff; font-weight: 600; } #scena-card a { color: #ffb347; }
+#scena-card .t, #scena-card .k { font: 500 11px/1.6 var(--mono); color: #c9a77a; letter-spacing: .03em; }
+#scena-card kbd { background: rgba(255,255,255,0.08); color: #ffe1a8; border-color: rgba(255,200,140,0.35); }
+/* Z172: the remark box on the scene card (js/uwagi.js) */
+#scena-card .uw textarea { width: 100%; box-sizing: border-box; margin-top: 7px; resize: vertical; min-height: 44px; padding: 6px 8px; border-radius: 4px;
+  background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,170,80,0.45); font: 13px/1.4 var(--body); }
+#scena-card .uw textarea:focus { outline: 2px solid #ffb347; outline-offset: 1px; }
+#scena-card .uw-row { display: flex; gap: 10px; align-items: center; margin-top: 5px; }
+#scena-card .uw button { font: 600 11px/1 var(--mono); letter-spacing: .06em; padding: 6px 10px; border-radius: 4px; cursor: pointer;
+  background: #ffb347; color: #1a0f06; border: 0; } #scena-card .uw button:disabled { opacity: .5; cursor: default; }
+#scena-card .uw-st { font: 500 11px/1.4 var(--mono); } #scena-card .uw-st.ok { color: #9be39b; } #scena-card .uw-st.bad { color: #ff9a8a; }
+</style>
+
+<div id="title" hidden><canvas aria-label="Ekran startowy: wybór strzałkami, Enter, Esc wraca do menu"></canvas></div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Obserwacja zamiast dekompilacji · piaskownica v219 ·
+      S1, S3, S2+S4, S5 (policja): ruch uliczny i piesi z pomiarów, poprawki z dziennika zgłoszeń, bogatsze osiedle · wygląd z
+      prymitywów</div>
+    <h1>Osiedle próbne</h1>
+    <p class="lede"><b><a href="sceny.html">Do sprawdzenia</a></b> — zgłoszenia czekające na Twoje oko i scenki, które otwierają grę od razu w danym
+      miejscu (Z138).</p>
+    <p class="lede"><b>Mapy:</b> <a href="?">Osiedle</a> · <a href="?map=miasto">Miasto z Wyspą Stoczniową</a> (256 × 256 bl według
+      projektu planszy: sześć dzielnic, wyspa, cztery mosty, prom, obwodnica, aleje i ulice
+      jednokierunkowe, parki; ruch uliczny i piesi wokół Ciebie, skrzynki z bronią, policja).</p>
+    <p class="lede">Cztery auta, autobus, budynki, budki telefoniczne i 28 pieszych na liczbach zmierzonych z ekranu oryginału z 1997 roku.
+      Jeździsz autem A. Wysiądź klawiszem <kbd>E</kbd> i wsiądź do dowolnego innego pojazdu, także do autobusu. Zasady zderzeń i ich pochodzenie
+      są w tabeli obok. Tam, gdzie nic nie zmierzyliśmy, stoi założenie i jest tak oznaczone. Wygląd i dźwięk są w całości z prymitywów:
+      gradienty, wzory proceduralne, bryły i syntezowany dźwięk (włącza się po pierwszym klawiszu). Nowe w etapie S1: wsiadanie trwa
+      33 cykle jak w oryginale, pieszy ginie od 0,088 prędkości względnej, auto A cofa do ok. 0,3, ściany nie niszczą aut, a zderzenia
+      aut dymią i wybuchają (na razie według założenia). Nowe w S3: skrzynie na chodnikach otwiera cios (<kbd>Ctrl</kbd>/<kbd>F</kbd> bez broni),
+      strzał albo przejazd autem; pistolet i karabin działają jak w oryginale, a auto wybucha od 16. trafienia i zaraża sąsiednie.
+      Nowe w S2+S4: ruch uliczny jedzie środkiem pasa jak w oryginale (tor po łukach, autobusy szerzej), światła 96 zielone · 40 żółte ·
+      176 czerwone · 40 migające żółte, kolejki co 0,48 bloku, drugie auto rusza 29 cykli później, nikt nie objeżdża przeszkód;
+      wyciągnięty kierowca odchodzi. Poprawki z dziennika zgłoszeń: ściany budynków, drzwi kierowcy z prawej z przodu, pięści,
+      miotacz podpala, licznik broni na obrazie, rakieta rozbija skrzynie, auto może przejechać Cię pieszo, a każde uderzenie
+      zostawia wgniecenie na obu autach. Osiedle: budynki od 1 do 6 pięter, kominy, wentylatory, zbiorniki i maszty na dachach, dwie
+      kładki nad jezdnią, park z drzewami, zebry na przejściach (piesi czasem przechodzą na dziko). W v8: strzał z okna kierowcy,
+      uderzone auto wraca na pas, jadąc (bez skoków), rakieta zabija i odrzuca także Ciebie, krótkie stuknięcie obraca pieszo o 4°.
+      Nowe w S5: policja. Głowy u góry ekranu to poziom poszukiwania; radiowozy jadą z tyłu, taranują i osaczają, policjanci
+      wysiadają i aresztują. Lakiernia na placu zeruje poszukiwanie (założenie).
+      <a href="https://claude.ai/artifact/MPeDcauE4rNifx8k9hfTSE" target="_blank" rel="noopener">Samo auto</a> ·
+      <a href="https://claude.ai/artifact/6snW2Jmhiy5oy8iuczSuzk" target="_blank" rel="noopener">specyfikacja</a>.</p>
+  </header>
+
+  <main>
+    <div class="stage">
+      <div class="toolbar">
+        <span class="lbl">Tempo</span>
+        <div class="seg" role="group" aria-label="Cykle na sekundę">
+          <button type="button" id="rate-10" aria-pressed="false">10/s</button>
+          <button type="button" id="rate-20" aria-pressed="false">20/s</button>
+          <button type="button" id="rate-23" aria-pressed="true" title="tempo oryginału (D107)">23/s</button>
+          <button type="button" id="rate-30" aria-pressed="false">30/s</button>
+        </div>
+        <button type="button" class="btn" id="reset">Od nowa</button>
+        <button type="button" class="btn" id="door">Wysiądź (E)</button>
+      </div>
+      <div class="view">
+        <canvas id="world" tabindex="0" aria-label="Widok z góry na osiedle: auta, autobus, budynki i piesi. Sterowanie strzałkami, ręczny spacją, E wsiada i wysiada."></canvas>
+        <div class="badge" aria-hidden="true">
+          <span class="chip" id="c-veh">A</span><span class="chip" id="c-thr">GAZ</span><span class="chip brk" id="c-brk">RĘCZNY</span><span class="chip brk" id="c-back">↓</span>
+        </div>
+        <div class="score" id="score" aria-live="off">0</div>
+      </div>
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="opt-cam" checked> kamera z pomiarów</label>
+        <label class="check"><input type="checkbox" id="opt-box"> ramki kolizji</label>
+        <label class="check"><input type="checkbox" id="opt-skid" checked> ślady opon</label>
+        <label class="check" title="Z78, D17: ręczny wyrzuca tył, gaz trzyma poślizg, kontra prostuje; wyłączone = jazda zmierzona"><input type="checkbox" id="opt-drift" checked> drift (własne)</label>
+        <label class="check" title="MP1 S8b: drugi gracz obok ciebie na pół ekranu. Ty: strzałki, prawy Ctrl strzał, prawy Shift hamulec/skok, prawy Alt sprint, Enter drzwi, / klakson, . i , broń. Drugi: WASD, F strzał, spacja hamulec/skok, lewy Shift sprint, E drzwi, H klakson, Q i Z broń."><input type="checkbox" id="opt-split"> 2 graczy na jednym ekranie</label>
+        <label class="check" title="Z89, D18: pieszy wcześniej rzuca się w bok (~0,36 bl); wyłączone = unik zmierzony"><input type="checkbox" id="opt-dodge" checked> wyraźne uniki (własne)</label>
+        <label class="check"><input type="checkbox" id="opt-vec"> wektor ruchu</label>
+        <label class="check"><input type="checkbox" id="opt-cycle" checked> doba z zegarem</label>
+        <label class="check"><input type="checkbox" id="opt-night" checked> noc</label>
+        <label class="check"><input type="checkbox" id="opt-commute" checked> dojazdy przez most (scena z myjnią)</label>
+        <label class="check"><input type="checkbox" id="opt-courier" checked> kurier z kasą i rywal (K1)</label>
+        <label class="check"><input type="checkbox" id="opt-hold"> kurier: wygrywa trzymanie torby 30 s (zamiast dowiezienia na metę)</label>
+        <label class="check"><input type="checkbox" id="opt-snd" checked> dźwięk</label>
+      </div>
+      <div class="pad" aria-label="Sterowanie dotykowe">
+        <button type="button" id="b-left" aria-label="W lewo">◀</button>
+        <button type="button" id="b-right" aria-label="W prawo">▶</button>
+        <button type="button" id="b-brake">Ręczny</button>
+        <button type="button" id="b-back">Wstecz</button>
+        <button type="button" id="b-gas">Gaz</button>
+        <button type="button" id="b-door">Drzwi</button>
+        <button type="button" id="b-fire">Strzał</button>
+      </div>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <h2>Na żywo</h2>
+        <dl class="read">
+          <dt>pojazd</dt><dd id="r-veh">A · sportowe</dd>
+          <dt>prędkość</dt><dd id="r-v">0,000 bl/cykl</dd>
+          <dt>kurs nosa</dt><dd id="r-h">0°</dd>
+          <dt>poślizg (nos − ruch)</dt><dd id="r-slip">0,0°</dd>
+          <dt>wysokość kamery h</dt><dd id="r-cam">1,00</dd>
+          <dt>piesi: żywi / ofiary</dt><dd id="r-peds">28 / 0</dd>
+          <dt>broń · amunicja</dt><dd id="r-wpn">—</dd>
+          <dt>poszukiwanie</dt><dd id="r-wanted">0</dd>
+          <dt>cykl</dt><dd id="r-c">0</dd>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Zdarzenia</h2>
+        <ul class="log" id="log" aria-live="polite"><li><span class="c">c 0</span><span>Start w aucie A. Pieszy przechodzi przez jezdnię kilka bloków przed tobą.</span></li></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Sterowanie</h2>
+        <ul class="keys">
+          <li><kbd>↑</kbd> / <kbd>W</kbd> gaz (pieszo: idź)</li>
+          <li><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> skręt</li>
+          <li><kbd>↓</kbd> / <kbd>S</kbd> hamulec, potem wsteczny (pieszo: krok w tył)</li>
+          <li><kbd>spacja</kbd> hamulec ręczny</li>
+          <li><kbd>E</kbd> / <kbd>Enter</kbd> wysiądź; pieszo wsiądź do najbliższego pojazdu</li>
+          <li><kbd>Ctrl</kbd> / <kbd>F</kbd> strzał (w aucie: z okna kierowcy w prawo, pistolet albo karabin) · <kbd>Z</kbd> <kbd>X</kbd> zmiana broni (skrzynie leżą na chodnikach)</li>
+          <li><kbd>H</kbd> klakson (w radiowozie: syrena) · <kbd>E</kbd> przy prędkości wyskakujesz z auta</li>
+          <li><kbd>B</kbd> radio w aucie: następna stacja, po ostatniej wyłączone (ciszej, gdy obok wyje syrena)</li>
+          <li><kbd>R</kbd> od nowa · <kbd>P</kbd> pauza · <kbd>M</kbd> mapa (w rogu, cała, wyłączona; na telefonie dotknij mapy)</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Skąd te zasady</h2>
+        <table class="rules">
+          <tr><th scope="row">Pieszy uderzony przodem ginie, ciało zostaje w miejscu (prędkość względem pieszego)<br><span class="conf two">OBS + OBS-MOD · 13 UDERZEŃ</span></th><td class="v">≥ 0,088</td></tr>
+          <tr><th scope="row">Wolniej jedzie na masce, zsuwa się na bok i przeżywa; ginie, gdy auto dalej przyspieszy<br><span class="conf two">2 POMIARY</span></th><td class="v">0,03–0,088</td></tr>
+          <tr><th scope="row">Wsiadanie do pustego auta (od Entera do jazdy, cykle)<br><span class="conf two">OBS-MOD · N=4</span></th><td class="v">33</td></tr>
+          <tr><th scope="row">Uderzenia w ścianę nie uszkadzają auta (≈ 65 uderzeń do 0,52)<br><span class="conf two">OBS-MOD · 2 PRÓBY</span></th><td class="v">0</td></tr>
+          <tr><th scope="row">Auto wybucha od strzałów na trafieniu nr (od razu, bez palenia się)<br><span class="conf two">OBS-MOD · N=4</span></th><td class="v">16</td></tr>
+          <tr><th scope="row">Wybuch zabija pieszych w promieniu (bl od środka auta)<br><span class="conf two">OBS-MOD · N=8</span></th><td class="v">0,9</td></tr>
+          <tr><th scope="row">Wybuch przechodzi na auto ≤ 1,41 bl dalej, po cyklach<br><span class="conf two">OBS-MOD · N=3</span></th><td class="v">11–12</td></tr>
+          <tr><th scope="row">Po wybuchu: duży ogień · wrak się tli (cykle)<br><span class="conf two">OBS-MOD · N=4</span></th><td class="v">20 · ≥150</td></tr>
+          <tr><th scope="row">Skrzynia: nie otwiera jej wejście; otwiera cios (≤ 0,33 bl), strzał albo auto<br><span class="conf two">OBS-MOD · N=7–12</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Pocisk: prędkość (bl/c) · pistolet co · karabin co (cykle)<br><span class="conf two">OBS-MOD · ≈60 TORÓW</span></th><td class="v">0,237 · 10 · 1</td></tr>
+          <tr><th scope="row">Z auta nie da się strzelać · amunicja do 99 · karabin: licznik −1 na 5 kul<br><span class="conf two">OBS-MOD</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">+10 za trafienie w auto (pierwsze ok. 10), +300 auto wysadzone, +200 od łańcucha<br><span class="conf one">OBS-MOD · CZĘŚCIOWO WNIOSKOWANE</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Kradzież auta z kierowcą: od Entera do jazdy · punkty<br><span class="conf one">OBS · N=1</span></th><td class="v">51 c · +100</td></tr>
+          <tr><th scope="row">Ruch: prędkość jazdy (bl/c), auta trzymają środek pasa, bez zmian pasa i objeżdżania<br><span class="conf two">OBS-MOD · 532 TORY</span></th><td class="v">0,125–0,178</td></tr>
+          <tr><th scope="row">Światła: zielone · żółte · czerwone · migające żółte (cykle)<br><span class="conf two">OBS-MOD · 25 FAZ</span></th><td class="v">96 · 40 · 176 · 40</td></tr>
+          <tr><th scope="row">Kolejka: odstęp (bl) · drugie auto rusza po (c) · pierwsze 5 c przed zielonym<br><span class="conf two">OBS-MOD</span></th><td class="v">0,48 · 29</td></tr>
+          <tr><th scope="row">Wyciągnięty kierowca odchodzi (bl/c); czasem wraca po auto<br><span class="conf one">OBS-MOD N=2 · POWRÓT: ZAŁOŻENIE</span></th><td class="v">0,056</td></tr>
+          <tr><th scope="row">Piesi: chód (bl/c) · po strzale odwracają się i odchodzą powoli<br><span class="conf one">OBS-MOD · N=7 / N=1</span></th><td class="v">0,065 · 0,03</td></tr>
+          <tr><th scope="row">Alarm zaparkowanego auta po uderzeniu, strzale lub wybuchu obok: wycie i kierunkowskazy, każde auto osobno (cykle); iskry przy ocieraniu o ścianę lub auto<br><span class="conf ass">ZAŁOŻENIE (K23)</span></th><td class="v">300</td></tr>
+          <tr><th scope="row">Strzał w strefę fotela kierowcy (prawy przód auta): kierowca ginie, krew na szybie, silnik gaśnie i auto toczy się dalej; rzadko noga zostaje na gazie do pierwszego mocnego zderzenia (udział)<br><span class="conf ass">ZAŁOŻENIE (K37)</span></th><td class="v">1 na 10</td></tr>
+          <tr><th scope="row">Wyskakiwanie z jadącego auta: toczysz się z połową jego prędkości i leżysz chwilę; powyżej progu giniesz; auto jedzie dalej samo (bl/c)<br><span class="conf ass">ZAŁOŻENIE (K39)</span></th><td class="v">&gt; 0,35</td></tr>
+          <tr><th scope="row">Klakson (H) za stojącym autem: po tylu cyklach kierowca zjeżdża na bok; co piąty się wkurza, wysiada, wyciąga Cię i bije, a potem odjeżdża<br><span class="conf ass">ZAŁOŻENIE (K8)</span></th><td class="v">40</td></tr>
+          <tr><th scope="row">Syrena w radiowozie (H): auta przed Tobą w zasięgu (bl) zjeżdżają do krawężnika, czekają i wracają na pas<br><span class="conf ass">ZAŁOŻENIE (K9)</span></th><td class="v">7</td></tr>
+          <tr><th scope="row">Okradziony właściciel, który dogoni stojące auto, wyciąga Cię, bije i odjeżdża (Z15: gonić zaczyna co piąty)<br><span class="conf ass">ZAŁOŻENIE (K10)</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Gore: potrącenie od tej prędkości rozrywa ciało na dwie części i zostawia krwawą smugę za autem; wybuch rozrzuca części promieniście; kałuża pod ciałem rośnie (bl/c)<br><span class="conf ass">ZAŁOŻENIE (K38)</span></th><td class="v">≥ 0,2</td></tr>
+          <tr><th scope="row">Rzeka: przez wodę prowadzą trzy mosty (skrajne ulice i od v60 ulica 3 do wiaduktu); ulice 1 i 2 kończą się zawracaniem przy nabrzeżu;
+            auto w wodzie tonie, a gracz tonie (cykle)
+            <br><span class="conf ass">ZAŁOŻENIE (M1)</span></th><td class="v">60</td></tr>
+          <tr><th scope="row">Ruch: stała populacja aut na całej mapie, każde ma numer, cel i trasę (rzeka tylko przez mosty); nie znikają przy graczu, tylko utknięte długo poza kadrem<br><span class="conf ass">ZAŁOŻENIE (M2); UDZIAŁY SKRĘTÓW SPRAWDZONE Z S2</span></th><td class="v">20 aut</td></tr>
+          <tr><th scope="row">Most zwodzony (wschodni): co tyle cykli szlabany w dół, przęsła w górę dopiero przy pustym moście; auta czekają przy szlabanie; niskie przęsło to skocznia (szybko: przeskoczysz), strome to ściana, szczelina to woda<br><span class="conf ass">ZAŁOŻENIE (M3, K4)</span></th><td class="v">2400 · 610</td></tr>
+          <tr><th scope="row">Kierowca widzi korek i podniesiony most na trasie do tylu bloków przed sobą; 2 z 3 znają objazd i jadą inną drogą do tego samego celu, jeśli jest tańsza o co najmniej 15 %; w kolejce do mostu można zawrócić, gdy drugi pas jest wolny<br><span class="conf ass">ZAŁOŻENIE (M4)</span></th><td class="v">20</td></tr>
+          <tr><th scope="row">Myjnia przy ulicy zachodniego mostu i dojazdy przez most zwodzony (opcja): gdy most stoi w górze, kierowcy, którzy widzą go z tylu bloków, jadą objazdem obok myjni;
+            ruch pod myjnią rośnie ok. 3–4 × (pomiar do v59; od v60 objazd częściej idzie mostem na ulicy 3) (pomiar M5)
+            <br><span class="conf ass">ZAŁOŻENIE (M5, K21 v0)</span></th><td class="v">30</td></tr>
+          <tr><th scope="row">Ruchome przedmioty: wózki sklepowe rozjeżdżają się, skrzynka arbuzów pęka i arbuzy toczą się jak kule (szybko rozjechany: plama), pachołki przewracają się i suną, kubeł koziołkuje i sypie śmieci; do rzeki wpadają (prędkość pęknięcia skrzynki, bl/c)<br><span class="conf ass">ZAŁOŻENIE (K19)</span></th><td class="v">0,12</td></tr>
+          <tr><th scope="row">Hydrant: uderzony autem albo postrzelony tryska strumieniem w stronę uderzenia; strumień odrzuca i przewraca pieszych i Ciebie, przesuwa przedmioty, lekko spycha auto (długość strumienia, bl)<br><span class="conf ass">ZAŁOŻENIE (K22)</span></th><td class="v">2,6</td></tr>
+          <tr><th scope="row">Dostawczak z niedomkniętą paką kursuje hurtownia ↔ warzywniak; skrzynki zsuwają się przy ostrym ruszaniu (powyżej progu, b/c²) i przy uderzeniach, za klapą spadają i pękają; jego kierowca rusza łagodnie, więc gubi je rzadko — ukradziony, szybko<br><span class="conf ass">ZAŁOŻENIE (K20)</span></th><td class="v">0,008</td></tr>
+          <tr><th scope="row">Myjnia: przejazd na wylot przez kwartał przy ulicy zachodniego mostu; szczotki obracają auto, pieszego, Ciebie i wypychają na drugą stronę; zmywają krew z auta (różowa piana); za autem ślad piany (cykle)<br><span class="conf ass">ZAŁOŻENIE (K21)</span></th><td class="v">240</td></tr>
+          <tr><th scope="row">Boisko z grającymi NPC (2 × 3): grają i strzelają gole („GOL!”); piłka wypada przez dziurę w siatce, jeden biegnie po nią dookoła, reszta czeka; zderzakiem, strzałem albo kopnięciem też ruszasz piłkę (siła strzału, b/c)<br><span class="conf ass">ZAŁOŻENIE (K17)</span></th><td class="v">0,12</td></tr>
+          <tr><th scope="row">Roboty drogowe na górnej ulicy: świeża zebra za pachołkami; dopóki pachołki stoją w pasie, ruch jedzie objazdem; strąć je, a auta wjadą w mokrą farbę i rozniosą ją oponami (ślady pokazują zakręty, blakną); po wyschnięciu ekipa zabiera pachołki (cykle)<br><span class="conf ass">ZAŁOŻENIE (K32)</span></th><td class="v">6000</td></tr>
+          <tr><th scope="row">Świeży asfalt: jeden pas zamknięty pachołkami (drugi kierunek jedzie); koła zostawiają koleiny, walec jeździ tam i z powrotem i wygładza dokładnie swój pas; ukradniesz walec — wygładzasz sam (prędkość walca, b/c)<br><span class="conf ass">ZAŁOŻENIE (K33)</span></th><td class="v">0,03</td></tr>
+          <tr><th scope="row">Wózek widłowy w hurtowni: H podnosi przedmiot przed widłami (skrzynkę, kubeł, wózek sklepowy, pachołek, piłkę), H odkłada; skrzynka upuszczona w biegu pęka (próg prędkości, b/c)<br><span class="conf ass">ZAŁOŻENIE (K40, PRÓBA)</span></th><td class="v">0,06</td></tr>
+          <tr><th scope="row">Przystanki i tłum: piesi zbierają się nieregularną grupką (szukają luki, nie stoją w ogonku); autobusy objeżdżają 4 przystanki, zjeżdżają do zatoczki i stoją tyle, ilu wysiada i wsiada; wysiadający wychodzą drzwiami po jednym i rozchodzą się wachlarzem (postój: 40 + tyle cykli na osobę)<br><span class="conf ass">ZAŁOŻENIE (K12, K13)</span></th><td class="v">9</td></tr>
+          <tr><th scope="row">Uwaga pieszych: każdy ma swój czas reakcji (przeciętny odskakuje dokładnie tam, gdzie w S4; czujny wcześniej, nieuważny za późno); odskakuje tylko tam, gdzie jest miejsce — w tłumie czy pod ścianą nie ucieknie (cykle reakcji przeciętnego)<br><span class="conf one">S4 ŚREDNIO + ZAŁOŻENIE (K11)</span></th><td class="v">3</td></tr>
+          <tr><th scope="row">Lodziarka: jeździ między dwoma miejscami (jedno przy boisku), staje przy krawężniku i gra melodyjkę; piesi z okolicy, a przy boisku też część grających, podchodzą do okienka grupką, kupują i wracają; wsiądź do niej, a H gra melodyjkę (postój, cykle)<br><span class="conf ass">ZAŁOŻENIE (K18)</span></th><td class="v">450</td></tr>
+          <tr><th scope="row">Uliczny grajek: gra z otwartym futerałem; przechodnie stają wokół niego i słuchają, część wrzuca monetę (udział); kopnij futerał, a monety się rozsypią i ludzie rzucą się je zbierać (ty też); gdy lodziarka zabierze mu publiczność, przenosi się gdzie indziej; znajdziesz go po melodii<br><span class="conf ass">ZAŁOŻENIE (K16)</span></th><td class="v">45 %</td></tr>
+          <tr><th scope="row">Spacerowicz z psem: pies na smyczy obwąchuje kubły (właściciel czeka) i ciągnie za luźną piłką; wpadnij na niego, przetnij napiętą smycz albo strzelaj obok, a szczeka, goni i podgryza; potrącony właściciel — pies biegnie za autem i zostaje przy nim (długość smyczy, bl)<br><span class="conf ass">ZAŁOŻENIE (K15)</span></th><td class="v">1,2</td></tr>
+          <tr><th scope="row">Hulajnogi: jeźdźcy mkną chodnikami i zebrami, omijają ludzi slalomem i dzwonią, czasem kogoś przewrócą; najczęściej wsiadają na przystanku zaraz po autobusie, a po jeździe hulajnoga zostaje na chodniku (prędkość, b/c)<br><span class="conf ass">ZAŁOŻENIE (K14)</span></th><td class="v">0,15</td></tr>
+          <tr><th scope="row">Służby: szpital, remiza i komisariat mają bramy; potrącony pieszy wzywa karetkę, płonące auto — wóz strażacki: brama się otwiera, jednostka jedzie na miejsce, pracuje i wraca; przejeżdżający patrol staje przy zdarzeniu ze światłami; przy komisariacie pościg wyjeżdża z bramy (czas pracy karetki, cykle)<br><span class="conf ass">ZAŁOŻENIE (K24); POŚCIG: S5</span></th><td class="v">300</td></tr>
+          <tr><th scope="row">Lawety: wypalony wrak albo porzucone uszkodzone auto zabiera laweta z warsztatu — wrak na złomowisko, auto do warsztatu; czasem laweta wozi klasyka: przejmij ją, H opuszcza platformę i klasyk jest twój, a opuszczona platforma to skocznia (porzucone auto czeka na lawetę, cykle)<br><span class="conf ass">ZAŁOŻENIE (K29, K30)</span></th><td class="v">900</td></tr>
+          <tr><th scope="row">Zamiatarka: gdy na jezdni zbierze się bałagan (śmieci, rozbite arbuzy, krew, ślady farby), wyjeżdża z zajezdni, przejeżdża przez niego i szczotki zostawiają czysty pas; piłkę podkręca i wyrzuca w bok (ile rzeczy w jednym miejscu ją wzywa)<br><span class="conf ass">ZAŁOŻENIE (K28)</span></th><td class="v">5</td></tr>
+          <tr><th scope="row">Śmieciarki: co jakiś czas śmieciarka objeżdża kubły z wysypiska, staje przy każdym, opróżnia go i zbiera śmieci wokół; pieszo E przy jej tyle wskakujesz na tylny stopień, E znowu — zeskakujesz (postój przy kuble, cykle)<br><span class="conf ass">ZAŁOŻENIE (K27)</span></th><td class="v">70</td></tr>
+          <tr><th scope="row">Wóz strażacki: na wezwaniu gasi płonące auto działkiem z dachu (załoga zostaje w kabinie); przejmij wóz, a H włącza strumień — gasi, przewraca ludzi, pcha piłkę (długość strumienia, bl)<br><span class="conf ass">ZAŁOŻENIE (K25)</span></th><td class="v">4,5</td></tr>
+          <tr><th scope="row">Złomowisko: elektromagnes jeździ nad placem (widać cień), przenosi wraki ze stosu; wjedź na plac, a podniesie i twoje auto i upuści je gdzie indziej (prędkość magnesu, b/c)<br><span class="conf ass">ZAŁOŻENIE (K26)</span></th><td class="v">0,04</td></tr>
+          <tr><th scope="row">Cementownia i ekipa: ciężkie auta na chodniku i wybuchy pękają płyty; gdy pęknięć się zbierze, ekipa przyjeżdża, stawia pachołki i łata chodnik; czasem przyjeżdża też planowo (ile pęknięć wzywa ekipę)<br><span class="conf ass">ZAŁOŻENIE (K31)</span></th><td class="v">3</td></tr>
+          <tr><th scope="row">Betoniarka i świeży beton: na ostrym zakręcie chlupie z rynny; przejmij ją, H otwiera zsyp (w ruchu pas, w miejscu kałuża); w świeżym betonie słabe auto grzęźnie, mocne przejedzie z rozpędu; zostają odciski butów, łap i kół (ładunek betoniarki)<br><span class="conf ass">ZAŁOŻENIE (K36, K35)</span></th><td class="v">120</td></tr>
+          <tr><th scope="row">Piesi nie przenikają przez siebie: idący trzymają odstęp, a mijając się, schodzą w prawo (odstęp, bl)<br><span class="conf ass">ZAŁOŻENIE (Z13)</span></th><td class="v">0,22</td></tr>
+          <tr><th scope="row">Dachy: drabina pożarowa na cementowni i na sklepie meblowym — klawisz drzwi u stóp drabiny i jesteś na dachu; kładką nad ulicą przejdziesz na drugi dach; auto cię tam nie dosięgnie, policja czeka na dole (wspinanie się, c)<br><span class="conf ass">ZAŁOŻENIE (Z20, Z17)</span></th><td class="v">30</td></tr>
+          <tr><th scope="row">Sklep meblowy: witryna od zachodniej ulicy pęka, gdy wjedziesz szybciej niż (bl/c); brama od wschodniej puszcza dopiero przy 0,18 bl/c albo od wybuchu; potem hala to przejazd przez kwartał (próba K7)<br><span class="conf ass">ZAŁOŻENIE (K7)</span></th><td class="v">0,08</td></tr>
+          <tr><th scope="row">Kurier z kasą: złote kółko biegnie z torbą, ucieka i chowa się na podwórku; powal go (auto, strzał, cios), weź torbę i dowieź na METĘ albo utrzymaj ją 30 s (przełącznik pod piaskownicą); czerwony rywal-bot poluje na nią i powali cię, gdy jesteś pieszo (meta co najmniej bl od startu kuriera)<br><span class="conf ass">ZAŁOŻENIE (K1, D3)</span></th><td class="v">15</td></tr>
+          <tr><th scope="row">Budki telefoniczne: w trakcie gry dzwoni budka — podejdź i odbierz (drzwi); cynk pokazuje, gdzie ostatnio widziano torbę (znacznik blednie i znika), albo skrzynkę z bronią (co ile dzwoni)<br><span class="conf ass">ZAŁOŻENIE (K3)</span></th><td class="v">900 c</td></tr>
+          <tr><th scope="row">Tylko pieszo: przez blok wokół podwórka i alejkę przy szpitalu prowadzą przejścia ze słupkami — przejdziesz między nimi, auto i radiowóz nie; w pościgu pieszo to droga ucieczki (prześwit między słupkami, bl)<br><span class="conf ass">ZAŁOŻENIE (K2)</span></th><td class="v">0,28</td></tr>
+          <tr><th scope="row">Prom: na końcu środkowej ulicy kursuje otwarty pokład na dwa auta — wjedź po opuszczonej rampie, stań, a prom przewiezie cię na drugi brzeg; podniesiona rampa to ściana; co zostawisz na pokładzie, pływa dalej; piesi czasem płyną z tobą; prom albo objazd przez most — zależy, kiedy dojedziesz (odjazd co)<br><span class="conf ass">ZAŁOŻENIE (K5)</span></th><td class="v">420 c</td></tr>
+          <tr><th scope="row">Woda: kto wpadnie do rzeki, płynie powoli i wychodzi tylko po schodkach w nabrzeżu; prąd go znosi, a po czasie tonie i ciało dryfuje; z tonącego auta wysiadasz i płyniesz; motorówka kursuje między pomostami — wsiądź przy pomoście, wysiądź na nabrzeże (czas pływania)<br><span class="conf ass">ZAŁOŻENIE (K6)</span></th><td class="v">900 c</td></tr>
+          <tr><th scope="row">Walec zgniata auto po kawałku: kilka puknięć, zanim bęben wjedzie na maskę; kierowca zdąży wyskoczyć, dopóki bęben nie dojdzie do fotela — potem za późno (strefa fotela, część długości auta)<br><span class="conf ass">ZAŁOŻENIE (K34)</span></th><td class="v">55 %</td></tr>
+          <tr><th scope="row">Liczba aut i pieszych wokół gracza (oryginał: 0,11 auta na komórkę jezdni, 0,03 pieszego na komórkę chodnika)<br><span class="conf ass">ZAŁOŻENIE: GĘŚCIEJ NIŻ W ORYGINALE</span></th><td class="v">16 · 28</td></tr>
+          <tr><th scope="row">Drzwi kierowcy: prawa strona, w aucie blisko środka, w autobusie z przodu<br><span class="conf two">REF (PLIK DEMA)</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Piesi przechodzą przez zebry na rogach; część na dziko w połowie kwartału (udział)<br><span class="conf ass">ZAŁOŻENIE: DEMO NIE MA ZEBR</span></th><td class="v">ok. 13 %</td></tr>
+          <tr><th scope="row">Wysokość budynków (piętra; mapy dema mają 6 poziomów)<br><span class="conf ass">ZAŁOŻENIE · STRUKTURA MAP DEMA</span></th><td class="v">1–6</td></tr>
+          <tr><th scope="row">Poziom poszukiwania: widziane 0–4 (cztery głowy), bez wygasania (poziom 1 trwał ≥ 3450 c); 5 = blokada i furgonetka pancerna<br><span class="conf two">OBS-MOD · N=5 · POZIOM 5: ZAŁOŻENIE</span></th><td class="v">0–4 (5)</td></tr>
+          <tr><th scope="row">Podnosi: zabity pieszy (1 z 4 pierwszych; przy policji zawsze: hipoteza), uderzenie w radiowóz, zabity policjant (1 z 2, +1000). Nie podnosi: strzały w auta, przejechani piesi bez policji, cios, kradzież<br><span class="conf one">OBS-MOD · N=1–4</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Radiowozy w pościgu na poziomach 1–2 · 3 · 4 · 5; pierwszy ok. 175 c po poziomie 3, z tyłu; taranują i osaczają<br><span class="conf one">OBS-MOD · 5: ZAŁOŻENIE</span></th><td class="v">1 · 2 · 3 · 4</td></tr>
+          <tr><th scope="row">Aresztowanie: pieszo ok. 250 c po poziomie 3, w aucie ok. 190 c po zatrzymaniu; potem poziom 0, wynik zostaje, gracz gdzie indziej (broń zabrana: założenie)<br><span class="conf one">OBS-MOD · N=1</span></th><td class="v">250 · 190</td></tr>
+          <tr><th scope="row">Pościg: radiowóz w ruchu (bl/c, mediana · najszybszy odcinek), ok. 1,7 staranowania na 100 c; zgubić policji się nie da, poziom spada tylko po areszcie lub śmierci<br><span class="conf one">OBS-MOD · N=6 · UCIECZKA: ZAŁOŻENIE (8 PRÓB)</span></th><td class="v">0,105 · 0,25</td></tr>
+          <tr><th scope="row">Uderzenie w pusty, zaparkowany radiowóz albo jego kradzież nie podnosi poziomu<br><span class="conf one">OBS-MOD · N=1</span></th><td class="v">0</td></tr>
+          <tr><th scope="row">Lakiernia: przy poziomie 0 nic; przy ≥ 1 zeruje poszukiwanie i zmienia kolor<br><span class="conf one">OBS-MOD N=2 · ≥ 1: ZAŁOŻENIE</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Strzał z auta: tylko pistolet i karabin, z okna kierowcy prostopadle w prawo; kula dostaje prędkość auta<br><span class="conf ass">ZAŁOŻENIE (W DEMIE NIE MA, S3)</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Obrót pieszo (°/cykl): stuknięcie 4, trzymanie rozpędza do zmierzonych 16<br><span class="conf ass">ZAŁOŻENIE · 16 Z POMIARU (H8)</span></th><td class="v">4 → 16</td></tr>
+          <tr><th scope="row">Uderzone auto ruchu: stoi 40 c, potem kierowca wraca na pas jadąc (≤ 0,05 bl/c); auto zablokowane ponad 300 c poza kadrem znika<br><span class="conf ass">ZAŁOŻENIE · S2: W KADRZE NIC NIE ZNIKA</span></th><td class="v">40 · 300</td></tr>
+          <tr><th scope="row">Rakieta a Ty pieszo: giniesz do 0,84 bl od wybuchu, przewraca i odrzuca do 2,24 bl<br><span class="conf ass">ZAŁOŻENIE</span></th><td class="v">0,84 · 2,24</td></tr>
+          <tr><th scope="row">Ty pieszo pod autem: przodem lub tyłem od tej prędkości giniesz, wolniej przewraca (45 c)<br><span class="conf ass">ZAŁOŻENIE: JAK PIESZY · S2 N=1 PRZEWRÓCENIE</span></th><td class="v">0,088</td></tr>
+          <tr><th scope="row">Zasięg 4 bl, pieszy ginie od 1 kuli, wyrzutnia i miotacz, odradzanie skrzyń, zderzenia aut wywołujące wybuch<br><span class="conf ass">ZAŁOŻENIE · NIE DO ZAOBSERWOWANIA W DEMIE</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Auto A cofa: ciąg wsteczny · opór (do ok. 0,3 bl/cykl)<br><span class="conf two">OBS-MOD · 17 ODCINKÓW</span></th><td class="v">0,0136 · 0,053</td></tr>
+          <tr><th scope="row">Przy pełzaniu tylko odsuwa się i idzie dalej<br><span class="conf two">2 POMIARY</span></th><td class="v">&lt; 0,03</td></tr>
+          <tr><th scope="row">Uskakuje w bok, gdy nos jest ok. 0,1 bloku od niego<br><span class="conf two">2 POMIARY</span></th><td class="v">0,07 bl</td></tr>
+          <tr><th scope="row">Uderzony bokiem auta przewraca się i wstaje<br><span class="conf one">1 POMIAR</span></th><td class="v">0,19</td></tr>
+          <tr><th scope="row">Autobus zabija już przy<br><span class="conf one">1 POMIAR</span></th><td class="v">0,06</td></tr>
+          <tr><th scope="row">Budynek, budka: odbicie wzdłuż normalnej, budka się nie rusza, kurs auta bez zmian<br><span class="conf two">2 POMIARY DO 0,2</span> <span class="conf one">1 POMIAR 0,26–0,45</span></th><td class="v">20% → 55%</td></tr>
+          <tr><th scope="row">Pchnięte puste auto rusza z ułamkiem prędkości uderzającego i toczy się jak na luzie<br><span class="conf two">2 POMIARY</span></th><td class="v">× 0,8</td></tr>
+          <tr><th scope="row">Uderzający pojazd staje w miejscu<br><span class="conf two">2 POMIARY</span></th><td class="v">→ 0</td></tr>
+          <tr><th scope="row">Auto w autobus: autobus ledwo drgnie<br><span class="conf two">2 POMIARY</span> (autobus z kierowcą)</th><td class="v">× 0,12</td></tr>
+          <tr><th scope="row">Autobus: ciąg, opór<br><span class="conf two">2 POMIARY</span></th><td class="v">0,0034 · 0,003</td></tr>
+          <tr><th scope="row">Autobus: skręt przy 0,17–0,25 (°/cykl), kręci jeszcze 5–7 cykli po puszczeniu<br><span class="conf one">1 POMIAR</span></th><td class="v">3,3–4,3</td></tr>
+          <tr><th scope="row">Autobus: ręczny, hamulec ↓, wsteczny (bl/cykl²)<br><span class="conf one">1–2 POMIARY</span></th><td class="v">0,012 · 0,002 · 0,0017</td></tr>
+          <tr><th scope="row">Autobus powyżej 0,42 bl/cykl<br><span class="conf ass">NIE ZMIERZONE · TU LIMIT 0,5</span></th><td class="v">≤ 0,5</td></tr>
+          <tr><th scope="row">Tarcie wzdłuż ściany, obrót pchniętego auta, trasy pieszych<br><span class="conf ass">ZAŁOŻENIE</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Wsiadanie przerywa klawisz ruchu, E albo 3 s pościgu za odjeżdżającym autem (cykle)<br><span class="conf ass">OWN · v51</span></th><td class="v">60</td></tr>
+          <tr><th scope="row">Z wody tylko po schodkach; podniesione przęsło to ściana; świeży asfalt trzyma koła (prędkość na cykl)<br><span class="conf ass">OWN · v51</span></th><td class="v">×0,6</td></tr>
+          <tr><th scope="row">Strzał z auta przez lewe okno; telefon odbierasz, podchodząc; z radiowozu wyskakuje policjant (poszukiwanie ≥)<br><span class="conf ass">OWN · v51</span></th><td class="v">3</td></tr>
+          <tr><th scope="row">Gra przez internet kodem pokoju (MP4, D54): znaków w kodzie · graczy w pokoju · minut, po których wygasa pokój,
+            do którego nikt się nie połączył (usługa pokoi niczego nie zapisuje)<br><span class="conf ass">OWN · v132</span></th><td class="v">5 · 8 · 10</td></tr>
+          <tr><th scope="row">Czołg-pomnik w parku: najwyższa prędkość, bl/krok; miażdży auta, wieża obraca się klawiszami zmiany broni, działo
+            co tyle kroków (Z122, D63)<br><span class="conf ass">OWN · v131</span></th><td class="v">0,2 · 40</td></tr>
+          <tr><th scope="row">Ludzie w mieście uciekają od uzbrojonego gracza, którego szuka policja (od poziomu, promień w bl), i z jezdni przed
+            radiowozem w pościgu (Z124, D66)<br><span class="conf ass">OWN · v133</span></th><td class="v">2 · 3</td></tr>
+          <tr><th scope="row">Mecz kuriera przez sieć dla 2–4 osób: do 3 rund (dowieź albo utrzymaj torbę), strzałki do torby i rywali, tablica
+            wyniku, rewanż po 20 s (450 kroków; MP5, D67)<br><span class="conf ass">OWN · v134</span></th><td class="v">3 · 20 s</td></tr>
+          <tr><th scope="row">W mieście przechodzień, na którego jedziesz chodnikiem, uskakuje, a potem wygraża Ci pięścią („EJ!”) i idzie dalej
+            (Z124, D68)<br><span class="conf ass">OWN · v135</span></th><td class="v">1,5 s</td></tr>
+          <tr><th scope="row">Kierowcy w mieście mają własny gust ulic (liczony z ziarna i numeru auta, bez losowania), więc między tymi samymi
+            skrzyżowaniami jadą różnymi trasami (Z124, AI-F0, D70)<br><span class="conf ass">OWN · v136</span></th><td class="v">1,6</td></tr>
+          <tr><th scope="row">Kroki ludzi i aut sprawdzają tylko budynki i płoty w pobliżu (siatka 2 bl) — gra ta sama, miasto liczy się
+            7 razy szybciej (Z124, AI-F1, D71)<br><span class="conf ass">OWN · v137</span></th><td class="v">2 bl</td></tr>
+          <tr><th scope="row">W mieście kierowcy zwalniają do 60% przy wraku albo płonącym aucie w promieniu 4 bl
+            (Z124, AI-T4, D72)<br><span class="conf ass">OWN · v138</span></th><td class="v">4 bl · 60%</td></tr>
+          <tr><th scope="row">W mieście auto po stłuczce miga światłami awaryjnymi, a dymiące jedzie wolniej i też miga
+            (Z124, AI-T4, D73)<br><span class="conf ass">OWN · v139</span></th><td class="v">10 s · 70%</td></tr>
+          <tr><th scope="row">Zegar doby (od v195 domyślnie: światło i latarnie za zegarem, start 8:00, Z216, D133); cechy ludzi i kierowców z ziarna
+            — kroki na godzinę gry (Z124, AI-F4, D89, D30)<br><span class="conf ass">OWN · v141, v195</span></th><td class="v">2400</td></tr>
+          <tr><th scope="row">Szyna bodźców: strzały, wybuchy, stłuczki, syreny, zwłoki, pożary i melodia w jednym miejscu (z <code>?ai=1</code>
+            kręgi na ekranie) — pojemność pierścienia (Z124, AI-F2, D91)<br><span class="conf ass">OWN · v143</span></th><td class="v">64</td></tr>
+          <tr><th scope="row">Nagrywanie przejazdu: z <code>?rec=1</code> gra zapisuje Twoje klawisze, F9 — plik; najwyższa prędkość auta A na okręgu
+            3 bl, bl/krok (Z125, AI-B5a, D92)<br><span class="conf ass">OWN · v144</span></th><td class="v">0,26</td></tr>
+          <tr><th scope="row">Sieć chodników miasta (z <code>?ai=1</code> na mapie): chodniki, przejścia, mosty, prom — zebry na skrzyżowaniach
+            ze światłami (Z124, AI-P1, D93)<br><span class="conf ass">OWN · v145</span></th><td class="v">704</td></tr>
+          <tr><th scope="row">Bot prowadzi auto osiami ulic, impulsami skrętu, z prędkością z pomiaru auta — poziom 4 wolniej od autopilota o tyle %
+            (Z125, AI-B5, D94)<br><span class="conf ass">OWN · v146</span></th><td class="v">9</td></tr>
+          <tr><th scope="row">Pasy ruchu jako indeks (z <code>?ai=1</code> kolejki aut) — dokładność linii pasa, bl (Z124, AI-T0, D95)
+            <br><span class="conf ass">OWN · v147</span></th><td class="v">0,05</td></tr>
+          <tr><th scope="row">Bot ściga auto autem: przechwycenie, taran od tyłu, PIT przy tylnej ćwiartce — taran z odległości do, bl
+            (Z125, AI-B6a, D96)<br><span class="conf ass">OWN · v148</span></th><td class="v">4</td></tr>
+          <tr><th scope="row">Bot (od poziomu 3) trzyma wroga na dystans z pistoletu i chowa się przed drugim uzbrojonym — pas, bl
+            (Z125, AI-B7, D98)<br><span class="conf ass">OWN · v150</span></th><td class="v">2,8–3,4</td></tr>
+          <tr><th scope="row">W motorówce i pływając jesteś na poziomie wody, także pod mostem — policjant z mostu nie aresztuje przez asfalt; poziom
+            wody (Z142)<br><span class="conf ass">OWN · v159</span></th><td class="v">−1</td></tr>
+          <tr><th scope="row">Zablokowany kierowca w mieście trąbi (na pieszego na jezdni najpóźniej po 40 krokach), porywczy wysiada, przed stojącym autem zawraca —
+            klaksonów do zawrócenia (Z124, AI-T3, D106)<br><span class="conf ass">OWN · v158</span></th><td class="v">4</td></tr>
+          <tr><th scope="row">Kierowcy w mieście z charakterami (taksówkarz, emeryt, Seba…) według dzielnicy i pory — wjazd na żółtym tylko w pierwszych krokach,
+            kroki (Z124, AI-T2, D105)<br><span class="conf ass">OWN · v157</span></th><td class="v">8</td></tr>
+          <tr><th scope="row">Boty w grze przez sieć: „Dodaj bota” u gospodarza, „[BOT]” u gości, bot trzyma miejsce rozłączonego gościa — krok gospodarza
+            przy 4 miejscach i 4 botach, ms (Z125, AI-B8, D104)<br><span class="conf ass">OWN · v156</span></th><td class="v">1,0</td></tr>
+          <tr><th scope="row">W mieście auto jedzie za wolniejszym płynnie (IDM między skrzyżowaniami), staje 0,48 bl za stojącym — odstęp w spoczynku, bl
+            (Z124, AI-T1, D103)<br><span class="conf ass">OWN · v155</span></th><td class="v">0,48</td></tr>
+          <tr><th scope="row">Policja wie, gdzie jesteś, tylko gdy któraś jednostka Cię widzi; zgubiona jedzie tam, gdzie Cię widziano, i szuka; blokada
+            omijana przez ruch, zawsze z wolnym wylotem — zasięg wzroku jednostki, bl (Z125, AI-B6b, D102)<br><span class="conf ass">OWN · v154</span></th><td class="v">8</td></tr>
+          <tr><th scope="row">Wybuch rusza też kolejki, słuchaczy i piłkarzy, a po strachu wracają do swoich zajęć (miasto; Osiedle z ?ai2=1) —
+            zasięg, bl (Z124, AI-F3, D101)<br><span class="conf ass">OWN · v153</span></th><td class="v">6</td></tr>
+          <tr><th scope="row">Rywal kuriera to bot na Twoich klawiszach (chód, sprint, przeskok maski, pięść), boty pieszo omijają jezdnie,
+            na których widziały ruch — kara za komórkę jezdni za auto, kroki (Z125, AI-B3, D100)<br><span class="conf ass">OWN · v152</span></th><td class="v">8</td></tr>
+          <tr><th scope="row">Strzał i wybuch słychać z ich strony (stereo, ciszej z daleka), spoza ekranu strzałka na krawędzi — pełna panorama
+            przy przesunięciu, bl (Z124, AI-F2b, D99, D40)<br><span class="conf ass">OWN · v151</span></th><td class="v">8</td></tr>
+          <tr><th scope="row">Świadkowie w mieście: zabójstwo bez policji podnosi poszukiwanie, gdy świadek się dodzwoni — zasięg wzroku, bl ·
+            czas telefonu, kroki (Z124, D61)<br><span class="conf ass">OWN · v130</span></th><td class="v">7 · 60–160</td></tr>
+          <tr><th scope="row">Policjant pieszo aresztuje tylko na Twoim poziomie — nie z ulicy pod wiaduktem, nie z nabrzeża, gdy płyniesz; zasięg
+            aresztu w aucie, bl (Z140; w mieście od v116; Z141, v129: pieszy w pasie rampy — na poziomie ulicy)
+            <br><span class="conf ass">OWN · v129</span></th><td class="v">0,35</td></tr>
+          <tr><th scope="row">Policjant pieszo obala (Z149, D113): odstęp · okrzyk z · szczupak (kroki × bl/krok) · kajdanki od pustego paska, kroki;
+            wyrwiesz się, waląc spację albo strzał szybciej niż 5/s<br><span class="conf ass">OWN · v170</span></th><td class="v">0,25 · 0,6 · 6 × 0,15 · 46</td></tr>
+          <tr><th scope="row">Myjnia łapie od zderzaka: pchanie (bl/c) · strumień wody kończy się na ścianie<br><span class="conf ass">OWN · v51</span></th><td class="v">0,032</td></tr>
+          <tr><th scope="row">Hulajnoga: E przy leżącej albo przy hulajnogiście; jazda (bl/c)<br><span class="conf ass">OWN · v52</span></th><td class="v">0,15</td></tr>
+          <tr><th scope="row">Schody pożarowe bez E; 20 c napierania na murek dachu → upadek (leżysz, cykle)<br><span class="conf ass">OWN · v52</span></th><td class="v">70</td></tr>
+          <tr><th scope="row">Budka operatora dźwigu: strzałki — magnes, strzał — chwyć / puść<br><span class="conf ass">OWN · v52</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Błąd w klatce (symulacja albo rysowanie) nie zatrzymuje gry: zgłoszony raz w konsoli, następna klatka idzie (błędy na klatkę)<br><span class="conf ass">OWN · v53</span></th><td class="v">1</td></tr>
+          <tr><th scope="row">Pies w obronie: krąży ok. 0,55 bl od ciebie, co 40 c doskakuje i gryzie (przewraca na 10 c), odskakuje; po 3 ugryzieniach odpuszcza na 900 c (ugryzienia)<br><span
+            class="conf ass">OWN · v54</span></th><td class="v">3</td></tr>
+          <tr><th scope="row">Karetka: klakson włącza syrenę i niebieskie światła (auta zjeżdżają jak przed radiowozem); karetka i wóz strażacki do wezwania słychać z (bl)<br><span class="conf
+            ass">OWN · v54</span></th><td class="v">8</td></tr>
+          <tr><th scope="row">Elektromagnes z budki: kamera nad magnesem, podpowiedź i cel obrysowany; strzał nad pustym miejscem opuszcza i podnosi magnes pusty (c w dół)<br><span class="conf
+            ass">OWN · v54</span></th><td class="v">40</td></tr>
+          <tr><th scope="row">Drift (opcja, wyłączona): ręczny — przyczepność boczna 0,13 i obrót ≤ 6°/c, gaz w poślizgu > 8° — 0,22; poślizg ponad (°) — wraca zwykła przyczepność<br><span class="conf
+            ass">OWN · v54</span></th><td class="v">55</td></tr>
+          <tr><th scope="row">Walec miażdży auto tylko, gdy jest pod walcem; auto, które się wyrwie, zostaje wgniecione, ale całe (bl postępu bez dotyku)<br><span class="conf ass">OWN ·
+            v54</span></th><td class="v">0</td></tr>
+          <tr><th scope="row">Arbuz rozbity autem (> 0,25 bl/c) albo strzałem: różowa miazga z pestkami i kawałkami skórki (pestek)<br><span class="conf ass">OWN · v54</span></th><td
+            class="v">16</td></tr>
+          <tr><th scope="row">Pieszo przedmioty pchasz zgodnie z wagą (skrzynka idzie ~0,3 bl na 2 s), kopiesz tylko piłkę; kosz przewraca dopiero cios pięścią (udział pchania: skrzynka)<br><span
+            class="conf ass">OWN · v54</span></th><td class="v">0,12</td></tr>
+          <tr><th scope="row">Piesi na chodniku omijają przeszkody (płot, budka, róg budynku, drzewo): krok w przeszkodę = ślizg wzdłuż niej w stronę celu (piesi w przeszkodzie)<br><span class="conf
+            ass">OWN · v55</span></th><td class="v">0</td></tr>
+          <tr><th scope="row">Wyciągnięty kierowca, który chce odzyskać auto, najpierw leży wyrzucony 0,9 bl od auta, potem biegnie do drzwi (cykle na ziemi)<br><span class="conf ass">OWN ·
+            v55</span></th><td class="v">30</td></tr>
+          <tr><th scope="row">Autobus wjeżdża i wyjeżdża z zatoczki łukiem: ruch w bok ≤ 0,4 × prędkość, narasta i maleje stopniowo; skręt nadwozia ≤ 2,5°/c (największy skręt, °)<br><span class="conf
+            ass">OWN · v55</span></th><td class="v">25</td></tr>
+          <tr><th scope="row">Motorówka: napęd wzdłuż kadłuba, ster działa tylko w ruchu, kadłub ślizga się bokiem, długo wytraca prędkość, spacja hamuje bez bączka; światła pozycyjne (prędkość maks.,
+            bl/c)<br><span class="conf ass">OWN · v55</span></th><td class="v">0,34</td></tr>
+          <tr><th scope="row">Nic nie pojawia się w kadrze: ruch, dostawczak, radiowozy i blokada (poziom 5) tylko poza najszerszym kadrem z wyprzedzaniem kamery (zapas, bl)<br><span class="conf
+            ass">OWN · v55</span></th><td class="v">1</td></tr>
+          <tr><th scope="row">Przedmioty pod ostrzałem: zmiana prędkości = pęd / masa (kula 0,006, wybuch 0,02); skrzynka pęka po 3 trafieniach i wysypuje arbuzy (trafienia)<br><span class="conf
+            ass">OWN · v55</span></th><td class="v">3</td></tr>
+          <tr><th scope="row">Cały kadłub łodzi na wodzie — łódź odbija się od nabrzeża; wgniecenia aut rysowane tylko w obrysie (punkty kadłuba)<br><span class="conf ass">OWN · v55</span></th><td
+          <tr><th scope="row">Auto podpalone miotaczem płonie: ogień rośnie sam (1/c, każdy płomień +3), kierowca ucieka, wzywa się straż; wybuch przy (woda gasi)<br><span class="conf ass">OWN ·
+             v56</span></th><td class="v">240</td></tr>
+          <tr><th scope="row">Auto zjeżdżające z nabrzeża z prędkością leci dalej i spada poziom niżej, plusk, dopiero potem tonie (cykle lotu przy 0,4 bl/c)<br><span class="conf ass">OWN ·
+             v56</span></th><td class="v">5</td></tr>
+          <tr><th scope="row">Cios: wyprost ręki z pięścią albo kopnięcie nogą, na zmianę; łaty piłki toczą się z nią; strumień hydrantu żywszy; chrzęst przy zgniataniu walcem (co ile cykli)<br><span
+             class="conf ass">OWN · v56</span></th><td class="v">6</td></tr>
+          <tr><th scope="row">Na osiedlu 44 przechodniów (było 28); krok symulacji 0,55 → ~0,72 ms (przechodnie na starcie)<br><span class="conf ass">OWN · v57</span></th><td class="v">44</td></tr>
+          <tr><th scope="row">Reakcje: wybuch — ucieczka w promieniu (bl); płonące auto i świeży wrak — gapie; dwoje idących naprzeciw czasem przystaje pogadać<br><span class="conf ass">OWN ·
+             v57</span></th><td class="v">6</td></tr>
+          <tr><th scope="row">Opcja „wyraźne uniki” (D18): pieszy rzuca się w bok ~0,36 bl; wyłączona = unik zmierzony (bl)<br><span class="conf ass">OWN · v57</span></th><td class="v">0,07</td></tr>
+          <tr><th scope="row">Pieszo: Shift — sprint ×1,7 na wytrzymałości (~5 s), spacja — skok 14 c nad maską auta, koszem, skrzynką (cykle skoku)<br><span class="conf ass">OWN · v57</span></th><td
+             class="v">14</td></tr>
+            class="v">5</td></tr>
+          <tr><th scope="row">Schody przeciwpożarowe: idziesz po biegach (zygzak, zakręt na podeście, krok przez attykę na dach); E nie wspina (bieg na piętro)
+             <br><span class="conf ass">OWN · v58</span></th><td class="v">1</td></tr>
+          <tr><th scope="row">Kurier: pasek według tego, kto ma torbę; nowa runda bez starych cynków<br><span class="conf ass">OWN · v58</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Piechur zatrzymany przez rampę wiaduktu robi krok w bok i idzie chodnikiem (cykle do nowej trasy)
+            <br><span class="conf ass">OWN · v63</span></th><td class="v">200</td></tr>
+          <tr><th scope="row">Piechur obchodzi stojących (przystanek, grajek, rozmowa, gapie) — odstęp (bl)
+            <br><span class="conf ass">OWN · v63</span></th><td class="v">0,22</td></tr>
+          <tr><th scope="row">Zjazd na skrzyżowanie: auto blokujące stoi poniżej (bl/c), po 200 c czekania
+            <br><span class="conf ass">OWN · v63</span></th><td class="v">0,1 → 0,05</td></tr>
+          <tr><th scope="row">Autobus w zatoce: ruch w bok wstrzymany przy pieszym bliżej niż (bl od boku)
+            <br><span class="conf ass">OWN · v52 → v63</span></th><td class="v">0,15</td></tr>
+          <tr><th scope="row">Poziom ścigania spada o jeden po tylu cyklach bez policji w zasięgu wzroku (S5: brak spadku; D28)
+            <br><span class="conf ass">OWN · v63 · Z108</span></th><td class="v">600</td></tr>
+          <tr><th scope="row">Prom w mieście (?map=miasto): prędkość (bl/c; Osiedle 0,03) — z wyścigu prom kontra most
+            <br><span class="conf ass">OWN · v66 · D25</span></th><td class="v">0,1</td></tr>
+          <tr><th scope="row">Piechur mija stojących nie bliżej niż (bl), przeciskając się między nimi
+            <br><span class="conf ass">OWN · v64</span></th><td class="v">0,12</td></tr>
+          <tr><th scope="row">Minimapa: okno w rogu w mieście (bl wokół Ciebie); M / dotknięcie: róg → całe → wyłączona (Z144, D110)<br><span
+            class="conf ass">OWN · v163</span></th><td class="v">96</td></tr>
+          <tr><th scope="row">Ruch w mieście: pierścień narodzin wokół Ciebie (bl) · zniknięcie dalej niż (bl) · aut naraz w pierścieniu
+            każdego gracza (bota: 8; w mieście najwyżej 44 — Z148)<br><span class="conf ass">OWN · v162</span></th><td class="v">11–26 · 30 · 18</td></tr>
+          <tr><th scope="row">Tryb testowy: adres z ?test=1 daje sondom API (stan, kroki, sceny, ?det=1 — te same piksele); bez niego gra bez zmian
+            <br><span class="conf ass">OWN · v61</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Dwie osoby na jednym ekranie: każda swoje klawisze i swoja połowa obrazu (MP1 S8b)
+            <br><span class="conf ass">OWN · v88</span></th><td class="v">2</td></tr>
+          <tr><th scope="row">Gra przez sieć: auto gościa rusza na klawisz od razu (ta sama fizyka), klatka gospodarza je poprawia (MP3.1;
+            błąd p99 przy RTT 150 ms i 30 kl/s, bl, 11 ziaren; Z131: poziomy aut, areszt, przedmioty, strumienie, dokładny stan aut obok)<br><span class="conf ass">OWN · v114</span></th><td class="v">0,040</td></tr>
+          <tr><th scope="row">Estakada w mieście: ulica nad dwiema ulicami Starego Portu, wjazdy i zjazdy na rampach, pod spodem bez
+            skrzyżowania; auta na górze i na dole mijają się bez zderzenia; szybka droga 2 + 2 — pomost · rampa, bl · wysokość pomostu (Z117, D48;
+            Z137, D51)<br><span class="conf ass">OWN · v123</span></th><td class="v">18 · 7 · 2</td></tr>
+          <tr><th scope="row">Boje na rzece w mieście (co tyle bl, czerwone i zielone) i motorówka przy pomoście w Starym Porcie — wsiadasz z
+            nabrzeża, wysiadasz na nabrzeże (Z117, D60)<br><span class="conf ass">OWN · v127</span></th><td class="v">9</td></tr>
+          <tr><th scope="row">Kanał portowy (szerokość, bl): z rzeki do basenów Starego Portu pod dwoma mostami; łodzie pod mostami stałymi, druga
+            motorówka na Stoczni, boje u wejść do basenów wracają do kotwicy (Z117 odc. 8, D114)<br><span class="conf ass">OWN · v172</span></th><td class="v">6</td></tr>
+          <tr><th scope="row">Lakiernia w mieście (hala w Zakładach) i komisariat w Śródmieściu — po aresztowaniu w mieście wychodzisz przed nim;
+            stanowisko, bl (Z117, D59)<br><span class="conf ass">OWN · v126</span></th><td class="v">1,5 × 1,6</td></tr>
+          <tr><th scope="row">Kolejka nad ulicami miasta: 5 stacji, na peron schodami z chodnika, klawisz drzwi przy otwartych drzwiach — wsiadasz,
+            na stacji — wysiadasz; postój · obieg, s (Z117, D53; poziom 2 — D108, Z143; słupki „STACJA” przy schodach)<br><span
+            class="conf ass">OWN · v161</span></th><td class="v">6 · 140</td></tr>
+          <tr><th scope="row">Boty (Z125, AI-B2 + AI-B4): BOTY 0–3 w menu startowym albo ?bots=N; bot widzi tylko to, co pokazałby jego ekran
+            (bez zasłoniętych blokiem, gracza w aucie tylko, gdy widział wsiadanie), słyszy tylko rodzaj i głośność dźwięku, naciska te same klawisze
+            co Ty, krok później; poziomy 1–5 — reakcja poziomu 5 co najmniej, kroki (D75–D88)
+            <br><span class="conf ass">OWN · v140</span></th><td class="v">6</td></tr>
+          <tr><th scope="row">Gracz kontra gracz: zdrowie, które zabiera kula z pistoletu (karabin 10, rakieta zabija); frag +1000
+            (Z125, AI-B1)<br><span class="conf ass">OWN · v115</span></th><td class="v">25</td></tr>
+          <tr><th scope="row">Pieszy w mieście rozgląda się przed przejściem: z jakiej odległości od przejścia widzi nadjeżdżające auto, bl
+            (Z124)<br><span class="conf ass">OWN · v112</span></th><td class="v">5,5</td></tr>
+          <tr><th scope="row">Wleczenie pod autem: pieszy zsunięty z maski przed jadące auto — ile kroków wleczenia go zabija (Z121;
+            progi maski i śmierci z obserwacji)<br><span class="conf ass">OWN · v111</span></th><td class="v">45</td></tr>
+          <tr><th scope="row">Policja w dużym mieście: radiowóz dojeżdża najkrótszą trasą po ulicach, skrzynki z bronią w całym
+            mieście — liczba skrzynek (Z117)<br><span class="conf ass">OWN · v110</span></th><td class="v">64</td></tr>
+          <tr><th scope="row">Pościg na poziomach 4–5: więcej jednostek, furgonetki pancerne z oddziałem antyterrorystów — zasięg serii
+            z karabinu w blokach (pistolet: 3) (Z123)<br><span class="conf ass">OWN · v109</span></th><td class="v">6</td></tr>
+          <tr><th scope="row">Piesi w dużym mieście: żyją wokół graczy, przechodzą przez ulice na rogach — liczba w promieniu
+            24 bl wokół jednego gracza (Z117, D74)<br><span class="conf ass">OWN · v108, v136</span></th><td class="v">32</td></tr>
+          <tr><th scope="row">Palenie gumy: ręczny + gaz w miejscu, obrót bączka w stopniach na krok; tylny napęd zarzuca i wysuwa tył
+            na gazie w zakręcie (Z130)<br><span class="conf ass">OWN · v107</span></th><td class="v">3,6</td></tr>
+          <tr><th scope="row">Rozbity silnik: część mocy i prędkości maksymalnej przy wraku (od dymu w dół liniowo), silnik terkocze
+            (Z129)<br><span class="conf ass">OWN · v106</span></th><td class="v">60%</td></tr>
+          <tr><th scope="row">Miasto zielone i różnorodne: parki, rynek, trawniki, drzewa przy alejach; domki ze spadzistym dachem,
+            bloki w barwach, elewacje wieżowców, sklepy z markizą i szyldem — liczba sklepów (Z128)<br><span class="conf ass">OWN · v105</span></th><td class="v">60</td></tr>
+          <tr><th scope="row">Klasy ulic w mieście: szerokość w blokach — obwodnica, aleja, zwykła, jednokierunkowa (Z127)
+            <br><span class="conf ass">OWN · v104</span></th><td class="v">6 · 5 · 3 · 2,2</td></tr>
+          <tr><th scope="row">Duże miasto: rozmiar w blokach (sześć dzielnic projektu, wyspa, cztery mosty, prom; Z117, D15/D26)
+            <br><span class="conf ass">OWN · v103</span></th><td class="v">256 × 256</td></tr>
+          <tr><th scope="row">Ekran startowy: opcje menu (Miasto, Osiedle, dwóch graczy, sieć, ustawienia, klawisze, od v128 do sprawdzenia); auto
+            kręci się przy wybranej, gra na pełnym ekranie 4:3 (Z114, Z120)<br><span class="conf ass">OWN · v101</span></th><td class="v">7</td></tr>
+          <tr><th scope="row">Scenki do sprawdzenia: <code>?scena=…</code> otwiera grę od razu w danym miejscu i stanie, z kartką, co sprawdzić
+            (<kbd>I</kbd> kartka, <kbd>R</kbd> od nowa, <kbd>N</kbd> następna); lista zgłoszeń „do sprawdzenia” w <a href="sceny.html">sceny.html</a> — liczba scenek
+            (Z138)<br><span class="conf ass">OWN · v128</span></th><td class="v">41</td></tr>
+          <tr><th scope="row">Woda w mieście: auto tonie, płyniesz z prądem wzdłuż rzeki i wychodzisz na nabrzeże — prąd, bl na krok
+            (Z134, Z135: fale)<br><span class="conf ass">OWN · v118</span></th><td class="v">0,006</td></tr>
+          <tr><th scope="row">Ogrody: „kostka” z dachem czterospadowym, dom w kształcie L, garaż — udział działek; odsunięcie domu od krawężnika
+            w bl; Osiedle: dwa bloki na długiej działce (Z136)<br><span class="conf ass">OWN · v122</span></th><td class="v">25% · 20% · 50% · 0,9–1,6</td></tr>
+          <tr><th scope="row">Światła auta kończą się na pierwszym budynku, długość stożka i krok sprawdzania w bl; korona drzewa nad wyższym
+            domem chowa się pod nim (Z133)<br><span class="conf ass">OWN · v121</span></th><td class="v">4,2 · 0,1</td></tr>
+          <tr><th scope="row">Faktury budynków: cegła, wielka płyta, tynk, blacha, szkło; na dachach papa, żwir, blacha, dachówka; cegła w Śródmieściu
+            (co trzecia kamienica), w halach (2 na 5) i w niższych blokach Osiedla; szyld — tablica z nazwą prosto, px (Z139)<br><span class="conf ass">OWN · v120</span></th>
+            <td class="v">1/3 · 2/5 · 11–34</td></tr>
+          <tr><th scope="row">Kamera jak w oryginale: prosto w dół, oko nad ulicą w kondygnacjach — to samo przy każdym oddaleniu (Z132, notatnik
+            H5b); pochylenie od pionu do włączenia w ustawieniach (Z118), drżenie przy dużej prędkości<br><span class="conf two">OBS · 4 BUDYNKI, 2 ZBLIŻENIA · v119</span>
+            <span class="conf ass">OWN · v117</span></th><td class="v">7,4 · 0° · 28°</td></tr>
+          <tr><th scope="row">Pies: ginie od kuli, ognia, rakiety i ciosu; po śmierci właściciela leży przy nim, kroki (Z115)
+            <br><span class="conf ass">OWN · v99</span></th><td class="v">600</td></tr>
+          <tr><th scope="row">Strzały i wybuchy trafiają tylko na swoim poziomie (ulica, wiadukt, dach), tolerancja w piętrach (Z116)
+            <br><span class="conf ass">OWN · v99</span></th><td class="v">0,5</td></tr>
+          <tr><th scope="row">Ciosy: trafiają ludzi, psa i graczy; tyle ciosów zabija pieszego (kopniak za dwa); zasięg = koniec
+            rysowanej ręki, bl (Z119)<br><span class="conf ass">OWN · v98</span></th><td class="v">3 · 0,2</td></tr>
+          <tr><th scope="row">Tempo gry: kroków na sekundę w piaskownicy i w grze przez sieć — tempo oryginału, ~23,3 (D107, Z145–Z147;
+            30 pod przyciskiem, domyślne w v97–v159 — D43), liczby na krok bez zmian<br><span class="conf one">1 POMIAR · v160</span></th><td class="v">23</td></tr>
+          <tr><th scope="row">Autobus gracza: najwyższa prędkość, bl/krok (pomiar mówi tylko „≥ 0,42”; do v159 0,5 — Z145)<br><span
+            class="conf ass">OWN · v160</span></th><td class="v">0,42</td></tr>
+          <tr><th scope="row">Trzęsienie przy prędkości: płynne kołysanie obrazu po rzucie, węzeł co tyle kroków (wybuch co krok); do v159
+            losowane w każdej klatce i z okiem kamery (Z146)<br><span class="conf ass">OWN · v160</span></th><td class="v">3</td></tr>
+          <tr><th scope="row">Zaproszenie do gry przez sieć: link z krótkim kodem, gospodarz wkleja krótką odpowiedź; długość kodu, znaki
+            (Z151, D111; było 1–2 KB)<br><span class="conf ass">OWN · v167</span></th><td class="v">106–183</td></tr>
+          <tr><th scope="row">Gra przez sieć w przeglądarkach: Chrome i Firefox, każdy jako gość i jako gospodarz; Safari czeka
+            (MP2.4; próby w przeglądarce)<br><span class="conf ass">OWN · v96</span></th><td class="v">2</td></tr>
+          <tr><th scope="row">Dźwięk w grze przez sieć: te same odgłosy co w piaskownicy, każdy słyszy swoje i wspólne (Z109; kopia gościa
+            trzyma odgłosy najwyżej tylu klatek)<br><span class="conf ass">OWN · v95</span></th><td class="v">64</td></tr>
+          <tr><th scope="row">Obraz między krokami: każdy człowiek i pojazd z własnego miejsca krok wcześniej; w grze przez sieć gość i
+            gospodarz rysują płynnie (MP3.3, Z113; klawisz → ekran p90, ms)<br><span class="conf ass">OWN · v94</span></th><td class="v">58</td></tr>
+          <tr><th scope="row">Walka przez sieć: skrzynkę rozbitą autem dostaje kierowca, gość widzi swoją broń i licznik, F albo Ctrl
+            strzela, X i Z zmieniają broń, ciosy widać u wszystkich (Z110–Z112)<br><span class="conf ass">OWN · v93</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Gra przez sieć pieszo: chód, sprint, skok i pływanie gościa od razu, gospodarz poprawia; drabina i dach — prowadzi
+            gospodarz (MP3.2; błąd p99 przy RTT 150 ms, bl)<br><span class="conf ass">OWN · v92</span></th><td class="v">0,000</td></tr>
+          <tr><th scope="row">Drzwi w kroku symulacji: z dwóch graczy przy jednym aucie wsiada bliższy, drugi słyszy „Zajęte”; zaparkowane auto
+            może zabrać każdy (D9, D11)<br><span class="conf ass">OWN · v85</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Kurier: kto niesie torbę, nie sprintuje; goniący ze sprintem (Shift, stamina) go dogania (D3)
+            <br><span class="conf ass">OWN · v76</span></th><td class="v">1,7 ×</td></tr>
+          <tr><th scope="row">Policja strzela od poziomu 3 (pieszo, ≤ 3 bl, w polu widzenia, co 40 c); kula −25 zdrowia, 4 trafienia zabijają
+            (D14, D32)<br><span class="conf ass">OWN · v75</span></th><td class="v">25 / 100</td></tr>
+          <tr><th scope="row">Na start: drift i wyraźne uniki pieszych włączone, kurier wygrywa dowiezieniem torby (D17, D18, D3 — Michał 29.11);
+            wyłączone przełączniki = jazda i uniki zmierzone<br><span class="conf ass">OWN · v74</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Drift: poślizg wygasa płynnie powyżej 55° i poniżej 0,12 bl/c — ślad bączka ciągły (Z99; zakres wygasania)
+            <br><span class="conf ass">OWN · v73</span></th><td class="v">35° · 0,04</td></tr>
+          <tr><th scope="row">Pociski lecą, a skrzynki odliczają w każdym cyklu, także gdy wsiadasz, nie żyjesz albo jesteś zatrzymany (MP1 S2b;
+            dotąd wisiały w powietrzu)<br><span class="conf ass">OWN · v72</span></th><td class="v">—</td></tr>
+          <tr><th scope="row">Wiadukt: ulica 3 nad rzędem 2, ruch górą i dołem, zderzenia tylko w tej samej warstwie (D21; różnica poziomów)
+            <br><span class="conf ass">OWN · v60</span></th><td class="v">0,5</td></tr>
+          <tr><th scope="row">Rzeka poziom niżej, zachodni most na rampach do +1 (D20), tylko w rysunku (długość rampy, bl)<br><span class="conf ass">OWN · v59</span></th><td class="v">2,2</td></tr>
+          <tr><th scope="row">Rag doll: części ciała rozlatują się i układają na ziemi, tylko w rysunku (cykle do ułożenia)<br><span class="conf ass">OWN · v58</span></th><td class="v">~30</td></tr>
+        </table>
+        <p class="note"><b>Prędkości w blokach na cykl.</b> Auto A jedzie maksymalnie ok. 0,6, a pieszy idzie 0,04–0,055.
+          Osiedle jest wymyślone; nie odtwarza żadnej mapy oryginału.</p>
+        <p class="note"><b>Czego tu nie ma:</b> policji, krawężników i animacji wsiadania.
+          Zaparkowane auta i autobus stoją puste; auta w ruchu mają kierowców.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script src="js/rnd.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/traits.js"></script>
+<script src="js/dayclock.js"></script>
+<script src="js/stim.js"></script>
+<script src="js/rec.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/map_zatoka_d.js"></script>
+<script src="js/map_zatoka_p.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/map_zatoka.js"></script>
+<script src="js/water_poly.js"></script>
+<script src="js/world_city.js"></script>
+<script src="js/squares.js"></script>
+<script src="js/courts.js"></script>
+<script src="js/coast.js"></script>
+<script src="js/median.js"></script>
+<script src="js/curves.js"></script><script src="js/diag.js"></script><script src="js/diag_net.js"></script>
+<script src="js/bay.js"></script>
+<script src="js/players.js"></script>
+<script src="js/model.js"></script>
+<script src="js/world.js"></script>
+<script src="js/flyover.js"></script>
+<script src="js/rail.js"></script>
+<script src="js/thirdrail.js"></script>
+<script src="js/collide.js"></script>
+<script src="js/weapons.js"></script>
+<script src="js/traffic.js"></script><script src="js/traffic_spawn.js"></script><script src="js/spawn_ahead.js"></script><script src="js/diag_traffic.js"></script><script src="js/diag_lock.js"></script>
+<script src="js/trips.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/props.js"></script>
+<script src="js/fields.js"></script>
+<script src="js/cargo.js"></script>
+<script src="js/pitch.js"></script>
+<script src="js/surface.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/peds_react.js"></script>
+<script src="js/peds_pace.js"></script>
+<script src="js/peds_fair.js"></script>
+<script src="js/icecream.js"></script>
+<script src="js/busker.js"></script>
+<script src="js/dogs.js"></script>
+<script src="js/brawl.js"></script>
+<script src="js/deptak.js"></script>
+<script src="js/scooters.js"></script>
+<script src="js/services.js"></script>
+<script src="js/tow.js"></script>
+<script src="js/sweeper.js"></script>
+<script src="js/garbage.js"></script>
+<script src="js/firetruck.js"></script>
+<script src="js/magnet.js"></script>
+<script src="js/cement.js"></script>
+<script src="js/concrete.js"></script>
+<script src="js/crews.js"></script>
+<script src="js/gates.js"></script>
+<script src="js/tank.js"></script>
+<script src="js/gadgets.js"></script>
+<script src="js/crush.js"></script>
+  <script src="js/swim.js"></script>
+<script src="js/water_city.js"></script>
+<script src="js/beach.js"></script>
+  <script src="js/ferry.js"></script>
+  <script src="js/courier.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/breakable.js"></script>
+  <script src="js/roofs.js"></script>
+<script src="js/drivers.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/witness.js"></script>
+<script src="js/police.js"></script>
+<script src="js/police_city.js"></script>
+<script src="js/police_ai.js"></script>
+<script src="js/police_tackle.js"></script>
+<script src="js/police_boat.js"></script>
+<script src="js/police_ram.js"></script>
+<script src="js/police_fair.js"></script>
+<script src="js/police_eyes.js"></script>
+<script src="js/police_modes.js"></script>
+<script src="js/pavenet.js"></script>
+<script src="js/lanes.js"></script>
+<script src="js/idm.js"></script>
+<script src="js/drvmind.js"></script>
+<script src="js/bot_chars.js"></script>
+<script src="js/bot_map.js"></script>
+<script src="js/bot_sight.js"></script>
+<script src="js/bot_percept.js"></script>
+<script src="js/bot_memory.js"></script>
+<script src="js/bot_aim.js"></script>
+<script src="js/bot_nav.js"></script>
+<script src="js/bot_fight.js"></script>
+<script src="js/bot_moves.js"></script>
+<script src="js/bot_drive.js"></script>
+<script src="js/bot_pursuit.js"></script>
+<script src="js/bot_tactics.js"></script>
+<script src="js/bot_aas.js"></script>
+<script src="js/bot_k1.js"></script>
+<script src="js/bot_brain.js"></script>
+<script src="js/bot_seat.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/view_water.js"></script>
+<script src="js/view_props.js"></script>
+<script src="js/view_ragdoll.js"></script>
+<script src="js/view_levels.js"></script>
+<script src="js/view_rail.js"></script>
+<script src="js/view_zap.js"></script>
+<script src="js/view_city.js"></script>
+<script src="js/view_courts.js"></script>
+<script src="js/view_coast.js"></script>
+<script src="js/view_bay.js"></script>
+<script src="js/view_wpoly.js"></script>
+<script src="js/view_median.js"></script><script src="js/view_diag.js"></script>
+<script src="js/view_perlin.js"></script>
+<script src="js/view_ground.js"></script>
+<script src="js/view_actors.js"></script>
+<script src="js/view_crews.js"></script>
+<script src="js/view_cars.js"></script>
+<script src="js/view_style.js"></script>
+<script src="js/view_textures.js"></script>
+<script src="js/view_tank.js"></script>
+<script src="js/view_gadgets.js"></script>
+<script src="js/view_build.js"></script>
+<script src="js/view_sky.js"></script>
+<script src="js/view_clock.js"></script>
+<script src="js/view_weather.js"></script>
+<script src="js/view_gates.js"></script>
+<script src="js/view_doors.js"></script>
+<script src="js/render.js"></script>
+<script src="js/view_hud.js"></script>
+<script src="js/view_match.js"></script>
+<script src="js/view_bots.js"></script>
+<script src="js/view_ai.js"></script>
+<script src="js/view_crane.js"></script>
+<script src="js/view_minimap.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/radio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/testapi.js"></script>
+<script src="js/view_title.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/scenes2.js"></script>
+<script src="js/uwagi.js"></script>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furki · boisko sieciowe</title>
+<style>
+*{box-sizing:border-box}body{background:#152222;color:#f1efe5;font:16px system-ui,sans-serif;margin:1.2rem auto;padding:0 1rem;max-width:50rem}h1{font-size:1.6rem}button,textarea{font:inherit}button{padding:.45rem .8rem;cursor:pointer}button:disabled{cursor:default}textarea{width:100%;height:3.2rem;background:#f5f0df;color:#182526}label,details,p{display:block;margin:.7rem 0}canvas{max-width:100%;height:auto;background:#385f43;border:1px solid #a3ac8f}output{display:block;min-height:1.5em}summary{cursor:pointer}
+#room-show{display:inline-block;min-height:0;font:700 1.6rem ui-monospace,monospace;letter-spacing:.25em;color:#ffd27a;vertical-align:middle;margin:0 .6rem}
+#room-code{font:1.1rem ui-monospace,monospace;width:6.5em;text-transform:uppercase;letter-spacing:.15em;padding:.35rem}.lobby{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.bar{border:1px solid #3d5a55;background:#152222;padding:.2rem .6rem;margin:.6rem 0}.bar.live{position:sticky;top:0;z-index:5;border:2px solid #ffd27a;box-shadow:0 3px 10px #000c}
+.bar p{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}.bar [hidden]{display:none}.bar output{display:inline;min-height:0}
+.bar input{flex:1 1 14rem;min-width:0;font:13px ui-monospace,monospace;padding:.4rem;background:#f5f0df;color:#182526;border:1px solid #a3ac8f}
+.bar .main{font-weight:700;background:#ffd27a;color:#182526;border:0}#invite-say{flex:1 1 18rem}#invites{list-style:none;margin:.2rem 0;padding:0;font-size:14px}
+#invites button{padding:.1rem .5rem;font-size:13px}#invite-warn{color:#ffd27a;font-size:14px}
+</style>
+<h1>Furki · boisko sieciowe</h1>
+<p>Strzałki prowadzą auto, spacja zaciąga ręczny. Twoje auto ma biały obrys.</p>
+<div id="invite-bar" class="bar">
+<p><button id="offer" class="main">ZAPROŚ GRACZA</button> <output id="invite-say" aria-live="polite">Dostaniesz link dla jednej osoby — ona go tylko otwiera.
+  Ty wklejasz jej krótką odpowiedź (ok. 110–170 znaków).</output></p>
+<p id="link-row" hidden><input id="invite-link" type="text" readonly aria-label="Link zaproszenia"> <button id="copy-link" class="main">KOPIUJ LINK</button>
+  <button id="share" hidden>UDOSTĘPNIJ</button></p>
+<p id="out-row" hidden><span id="out-label">albo sam kod:</span> <input id="outgoing" type="text" readonly aria-label="Kod do przekazania drugiej osobie">
+  <button id="copy-code">KOPIUJ KOD</button><button id="copy-answer" class="main" hidden>KOPIUJ ODPOWIEDŹ</button></p>
+<p><input id="incoming" type="text" autocomplete="off" spellcheck="false" placeholder="Wklej tu odpowiedź gościa albo link lub kod zaproszenia (Ctrl+V)"
+  aria-label="Kod od drugiej osoby"> <button id="apply" disabled>Przyjmij odpowiedź</button> <button id="join">Dołącz z zaproszenia</button>
+  <button id="cancel" disabled>Rozłącz lub anuluj zaproszenie</button></p>
+<ul id="invites"></ul><p id="invite-warn" hidden></p></div>
+<output id="score">0 : 0</output><canvas width="640" height="480" aria-label="Boisko"></canvas>
+<output id="status" role="status">ZAPROŚ GRACZA (u góry) daje link dla znajomego. Z usługą pokoi: UTWÓRZ POKÓJ albo kod od gospodarza i DOŁĄCZ.</output>
+<p class="lobby"><button id="room-new">UTWÓRZ POKÓJ</button><output id="room-show" aria-label="Kod pokoju"></output>
+<span>albo kod od gospodarza:</span><input id="room-code" type="text" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Kod pokoju">
+<button id="room-join">DOŁĄCZ</button></p>
+<p>Bez usługi pokoi — zaproszenie linkiem (u góry) albo sam: <button id="host">Załóż pokój</button> <button id="bot" disabled>Dodaj bota</button></p>
+<details><summary>Zaproszenia linkiem — jak to działa</summary><p>ZAPROŚ GRACZA daje link dla jednej osoby; każda następna dostaje własny (kilka może czekać naraz,
+  odpowiedź sama trafia do swojego). Gość otwiera link, a strona od razu przygotowuje jego odpowiedź; gospodarz wkleja ją w pole u góry —
+  jedno krótkie wklejenie (ok. 110–170 znaków zamiast ok. 2 KB) zostaje, bo bez usługi pokoi nic innego nie odniesie odpowiedzi.
+  Zaproszenie bez odpowiedzi wygasa po 10 min.</p>
+<p>Prywatność: kod jest w części linku po #, której przeglądarka nie wysyła do serwera gry (ani do <code>http.server</code>). Zostaje za to
+  w czacie, którym link idzie, w przekierowaniach linków i w historii przeglądarki — tak jak dawny długi kod. Zawiera publiczny adres
+  gospodarza i przydaje się ok. 10 min.</p>
+<p>Bez żadnego wklejania w jednej sieci: uruchom u siebie usługę pokoi (<code>cd cloud &amp;&amp; npm install &amp;&amp; npx wrangler dev --ip 0.0.0.0</code>,
+  bez konta Cloudflare) i otwórz grę z <code>?relay=ws://&lt;adres tego komputera&gt;:8787/relay</code> — wtedy działa 5-znakowy kod pokoju
+  (UTWÓRZ POKÓJ / DOŁĄCZ). Druga strona ze starszą wersją gry: dopiszcie <code>?codes=json</code> do adresu (stare, długie kody).</p></details>
+<details><summary>Połączenie przez internet</summary><p>W jednej sieci zostaw puste. Przed zaproszeniem lub dołączeniem wpisz serwery STUN lub TURN jako listę JSON. Dane dostępowe TURN powinny być krótkotrwałe.</p>
+<label>Serwery ICE<textarea id="ice" placeholder='[{"urls":"stun:adres:port"}]' spellcheck="false"></textarea></label></details>
+<!-- Simulation scripts come from ../osiedle/index.html at start-up (core.mjs). -->
+<script type="module" src="./demo.mjs"></script></html>

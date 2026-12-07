@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furki · gra przez sieć</title>
+<style>
+*{box-sizing:border-box}body{background:#14100c;color:#f1e8d8;font:16px system-ui,sans-serif;margin:1rem auto;padding:0 1rem;max-width:62rem}h1{font-size:1.5rem}
+button,textarea{font:inherit}button{padding:.4rem .8rem;margin:.2rem .2rem .2rem 0}textarea{width:100%;height:4.5rem;font-size:12px}
+#world{width:100%;aspect-ratio:4/3;display:block;background:#1d1812;border:1px solid #3a2e22}#diag{font:12px ui-monospace,monospace;color:#ffb347;min-height:1.2em}
+.opts{display:none}.snd{font-size:12px;color:#c9b89c;margin-left:1rem}.snd select:disabled{opacity:.45}
+#room-show{display:inline-block;font:700 1.6rem ui-monospace,monospace;letter-spacing:.25em;color:#ffb347;vertical-align:middle;margin:0 .6rem}
+#room-code{font:1.1rem ui-monospace,monospace;width:6.5em;text-transform:uppercase;letter-spacing:.15em;padding:.35rem}.lobby{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.bar{border:1px solid #4a3b2a;background:#14100c;padding:.2rem .6rem;margin:.6rem 0}.bar.live{position:sticky;top:0;z-index:5;border:2px solid #ffb347;box-shadow:0 3px 10px #000c}
+.bar p{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}.bar [hidden]{display:none}
+.bar input{flex:1 1 16rem;min-width:0;font:13px ui-monospace,monospace;padding:.4rem;background:#211a12;color:#f1e8d8;border:1px solid #6b5a3e}
+.bar .main{font-weight:700;background:#ffb347;color:#14100c;border:0}#invite-say{flex:1 1 20rem}#invites{list-style:none;margin:.2rem 0;padding:0;font-size:14px}
+#invites button{padding:.1rem .5rem;font-size:13px}#invite-warn{color:#ffb347;font-size:14px}
+</style>
+<h1>Furki · gra przez sieć</h1>
+<p>Strzałki albo WASD prowadzą, spacja hamuje (pieszo: skok), Shift to sprint pieszo, F albo Ctrl strzela (z auta pistolet i karabin, w lewo), X i Z zmieniają broń, E wsiada i wysiada, H trąbi, M pokazuje mapę (w rogu, całą, wyłączoną).
+  Gospodarz liczy grę, goście widzą swój kawałek. Mapę wybiera gospodarz przed założeniem pokoju: osiedle albo duże miasto (mosty, prom,
+  kolejka) — gość z zaproszeniem do innej mapy przestawia się sam. Mecz kuriera (tylko na osiedlu): zdobądź torbę i dowieź ją na metę
+  albo utrzymaj ją 26 s; kto pierwszy wygra 3 rundy, wygrywa mecz.</p>
+<div id="invite-bar" class="bar">
+<p><button id="offer" class="main">ZAPROŚ GRACZA</button> <output id="invite-say" aria-live="polite">Dostaniesz link dla jednej osoby — ona go tylko otwiera.
+  Ty wklejasz jej krótką odpowiedź (ok. 110–170 znaków).</output></p>
+<p id="link-row" hidden><input id="invite-link" type="text" readonly aria-label="Link zaproszenia"> <button id="copy-link" class="main">KOPIUJ LINK</button>
+  <button id="share" hidden>UDOSTĘPNIJ</button></p>
+<p id="out-row" hidden><span id="out-label">albo sam kod:</span> <input id="outgoing" type="text" readonly aria-label="Kod do przekazania drugiej osobie">
+  <button id="copy-code">KOPIUJ KOD</button><button id="copy-answer" class="main" hidden>KOPIUJ ODPOWIEDŹ</button></p>
+<p><input id="incoming" type="text" autocomplete="off" spellcheck="false" placeholder="Wklej tu odpowiedź gościa albo link lub kod zaproszenia (Ctrl+V)"
+  aria-label="Kod od drugiej osoby"> <button id="apply" disabled>Przyjmij odpowiedź</button> <button id="join">Dołącz z zaproszenia</button>
+  <button id="cancel" disabled>Rozłącz lub anuluj zaproszenie</button></p>
+<ul id="invites"></ul><p id="invite-warn" hidden></p></div>
+<canvas id="world" aria-label="Gra"></canvas>
+<output id="diag" aria-live="off"></output> <label class="snd"><input type="checkbox" id="opt-snd" checked> dźwięk</label>
+<label class="snd">mapa: <select id="netmap"><option value="osiedle">osiedle</option><option value="miasto">miasto</option></select></label>
+<label class="snd">mecz: <select id="match"><option value="deliver" selected>kurier — dowieź torbę na metę</option>
+<option value="hold">kurier — utrzymaj torbę 20 s</option><option value="">bez meczu</option></select></label>
+<label class="snd">policja: <select id="police"><option value="mild" selected>łagodna (domyślnie)</option><option value="full">pełna (jak w grze solo)</option>
+<option value="off">wyłączona</option></select></label>
+<output id="status" role="status">ZAPROŚ GRACZA (u góry) daje link dla znajomego. Z usługą pokoi: UTWÓRZ POKÓJ albo kod od gospodarza i DOŁĄCZ.</output>
+<p class="lobby"><button id="room-new">UTWÓRZ POKÓJ</button><output id="room-show" aria-label="Kod pokoju"></output>
+<span>albo kod od gospodarza:</span><input id="room-code" type="text" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Kod pokoju">
+<button id="room-join">DOŁĄCZ</button></p>
+<p>Bez usługi pokoi — zaproszenie linkiem (u góry) albo sam: <button id="host">Załóż pokój</button>
+<button id="addbot" disabled title="Bot gra jak człowiek, na tych samych klawiszach">Dodaj bota</button></p>
+<details><summary>Zaproszenia linkiem — jak to działa</summary><p>ZAPROŚ GRACZA daje link dla jednej osoby; każda następna dostaje własny (kilka może czekać naraz,
+  odpowiedź sama trafia do swojego). Gość otwiera link, a strona od razu przygotowuje jego odpowiedź; gospodarz wkleja ją w pole u góry —
+  jedno krótkie wklejenie (ok. 110–170 znaków zamiast ok. 2 KB) zostaje, bo bez usługi pokoi nic innego nie odniesie odpowiedzi.
+  Zaproszenie bez odpowiedzi wygasa po 10 min.</p>
+<p>Prywatność: kod jest w części linku po #, której przeglądarka nie wysyła do serwera gry (ani do <code>http.server</code>). Zostaje za to
+  w czacie, którym link idzie, w przekierowaniach linków i w historii przeglądarki — tak jak dawny długi kod. Zawiera publiczny adres
+  gospodarza i przydaje się ok. 10 min.</p>
+<p>Bez żadnego wklejania w jednej sieci: uruchom u siebie usługę pokoi (<code>cd cloud &amp;&amp; npm install &amp;&amp; npx wrangler dev --ip 0.0.0.0</code>,
+  bez konta Cloudflare) i otwórz grę z <code>?relay=ws://&lt;adres tego komputera&gt;:8787/relay</code> — wtedy działa 5-znakowy kod pokoju
+  (UTWÓRZ POKÓJ / DOŁĄCZ). Druga strona ze starszą wersją gry: dopiszcie <code>?codes=json</code> do adresu (stare, długie kody).</p></details>
+<details><summary>Połączenie przez internet</summary><p>W jednej sieci zostaw puste. Przed zaproszeniem lub dołączeniem wpisz serwery STUN lub TURN jako listę JSON.</p>
+<label>Serwery ICE<textarea id="ice" placeholder='[{"urls":"stun:adres:port"}]' spellcheck="false"></textarea></label></details>
+<div class="opts"><input type="checkbox" id="opt-cam" checked><input type="checkbox" id="opt-box"><input type="checkbox" id="opt-skid" checked>
+<input type="checkbox" id="opt-vec"><input type="checkbox" id="opt-night" checked></div>
+<!-- The town's scripts come from ../osiedle/index.html at start-up (town_demo.mjs): all but the sandbox's own page and test API. -->
+<script type="module" src="./town_demo.mjs"></script></html>

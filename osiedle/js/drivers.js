@@ -1,0 +1,106 @@
+// furki sandbox — NPC drivers reacting to the player (all OWN, KOLEJKA.md wave 1):
+// K8 horn (the car ahead pulls over, or its driver gets out, pulls you out and beats you), K9 siren corridor in a police car,
+// K10 the robbed owner who catches up takes his car back. Shared: pull the player out + beat, the owner drives back into the lane.
+const HORN = { patience: 40, rage: 0.2, ahead: 2.6, lat: 0.6, yieldT: 140, sirenAhead: 7, sirenLat: 1.6, sirenYield: 50, beatDown: 60, run: 0.075, giveUp: 500, lose: 8 };
+function aheadOf(me, V, range, lat) {   // V in front of me, same direction of travel
+  const a = me.st.heading * D2R, dx = V.st.x - me.st.x, dy = V.st.y - me.st.y, lf = dx * Math.sin(a) + dy * Math.cos(a), lr = dx * Math.cos(a) - dy * Math.sin(a);
+  return lf > 0 && lf < range && Math.abs(lr) < lat && Math.abs(wrap(V.st.heading - me.st.heading)) < 40;
+}
+function yieldTo(W, V, t) {   // pull towards the kerb and wait (the turn arc starts on the lane line, so not inside a junction)
+  if (!V.ai || V.ai.hit || V.ai.rejoin || V.ai.arc) return false;
+  const J = junctionAhead(V.st.x, V.st.y, V.ai.d); if (J && Math.hypot(J.x - V.st.x, J.y - V.st.y) < TRAFFIC.box + V.t.L / 2) return false;   // not inside the box; at the stop line it is fine: the 11 c back to the lane end long before the 29 c start lag
+  V.ai.yieldT = Math.max(V.ai.yieldT || 0, t); return true;
+}
+function doorOf(V, out = 0.12) { const a = V.st.heading * D2R; return [V.st.x + Math.cos(a) * (V.t.W / 2 + out), V.st.y - Math.sin(a) * (V.t.W / 2 + out)]; }
+function driverOut(W, V, mode) {   // the driver steps out of his car (the car stays where it stopped, empty, blocking the lane)
+  const [x, y] = pushOutCircle(...doorOf(V, 0.3), 0.09, W);
+  const p = { x, y, h: V.st.heading + 90, spd: HORN.run, col: 'p3', lot: LOTS[0], dir: 1, ci: 0, tx: 0, ty: 0, mode, timer: HORN.giveUp, cool: 0, car: V, driver: true };
+  lockDrop(W, V); V.ai = null; V.st.v = 0; W.peds.push(p); return p;
+}
+function beat(W, V) {   // pull the player out of car V if inside, then knock him down
+  if (!W.foot) { const [x, y] = pushOutCircle(...doorOf(V, 0.42), 0.1, W); W.foot = { x, y, heading: V.st.heading + 90, walking: false }; W.entering = null; }
+  W.foot.down = HORN.beatDown; W.foot.walking = false; W.shake = 4; W.sfx.push({ type: 'knock' });
+}
+function retake(W, p, V) {   // back behind the wheel: drives back into a lane (no snap), then on the rails
+  V.ai = { d: 'N', turn: null, arc: null, wait: 0, hit: 0, cruise: 0.15, rejoin: null }; V.ai.rejoin = rejoinPlan(V); V.ai.d = V.ai.rejoin.d; p.mode = 'gone';
+}
+function stepHorn(W, c, P = W.players[0]) {
+  const me = !P.foot && !P.dead && !P.busted ? P.car : null, press = !!(c.horn && me), edge = press && !P.hornPrev; P.hornPrev = press;
+  if (!me || me.state === 'wreck') { P.sirenOn = false; return; }
+  if (me.t.fork) { if (edge) forkToggle(W, me); return; }
+  if (me.t.tow) { if (edge) towRamp(W, me); return; }   // K29: the platform
+  if (me.t.mix) { if (edge) mixToggle(W, me); return; }   // K36: the chute
+  if (me.t.fire) { if (edge) { me.cannon = !me.cannon; if (!me.cannon) event(W, 'door', 'działko wodne wyłączone'); } return; }   // K25: the water cannon   // K40: on a forklift the action key works the forks
+  if (me.t.ice) { if (edge) { const on = !(me.tuneT > 0); me.tuneT = on ? 1e9 : 0; if (on) W.sfx.push({ type: 'tune' });   // K18: the tune instead of the horn;
+      event(W, 'door', on ? 'grasz melodyjkę — ludzie idą za lodziarką (klakson: koniec)' : 'melodyjka wyłączona'); } return; }   // Z102: it plays until you switch it off — the 'geese' follow you
+  if (me.t.police || me.t.amb) {   // K9: in a police car (Z76: and in an ambulance) the horn key switches the siren; traffic ahead pulls over, waits and returns
+    if (edge) { P.sirenOn = !P.sirenOn; event(W, 'door', P.sirenOn ? 'syrena włączona — auta przed tobą zjeżdżają na bok (założenie)' : 'syrena wyłączona'); }
+    if (P.sirenOn) { if (W.cycle % 24 === 0) W.sfx.push({ type: 'siren' }); for (const V of W.veh) if (V.ai && aheadOf(me, V, HORN.sirenAhead, HORN.sirenLat)) yieldTo(W, V, HORN.sirenYield); }
+    return;
+  }
+  P.sirenOn = false; if (!press) return;
+  if (W.cycle % 9 === 0) W.sfx.push({ type: 'horn' }); stimEmit(W, 'horn', me.st.x, me.st.y, P.id);   // AI-F2: held, one record
+  const V = W.veh.find((U) => U.ai && U.st.v < 0.05 && aheadOf(me, U, HORN.ahead, HORN.lat)); if (!V) return;   // K8: honking at a car standing in front
+  if (V.ai.temper == null) V.ai.temper = W.R() < HORN.rage ? 'angry' : 'calm';   // decided once per driver
+  V.ai.honk = (V.ai.honk || 0) + 1; if (V.ai.honk < HORN.patience) return; V.ai.honk = 0;
+  if (V.ai.temper === 'angry') { driverOut(W, V, 'rage'); event(W, 'door', 'kierowca się wkurzył i wysiada! (założenie)'); }
+  else if (yieldTo(W, V, HORN.yieldT)) event(W, 'door', 'kierowca zjeżdża na bok i cię przepuszcza (założenie)');
+}
+function stepDriverPed(W, p) {   // modes 'rage' (K8), 'back' (walking back to his car), 'chase' (K10 / Z15: the robbed owner)
+  const V = p.car, mine = !W.foot && W.veh[W.drive] === V;
+  if (V.state === 'wreck') { p.mode = 'flee'; p.timer = 60; return true; }
+  if (p.mode === 'rage') {
+    const Q = RAGEAT.on && p.rageAt != null ? W.players.find((R) => R.id === p.rageAt && !R.dead && (R.foot || R.car)) : null;   // Z181: the one he honked at
+    if (Q && Q !== W.players[0]) return rageAt(W, p, Q);   // (the first player — as always below)
+    const tgt = W.foot ? [W.foot.x, W.foot.y] : doorOf(W.veh[W.drive]), d = runTo(p, tgt[0], tgt[1], p.spd); [p.x, p.y] = pushOutCircle(p.x, p.y, 0.09, { veh: [] });
+    if (mine) { p.mode = 'chase'; return true; }   // you took his car while he walked over
+    if (d < 0.35 && !W.dead && (W.foot || W.veh[W.drive].st.v < 0.03) && !(CITY && railUp(W.foot)) && !atWater(W.foot || W.veh[W.drive])) { beat(W, W.veh[W.drive]);
+      // (v118: not up on the rail; Z117 port: nor in the water or a boat — out of his reach)
+      event(W, 'kill', 'wkurzony kierowca wyciągnął cię i pobił (założenie)'); p.mode = 'back'; }
+    else if (--p.timer <= 0 || d > HORN.lose) p.mode = 'back';
+    return true;
+  }
+  const door = doorOf(V), d = runTo(p, door[0], door[1], p.spd); [p.x, p.y] = pushOutCircle(p.x, p.y, 0.09, { veh: [] });
+  if (p.mode === 'back' && mine) p.mode = 'chase';
+  if (CARJACK.on && p.mode === 'chase' && ownerFight(W, p, V, d)) return true;   // Z198: at your door he struggles with you first (below)
+  if (d < 0.35 && V.st.v < 0.03 && !(W.entering && W.entering.V === V)) {
+    if (mine) { beat(W, V); event(W, 'kill', 'właściciel dogonił auto: wyciągnął cię, pobił i odjeżdża (założenie)'); }
+    retake(W, p, V); return true;
+  }
+  if (p.mode === 'chase' && --p.timer <= 0) { p.mode = 'flee'; p.timer = 60; }
+  return true;
+}
+// Z181 (RAGEAT, 5.12): in a game of several, the angry driver goes for the player he honked at (it was always the first player — 30 b away
+// on the town's seed 11 he turned back at once); he pulls that one out of his car and knocks him down, as beat() does to the first
+const RAGEAT = { on: true };   // (off: at the first player, as before)
+function rageAt(W, p, Q) {
+  const V = p.car, tgt = Q.foot ? [Q.foot.x, Q.foot.y] : doorOf(Q.car), d = runTo(p, tgt[0], tgt[1], p.spd); [p.x, p.y] = pushOutCircle(p.x, p.y, 0.09, { veh: [] });
+  if (!Q.foot && Q.car === V) { request(W, p, 'chase'); return true; }   // he took the driver's car while he walked over
+  if (d < 0.35 && (Q.foot || Q.car.st.v < 0.03) && !(CITY && railUp(Q.foot)) && !atWater(Q.foot || Q.car)) {
+    if (!Q.foot) { const [x, y] = pushOutCircle(...doorOf(Q.car, 0.42), 0.1, W); Q.foot = { x, y, heading: Q.car.st.heading + 90, walking: false }; Q.entering = null; }
+    Q.foot.down = HORN.beatDown; Q.foot.walking = false; W.sfx.push({ type: 'knock', x: Q.foot.x, y: Q.foot.y });
+    event(W, 'kill', 'wkurzony kierowca wyciągnął cię i pobił (założenie)', Q.id); request(W, p, 'back'); }
+  else if (--p.timer <= 0 || d > HORN.lose) request(W, p, 'back');
+  return true; }
+// Z198 (Michał 5.12: „Odbijanie auta przez wkurzonego okradzionego kierowcę powinno być nieco wolniejsze — teraz kierowca podbiega, znika, a my
+// teleportujemy się już leżąc na ziemi… to powinno trwać podobnie jak aresztowanie z paskiem postępu”, OWN): the robbed owner who reaches your
+// door struggles with you 46 steps (2 s at 23/s; the WYCIĄGANIE bar over the car, as the officers' — police_tackle.js barOf, the network's
+// frame carries it), standing at the door. Drive 0.5 b off meanwhile and he loses his grip: he falls, lies 40 steps, then runs after you again;
+// the bar full — he pulls you out (you land beside the car, down a moment, as beat()), gets in and drives off. Any player, not only the first.
+// CARJACK.on = false: at the door he takes the car back at once (v188), byte for byte.
+const CARJACK = { on: true, T: 46, slip: 0.5, fall: 40, reach: 0.35, still: 0.03 };
+function ownerFight(W, p, V, d) {   // → true: this step is the struggle's (or its end)
+  if (p.jack && W.cycle - p.jack.c > 1) p.jack = null;   // (knocked off his feet meanwhile, or punched: a struggle starts over)
+  const Q = W.players.find((R) => !R.foot && R.car === V && !R.dead && !R.busted), J = p.jack;
+  if (!Q || W.players.some((R) => R.entering && R.entering.V === V)) { p.jack = null; return false; }   // out of it already: he gets in as before
+  if (!J) { if (d >= CARJACK.reach || Math.abs(V.st.v) >= CARJACK.still) return false; p.jack = { t: 0, x: V.st.x, y: V.st.y, id: Q.id, c: W.cycle };   // he has the handle
+    event(W, 'hit', 'właściciel szarpie drzwi — odjedź, zanim Cię wyciągnie!', Q.id); return true; }
+  if (Math.hypot(V.st.x - J.x, V.st.y - J.y) > CARJACK.slip) {   // you drove off: he lost his grip and fell
+    const left = p.timer; p.jack = null; request(W, p, 'down'); p.timer = CARJACK.fall; p.after = ['chase', Math.max(60, left), W.cycle + 1e9];
+    W.sfx.push({ type: 'knock', x: p.x, y: p.y }); event(W, 'hit', 'właściciel puścił klamkę i wyłożył się jak długi', Q.id); return true; }
+  const [dx, dy] = doorOf(V); [p.x, p.y] = pushOutCircle(dx, dy, 0.09, { veh: [] }); p.h = Math.atan2(V.st.x - p.x, V.st.y - p.y) / D2R; p.walking = false;
+  J.t++; J.c = W.cycle; const v = Math.min(1, J.t / CARJACK.T); Q.pull = Q.pullC === W.cycle ? Math.max(Q.pull, v) : v; Q.pullC = W.cycle;   // the bar (barOf)
+  if (J.t < CARJACK.T) return true;
+  const [x, y] = pushOutCircle(...doorOf(V, 0.42), 0.1, W); Q.foot = { x, y, heading: V.st.heading + 90, walking: false, down: HORN.beatDown }; Q.entering = null;
+  if (Q === W.players[0]) W.shake = 4; W.sfx.push({ type: 'knock', x, y }); p.jack = null;
+  event(W, 'kill', 'właściciel wyrwał Cię zza kierownicy i odjeżdża swoim autem (założenie)', Q.id); retake(W, p, V); return true; }
