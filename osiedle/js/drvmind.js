@@ -1,0 +1,146 @@
+// @furki rank=1190 core
+// @furki export=ARCH,ARCH_D,DRVM,archOf,archWeights,driverOf,amberGo,DRVH,hornStep,cityUturn,BUSTURN,queueOn,turnRoom,backFree,BUSREJOIN
+// @furki switch=AMBERSAFE url=- default=on z=Z190,Z197 v=v200 — AMBERSAFE=0: a retiree on a stale green no longer eases off to stop at the line (drvmind.js)
+// @furki switch=REJOIN url=- default=on z=Z190,Z197 v=v200 — REJOIN=0: a rejoining car presses on a wall again (drvmind.js); all six off: the town as v199)
+// @furki switch=BUSTURN url=busturn default=on z=Z153 d=D173 v=v228 — BUSTURN=0: a town car turns round with no look at its body's sweep, the queue behind it never, a bus never (drvmind.js
+// @furki switch=BUSTURN — BUSTURN; the town as v227)
+// furki — MANIFEST-AI AI-T2 (§4.7; D105, OWN): who drives a town car. drvOf (traits.js, AI-F4) gives each driver his numbers from the
+// world's seed and the car's uid; drvmind picks his archetype, weighted by the district he sets off in and the hour (W.hour), which shifts
+// them: the taxi driver squeezes in (faster, a shorter headway, through on an early amber), the retiree never (slower, a longer headway,
+// he stops on amber), the delivery driver steady, the commuter the middle, "Seba" fast and close. In the town the cruise speed comes from
+// here instead of a draw of W.R (the traffic's shared stream). Plain JSON on V.ai.drv; the estate's drivers as before.
+const ARCH = { commuter: { w: 40, v: 1, T: 1, amber: 0.25 }, taxi: { w: 15, v: 1.12, T: 0.75, amber: 0.8 }, delivery: { w: 15, v: 0.94, T: 1, amber: 0.3 },
+  retiree: { w: 15, v: 0.9, T: 1.25, amber: 0 }, seba: { w: 15, v: 1.2, T: 0.6, amber: 0.9 } };
+const ARCH_D = { srodmiescie: { taxi: 2 }, zaklady: { delivery: 2 }, stocznia: { delivery: 2 }, port: { delivery: 1.5 }, osiedle: { retiree: 1.5 }, ogrody: { retiree: 2 } };
+const DRVM = { amberT: 8, night: [22, 5], on: true };   // through on amber: its first 8 steps, a leaning over 1/2 (on: false — v156's drivers)
+const archNight = (h) => h >= DRVM.night[0] || h < DRVM.night[1];   // (by night no retirees, twice the taxis and Sebas)
+function archWeights(kind, hour) { const o = {};
+  for (const [k, A] of Object.entries(ARCH)) o[k] = A.w * ((ARCH_D[kind] || {})[k] || 1) * (archNight(hour) ? (k === 'retiree' ? 0 : k === 'taxi' || k === 'seba' ? 2 : 1) : 1);
+  return o; }
+function archOf(seed, uid, kind, hour) { const Wt = archWeights(kind, hour), tot = Object.values(Wt).reduce((a, b) => a + b, 0);
+  let u = u01(h32(seed | 0, uid | 0, RND.DRV, 40)) * tot; for (const [k, w] of Object.entries(Wt)) { if ((u -= w) < 0) return k; } return 'commuter'; }
+const areaKind = (x, y) => ((CITY && CITY.areas || []).find((Q) => x >= Q.x0 && x < Q.x1 && y >= Q.y0 && y < Q.y1) || { kind: 'osiedle' }).kind;
+function driverOf(W, uid, x, y) {   // → V.ai.drv: drvOf's numbers, the archetype, its cruise speed (b/step), headway factor and amber leaning
+  const s = W.seed | 0, d = drvOf(s, uid), kind = areaKind(x, y), arch = archOf(s, uid, kind, W.hour ?? DAYCLOCK.start), A = ARCH[arch], [c0, c1] = TRAFFIC.cruise;
+  const base = c0 + (c1 - c0) * (d.v0 - DRVR.v0[0]) / (DRVR.v0[1] - DRVR.v0[0]);
+  return { ...d, arch, kind, cruise: Math.round(Math.min(c1 * 1.2, Math.max(c0 * 0.8, base * A.v)) * 1e4) / 1e4, Tk: Math.round(A.T * d.T / 39 * 1e3) / 1e3,
+    amber: A.amber, redRun: arch === 'retiree' ? 0 : d.redRun }; }
+const amberGo = (ai, t) => !!ai.drv && ai.drv.amber > 0.5 && t < TRAFFIC.light.green + DRVM.amberT;   // (t: the phase's clock — amber starts at green's end)
+// v200 fix (ai_t2_drivers, seed 7: a retiree at 0.1 b/step 0.06 b before the stop line when amber came — he braked and stopped 0.05 b
+// over it, an amber taken; any change of the town's timing could put a retiree there, as base's seed 23 at amber's first step): AMBERSAFE — a
+// driver who never goes on amber (amber 0: the retiree), in the last quarter of a green (stale) eases off so he can always stop at the line
+// (his speed v with v/2 + v²/(2·decel) ≤ the way to the line); too close to stop at the line any more, he waits there for the next green.
+// Town only. On by default; FURKI_AMBERSAFE = false in a headless core (build_core.sh AMBERSAFE=0) — as before
+const AMBERSAFE = { on: typeof FURKI_AMBERSAFE !== 'undefined' ? !!FURKI_AMBERSAFE : true, stale: 0.75, min: 0.02 };
+const amberSafe = (ai, t) => AMBERSAFE.on && CITY && !!ai.drv && ai.drv.amber === 0 && t >= TRAFFIC.light.green * AMBERSAFE.stale;
+const amberSafeV = (s) => (s <= 0 ? 0 : TRAFFIC.decel * (Math.sqrt(0.25 + 2 * s / TRAFFIC.decel) - 0.5));   // (the largest v that stops within s)
+// AI-T3 (§4.7 the ladder; D106, OWN): a town driver stopped by a car nobody drives, by you on foot or by a walker off the zebras honks
+// when his patience runs out (60–300 steps, drvOf's patience; at a walker in the road ≤ 40), then every 60 steps; a horn near shortens
+// the patience of the stopped cars round it (a chain); after 3 honks a quick-tempered one (rageProb in its top half) gets out to argue (K8's
+// 'rage'); after 4 at a standing car he turns round where the other lane is free and drives another way. The estate as before (S2).
+const DRVH = { every: 60, ped: 40, chain: 30, chainR: 4, rage: 3, turn: 4, temper: 0.15, on: true };   // (temper: the top half of drvOf's rageProb, 0–0.3)
+function hornStep(W, V, target, vi) {   // (vi: V's index in tick()'s car loop, skan.js)   // railStep, the town: one step of the ladder for a car that stands
+  if (BUSTURN.on && V.ai.backUp > 0) return backStep(W, V);   // Z153: backing off for its turn round
+  const ai = V.ai, st = V.st; if (!DRVH.on || !CITY || st.v >= 0.05 || ai.arc) { ai.hornT = 0; if (st.v >= 0.05) ai.honks = 0; return false; }   // (standing:
+  // IDM's last creep to 0.48 b behind the leader and the inching after the start lag count as standing)
+  const w = ai.waitOn, car = w && w.st && !w.ai && w.st.v < 0.01, J = junctionAhead(st.x, st.y, ai.d), mid = !J || Math.hypot(J.x - st.x, J.y - st.y) > 3.5 + V.t.L / 2;
+  const a = st.heading * D2R, sa = Math.sin(a), ca = Math.cos(a), h0 = V.t.L / 2 - 0.05, h1 = V.t.L / 2 + 1.3;   // (z231 v251: the sine, cosine and window once a car)
+  const front = (x, y) => { const rx = x - st.x, ry = y - st.y, f = rx * sa + ry * ca;   // (before his bonnet, 1.3 b: targetSpeed's window shrinks when he stands)
+    return f > h0 && f < h1 && Math.abs(rx * ca - ry * sa) < 0.45; };
+  const pl = () => w === 'player' || W.players.some((Q) => Q.foot && !atWater(Q.foot) && front(Q.foot.x, Q.foot.y));   // (Z117 port: a swimmer under the deck: nobody there)
+  const ped = () => { if (w === 'ped') return true; const PL = W.peds, C = SKAN.on ? skanCarPeds(W, V, 'horn', vi) : null, r = h1 + 0.45;   // (zwyd: the people's copy as a sieve —
+    for (let i = 0; i < PL.length; i++) { const p = PL[i]; if (skanFar(C, i, p, st.x, st.y, r)) continue;   // skan.js; a person in his window is within h1 + 0.45 on an axis)
+      if (p.mode !== 'dead' && p.mode !== 'gone' && front(p.x, p.y) && !atWater(p)) return true; } return false; };
+  // (z231 v251: pl and ped asked only when the reasons before them are not — pure tests, the same answer; the town's 4 players: −1 % of a step)
+  const why = car ? 'car' : pl() ? 'player' : mid && ped() ? 'ped' : BUSTURN.on && queueOn(w) ? 'queue' : null; if (!why) { ai.hornT = 0; return false; }
+  const P = Math.round(60 + 240 * (ai.drv ? ai.drv.patience : 0.5)), due = why === 'ped' ? Math.min(DRVH.ped, P) : ai.honks ? DRVH.every : P;
+  if (++ai.hornT < due) return false; ai.hornT = 0; ai.honks = (ai.honks || 0) + 1;
+  W.sfx.push({ type: 'horn', x: st.x, y: st.y, npc: true }); stimEmit(W, 'horn', st.x, st.y, null);
+  for (const U of W.veh) if (U !== V && U.ai && U.st.v < 0.01 && Math.hypot(U.st.x - st.x, U.st.y - st.y) < DRVH.chainR) U.ai.hornT = (U.ai.hornT || 0) + DRVH.chain;
+  if (ai.honks === DRVH.rage && why !== 'ped' && why !== 'queue' && ai.drv && ai.drv.rageProb > DRVH.temper) { const d = driverOut(W, V, 'rage');   // Z181 (MPFIX): at whom
+    const Q = W.players.find((R) => R.foot && !atWater(R.foot) && front(R.foot.x, R.foot.y)) || W.players.find((R) => !R.foot && R.car && R.car === w);
+    if (RAGEAT.on && Q) d.rageAt = Q.id; return true; }   // (he honked — the player standing before his bonnet, or whose car he waits on)
+  if (ai.honks >= DRVH.turn && (why === 'car' || why === 'queue')) return cityUturn(W, V);
+  return false; }
+function cityUturn(W, V, noBack) {   // turn round here, mid-street, when the other lane is free (no junction within reach; a bus only with BUSTURN): a new way from the next junction
+  const ai = V.ai, st = V.st, hz = ai.d === 'E' || ai.d === 'W', R = CITYRUNS.find((Q) => Q.hz === hz && (hz ? Math.abs(st.y - Q.c) < 1.5 && st.x >= Q.a && st.x <= Q.b
+    : Math.abs(st.x - Q.c) < 1.5 && st.y >= Q.a && st.y <= Q.b)); if (!R || (V.t.bus && !BUSTURN.on) || !ai.trip) return false;
+  if (typeof xingNoTurn === 'function' && xingNoTurn(V)) return false;   // Z305 (D412): never by a level crossing (railx.js)
+  const back = BACK[ai.d], c = hz ? { x: st.x, y: R.c } : { x: R.c, y: st.y }, Jb = junctionAhead(st.x, st.y, back);
+  if (Jb && Math.hypot(Jb.x - st.x, Jb.y - st.y) < TRAFFIC.box + V.t.L) return false; const [ox, oy] = laneOff(back, c.x, c.y, 0);
+  if (W.veh.some((U) => U !== V && Math.hypot(U.st.x - (c.x + ox), U.st.y - (c.y + oy)) < 1.6)) return false;   // (room on the other lane)
+  if (BUSTURN.on) { const b = turnRoom(W, V, R, c, back); if (b == null) return false;   // Z153: its body's sweep clear, or backed off first
+    if (b > 0) { if (noBack) return false; ai.backUp = b; W.tripStats.backoffs = (W.tripStats.backoffs || 0) + 1; return backStep(W, V); } }
+  const plan = uturnFrom(V, planTurn(c, ai.d, back, false)); lockDrop(W, V); ai.arc = plan; ai.ang = plan.a0; ai.turn = back; ai.turnFor = 'u' + W.cycle;
+  ai.trip.path = []; ai.trip.via.push([-1, -1, W.cycle, 'zawraca: droga zastawiona']); ai.honks = 0; W.tripStats.uturns = (W.tripStats.uturns || 0) + 1; return true; }
+// Z153 (D173, OWN; own finding 4.12): at a town's start a queue stood 40–120 s behind your parked car. Measured (z153_queue_probe, seeds
+// 1–16, 3000 steps, both boards): the first car behind it honked 4 times and began its turn round, but its half circle (R 0.75) swept its
+// front into your car's rear 0.8 b ahead — its arc's own path check stopped it at 4–11° and it stood there for good (on an arc the ladder
+// is off); everyone behind it waited on a car with a driver, so never entered the ladder; and a bus was not let turn round at all.
+// BUSTURN: (1) before the half circle the body's sweep (box + 0.05 b at 13 poses, and the arc's own probe points every 0.025 b, traffic.js inPath) must
+// be clear of every vehicle; if not, it backs straight along its lane (0.02 b a step, ≤ 0.6 b, ≥ 0.1 b kept from whoever is behind) to
+// where it is, then turns; (2) the street must hold the sweep (its radius within half the street; never a one-way street, across a median
+// or from an avenue's outer lane) and the oncoming lane be clear 7 b ahead; (3) a car standing in a chain of waits whose head is a
+// standing car nobody drives honks and turns round as the head does ('queue' — never gets out to argue); (4) a bus is let turn round:
+// its longer body is what (1) and (2) check. The town's bus has no line (W.stops is empty there; it drives trips as a car does), so after
+// the turn it re-plans to the same goal from the next junction (trips.js routeTurn). Overtaking by the oncoming lane stays with D31.
+// Town only; ?busturn=0, FURKI_BUSTURN = false (build_core.sh BUSTURN=0): every step as v227
+const BUSTURN = { on: MAPCAP.townTraffic && CITYSW('busturn', typeof FURKI_BUSTURN !== 'undefined' ? FURKI_BUSTURN : true), m: 0.05, back: 0.02, maxBack: 0.6,
+  rear: 0.1, chain: 12, clear: 7 };
+function queueOn(w) {   // the chain of waits from w ends at a standing car nobody drives (each one in it standing)
+  for (let k = 0; k < BUSTURN.chain && w && w.st; k++) { if (!w.ai) return w.st.v < 0.01; if (w.st.v >= 0.05) return false; w = w.ai.waitOn; }
+  return false; }
+function bodyPoly(V, x, y, h, m) { const a = h * D2R, f = [Math.sin(a), Math.cos(a)], r = [Math.cos(a), -Math.sin(a)], hl = V.t.L / 2 + m, hw = V.t.W / 2 + m;
+  return { f, r, poly: [[x + f[0] * hl + r[0] * hw, y + f[1] * hl + r[1] * hw], [x + f[0] * hl - r[0] * hw, y + f[1] * hl - r[1] * hw],
+    [x - f[0] * hl - r[0] * hw, y - f[1] * hl - r[1] * hw], [x - f[0] * hl + r[0] * hw, y - f[1] * hl + r[1] * hw]] }; }
+function sweepClear(V, near, A) {   // V's body along the half circle A, and the arc's probe points, against the vehicles near
+  const sg = Math.sign(A.sweep), Us = near.map((U) => ({ U, o: bodyPoly(U, U.st.x, U.st.y, U.st.heading, 0) }));
+  for (let k = 0; k <= 96; k++) { const ang = A.a0 + sg * Math.PI * k / 96, px = A.C[0] + Math.sin(ang) * A.R, py = A.C[1] + Math.cos(ang) * A.R;   // (the probes
+    // every 0.025 b: at 13 the arc's own check found a corner of your car's box between two — it stood on its arc at 17°)
+    const o = k % 8 ? null : bodyPoly(V, px, py, ang / D2R + (A.sweep > 0 ? 90 : -90), BUSTURN.m);
+    for (const { U, o: q } of Us) if ((k && inPath(U, px, py)) || (o && sat(o.poly, q.poly, [o.f, o.r, q.f, q.r]))) return false; }
+  return true; }
+function turnRoom(W, V, R, c, back) {   // how far V backs before its half circle (0: none), or null — no turn round here
+  const ai = V.ai, st = V.st, [dx, dy] = DIRS[ai.d], [lx, ly] = laneOff(ai.d, c.x, c.y, 0), rad = Math.abs(lx || ly), rho = Math.hypot(rad + V.t.W / 2, V.t.L / 2);
+  if (R.o.dir || R.o.med || Math.abs((st.x - c.x - lx) * dy - (st.y - c.y - ly) * dx) > 0.1 || rho + BUSTURN.m > R.w / 2) return null;   // (the street)
+  const Ja = junctionAhead(st.x, st.y, ai.d); if (Ja && Math.hypot(Ja.x - st.x, Ja.y - st.y) < TRAFFIC.box + rho) return null;   // (not into a junction)
+  const near = W.veh.filter((U) => U !== V && !apart(V, U) && !atWater(U) && Math.hypot(U.st.x - st.x, U.st.y - st.y) < V.t.L + U.t.L + 3);
+  const [bx, by] = laneOff(back, c.x, c.y, 0);   // (the oncoming lane clear BUSTURN.clear b ahead, moving or not)
+  if (W.veh.some((U) => U !== V && !apart(V, U) && Math.abs((U.st.x - c.x - bx) * dy - (U.st.y - c.y - by) * dx) < 0.6
+    && (U.st.x - st.x) * dx + (U.st.y - st.y) * dy > -V.t.L && (U.st.x - st.x) * dx + (U.st.y - st.y) * dy < BUSTURN.clear)) return null;
+  for (let b = 0; b <= BUSTURN.maxBack + 1e-9; b += 0.05) { const cb = { x: c.x - dx * b, y: c.y - dy * b };
+    if (b && !backFree(W, V, b, near)) return null;   // (whoever is behind: no further)
+    if (sweepClear(V, near, planTurn(cb, ai.d, back, false))) return Math.round(b * 100) / 100; }
+  return null; }
+function backFree(W, V, b, near) {   // V's body b back along its lane: ≥ BUSTURN.rear from every vehicle, nobody on foot there
+  const st = V.st, [dx, dy] = DIRS[V.ai.d], x = st.x - dx * b, y = st.y - dy * b, o = bodyPoly(V, x, y, st.heading, BUSTURN.rear);
+  for (const U of near || W.veh) { if (U === V || apart(V, U)) continue; const q = bodyPoly(U, U.st.x, U.st.y, U.st.heading, 0); if (sat(o.poly, q.poly, [o.f, o.r, q.f, q.r])) return false; }
+  const foot = (p) => { const rx = p.x - x, ry = p.y - y; return Math.abs(rx * dx + ry * dy) < V.t.L / 2 + BUSTURN.rear + 0.2 && Math.abs(rx * dy - ry * dx) < V.t.W / 2 + 0.25; };
+  return !W.peds.some((p) => p.mode !== 'dead' && p.mode !== 'gone' && !atWater(p) && foot(p)) && !W.players.some((Q) => Q.foot && !atWater(Q.foot) && foot(Q.foot)); }
+function backStep(W, V) {   // one step of backing straight along its lane; at its end the turn round (or, when blocked, standing again)
+  const ai = V.ai, st = V.st, [dx, dy] = DIRS[ai.d], s = Math.min(BUSTURN.back, ai.backUp);
+  if (!backFree(W, V, s)) { ai.backUp = 0; st.v = 0; if (ai.backFor) ai.backFor = null; return false; }   // (someone came behind: it stops; the ladder tries again in 60 steps)
+  st.x -= dx * s; st.y -= dy * s; st.v = 0; ai.backUp = Math.round((ai.backUp - s) * 1e6) / 1e6;
+  if (ai.backUp <= 0) { ai.backUp = 0; if (ai.backFor === 'unit') { ai.backFor = null; townUturn(W, V, true); } else cityUturn(W, V, true); }   // (UNITTURN: a unit's own turn round, services_town.js)
+  return true; }
+// v200 fix (traffic_regress in the town, seeds 7 and 23: a bus stood 7515 c in the ring's south-west corner by the parked player car — the
+// kind of v199's C76): knocked off its way in the corner (two cars turning there touched), the rejoin driver crawled towards its lane and
+// nosed into a building's wall; his rule backed off only from a car or a person in front, so he pressed on the wall, was knocked again by
+// it every 45 c and stood there in view for good. REJOIN: in the town a wall (a fixed box) within a hand's breadth of his front (or of his
+// rear when backing) is in the way as a car is — he backs off 40 c and tries again at another angle; and his count of blocked steps starts
+// at 0 (it started undefined: a driver blocked from his first step counted NaN and never backed off — the bus's last 9772 c). On by default;
+// FURKI_REJOIN = false in a headless core (build_core.sh REJOIN=0) — as before
+const REJOIN = { on: typeof FURKI_REJOIN !== 'undefined' ? !!FURKI_REJOIN : true, gap: 0.15 };
+// Z262 (D195, OWN, 18.12, found with Z238's taxi: city_traffic on the town, seed 7 — a bus stood 3228 c in view by the parked player car):
+// two buses turning W at the junction by your car touched (c 2455); the one knocked off its arc rejoined towards its lane and its front corner
+// pressed on your parked car, which knocked it every step — 6 knocks in 600 c, so it was 'lost' (traffic.js wedged). When the knock wore
+// off its rejoin backed off and brought it back onto its lane, aligned — but only a LOSTV retry cleared 'lost', so it stood there on the
+// rails for good (a lost driver stays put, traffic.js railStep); the retry never came, its centre 0.8 b from your car's ('a player's car
+// touches'), and a lost car in view is never recycled. BUSREJOIN: any rejoin that brings a lost car back onto its lane makes it a driver on
+// the rails again (its knock count anew), as a retry does. Town only (on: the board has the town's traffic)
+const BUSREJOIN = { on: !!MAPCAP.townTraffic };
+function rejoinWall(V, f, s) {   // a fixed box (no tree: its trunk is small) right before the car's front (s 1) or rear (s −1), across its width
+  const st = V.st, k = V.t.L / 2 + REJOIN.gap, r = [f[1], -f[0]];
+  for (const q of [-0.5, 0, 0.5]) { const x = st.x + f[0] * k * s + r[0] * q * V.t.W, y = st.y + f[1] * k * s + r[1] * q * V.t.W;
+    if (fixedNear(x - 0.01, y - 0.01, x + 0.01, y + 0.01).some((F) => F.kind !== 'tree' && x > F.x0 && x < F.x1 && y > F.y0 && y < F.y1)) return true; }
+  return false; }

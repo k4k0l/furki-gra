@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furki · gra przez sieć</title>
+<style>
+*{box-sizing:border-box}body{background:#14100c;color:#f1e8d8;font:16px system-ui,sans-serif;margin:1rem auto;padding:0 1rem;max-width:62rem}h1{font-size:1.5rem}
+button,textarea{font:inherit}button{padding:.4rem .8rem;margin:.2rem .2rem .2rem 0}textarea{width:100%;height:4.5rem;font-size:12px}
+#world{width:100%;aspect-ratio:4/3;display:block;background:#1d1812;border:1px solid #3a2e22}#diag{font:12px ui-monospace,monospace;color:#ffb347;min-height:1.2em}
+.opts{display:none}.snd{font-size:12px;color:#c9b89c;margin-left:1rem}.snd select:disabled{opacity:.45}
+#room-show{display:inline-block;font:700 1.6rem ui-monospace,monospace;letter-spacing:.25em;color:#ffb347;vertical-align:middle;margin:0 .6rem}
+#room-code{font:1.1rem ui-monospace,monospace;width:6.5em;text-transform:uppercase;letter-spacing:.15em;padding:.35rem}.lobby{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.bar{border:1px solid #4a3b2a;background:#14100c;padding:.2rem .6rem;margin:.6rem 0}.bar.live{border:2px solid #ffb347;box-shadow:0 3px 10px #000c}
+.bar p{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}.bar [hidden]{display:none}
+.bar input{flex:1 1 16rem;min-width:0;font:13px ui-monospace,monospace;padding:.4rem;background:#211a12;color:#f1e8d8;border:1px solid #6b5a3e}
+.bar .main{font-weight:700;background:#ffb347;color:#14100c;border:0}#invite-say{flex:1 1 20rem}#invites{list-style:none;margin:.2rem 0;padding:0;font-size:14px}
+#invites button{padding:.1rem .5rem;font-size:13px}
+#qr-row canvas{image-rendering:pixelated;width:220px;height:220px;border:0}#out-row.answer input{font:600 17px ui-monospace,monospace;padding:.55rem;border:2px solid #ffb347}#invite-warn{color:#ffb347;font-size:14px}
+</style>
+<h1>Furki · gra przez sieć</h1>
+<!-- Z260 (17.12, own; docs/play-2026-12-17.md finding 13): before a room exists, a start panel with the two ways in above the fold, instead of an
+  empty game box under a block of rules (town_demo.mjs: body.prestart while there is no room, no guest, no invitation; the rows below as they were) -->
+<style>#start-panel{display:none;margin:.2rem 0 1.2rem}body.prestart #start-panel{display:block}body.prestart #world,body.prestart #diag,body.prestart #start-panel+p{display:none}
+#start-panel .big{display:flex;flex-wrap:wrap;gap:.9rem;margin:.5rem 0}#start-panel .big button{font:700 1.4rem system-ui,sans-serif;padding:.95rem 1.8rem;margin:0;border-radius:6px;cursor:pointer}
+#start-host{background:#ffb347;color:#14100c;border:0}#start-watch{background:#14100c;color:#d9c7a8;border:2px dashed #ffb347}#start-join{background:#241a10;color:#ffcf8a;border:2px solid #ffb347}#start-panel p{margin:.35rem 0;color:#d9c7a8;max-width:44rem}
+#start-join-row{display:flex;flex-wrap:wrap;gap:.5rem}#start-join-row[hidden]{display:none}#start-code{flex:1 1 20rem;min-width:0;font:15px ui-monospace,monospace;padding:.55rem;background:#211a12;
+color:#f1e8d8;border:1px solid #ffb347}#start-go{font-weight:700;background:#ffb347;color:#14100c;border:0}</style>
+<section id="start-panel" aria-label="Jak zacząć grę przez sieć">
+<p class="big"><button id="start-host">Załóż pokój</button><button id="start-join">Dołącz</button><button id="start-watch" title="Trybuna (Z311): patrzysz na cudzy mecz bez auta">Oglądaj</button></p>
+<p id="start-join-row" hidden><input id="start-code" type="text" autocomplete="off" spellcheck="false" placeholder="Wklej link zaproszenia albo kod pokoju od gospodarza"
+  aria-label="Link zaproszenia albo kod pokoju"> <button id="start-go">Dołącz</button></p>
+<p>Załóż pokój: dostaniesz link zaproszenia dla znajomego. Dołącz: wklej link albo kod, który dostałeś od gospodarza. Mapę, mecz i policję
+  wybierasz niżej, zanim założysz pokój. Jazda: strzałki albo WASD, E wsiada, F strzela, M mapa.</p>
+<p>Oglądaj (trybuna): wklej link zaproszenia albo kod pokoju od gospodarza — patrzysz bez auta i nie zajmujesz miejsca gracza; 1–8 kamera za graczem,
+  0 wolna kamera, na żywo tabela (punkty, zabici, kasa, broń) i Taśma mistrza gry; „Zapisz mecz” daje plik do odtworzenia bez sieci.
+  Bez nikogo: <a href="?trybuna=demo">scenka — dwa boty w pokoju</a> · <a href="?replay=1">odtwórz zapis meczu</a>.</p>
+</section>
+<p>Strzałki albo WASD prowadzą, spacja hamuje (pieszo: skok), Shift to sprint pieszo, F albo Ctrl strzela (z auta pistolet i karabin, w lewo), X i Z zmieniają broń, E wsiada i wysiada, H trąbi, M pokazuje mapę (w rogu, całą, wyłączoną).
+  Gospodarz liczy grę, goście widzą swój kawałek. Mapę wybiera gospodarz przed założeniem pokoju: osiedle, miasto nad zatoką (rzeka, mosty, prom,
+  kolejka) albo stare miasto z wyspą (albo wieś z polami
+  i traktorami) — gość z zaproszeniem do innej mapy przestawia się sam. Mecz kuriera (tylko na osiedlu): zdobądź torbę i dowieź ją na metę
+  albo utrzymaj ją 26 s; kto pierwszy wygra 3 rundy, wygrywa mecz.</p>
+<div id="invite-bar" class="bar">
+<p><button id="offer" class="main">ZAPROŚ GRACZA</button> <output id="invite-say" aria-live="polite">Dostaniesz link dla jednej osoby — ona go tylko otwiera.
+  Ona odsyła Ci krótki kod (ok. 60 znaków), Ty go wklejasz — i gracie.</output></p>
+<p id="link-row" hidden><input id="invite-link" type="text" readonly aria-label="Link zaproszenia"> <button id="copy-link" class="main">KOPIUJ LINK</button>
+  <button id="share" hidden>UDOSTĘPNIJ</button></p>
+<p id="qr-row" hidden><canvas id="invite-qr" width="220" height="220" aria-label="Kod QR z linkiem zaproszenia"></canvas>
+  <span>Drugie urządzenie albo telefon: zeskanuj ten kod aparatem — otworzy link zaproszenia.</span></p>
+<p id="out-row" hidden><span id="out-label">albo sam kod:</span> <input id="outgoing" type="text" readonly aria-label="Kod do przekazania drugiej osobie">
+  <button id="copy-code">KOPIUJ KOD</button><button id="copy-answer" class="main" hidden>KOPIUJ KOD</button>
+  <button id="share-answer" hidden>WYŚLIJ</button></p>
+<p><input id="incoming" type="text" autocomplete="off" spellcheck="false" placeholder="Wklej tu kod gościa albo link zaproszenia (Ctrl+V) — może być cała wiadomość"
+  aria-label="Kod od drugiej osoby"> <button id="apply" disabled>Przyjmij odpowiedź</button> <button id="join">Dołącz z zaproszenia</button>
+  <button id="cancel" disabled>Rozłącz lub anuluj zaproszenie</button></p>
+<ul id="invites"></ul><p id="invite-warn" hidden></p></div>
+<canvas id="world" aria-label="Gra"></canvas>
+<output id="diag" aria-live="off"></output> <label class="snd"><input type="checkbox" id="opt-snd" checked> dźwięk</label>
+<label class="snd">mapa: <select id="netmap"><option value="osiedle">osiedle</option><option value="zatoka">miasto</option><option value="miasto">stare miasto</option>
+  <option value="wies">wieś</option></select></label>
+<label class="snd">mecz: <select id="match"><option value="deliver" selected>kurier — dowieź torbę na metę</option>
+<option value="hold">kurier — utrzymaj torbę 20 s</option><option value="">bez meczu</option></select></label>
+<label class="snd">policja: <select id="police"><option value="mild" selected>łagodna (domyślnie)</option><option value="full">pełna (jak w grze solo)</option>
+<option value="off">wyłączona</option></select></label>
+<output id="status" role="status">ZAPROŚ GRACZA (u góry) daje link dla znajomego. Z usługą pokoi: UTWÓRZ POKÓJ albo kod od gospodarza i DOŁĄCZ.</output>
+<p class="lobby"><button id="room-new">UTWÓRZ POKÓJ</button><output id="room-show" aria-label="Kod pokoju"></output>
+<span>albo kod od gospodarza:</span><input id="room-code" type="text" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Kod pokoju">
+<button id="room-join">DOŁĄCZ</button></p>
+<p>Na razie bez nikogo (zaprosisz potem): <button id="host">Graj sam</button>
+<button id="addbot" disabled title="Bot gra jak człowiek, na tych samych klawiszach">Dodaj bota</button></p>
+<details><summary>Zaproszenia linkiem — jak to działa</summary><p>ZAPROŚ GRACZA daje link dla jednej osoby; każda następna dostaje własny (kilka może czekać naraz,
+  odpowiedź sama trafia do swojego); na telefonie albo drugim komputerze wystarczy zeskanować kod QR obok linku. Gość otwiera link, a strona
+  od razu przygotowuje jego krótki kod (ok. 60 znaków); gospodarz wkleja go gdziekolwiek na stronie — może wkleić całą wiadomość z czatu,
+  kod sam się znajdzie. To jedno krótkie wklejenie zostaje, bo bez usługi pokoi nic innego nie odniesie odpowiedzi.
+  Zaproszenie bez odpowiedzi wygasa po 10 min.</p>
+<p>Prywatność: kod jest w części linku po #, której przeglądarka nie wysyła do serwera gry (ani do <code>http.server</code>). Zostaje za to
+  w czacie, którym link idzie, w przekierowaniach linków i w historii przeglądarki — tak jak dawny długi kod. Zawiera publiczny adres
+  gospodarza i przydaje się ok. 10 min.</p>
+<p>Bez żadnego wklejania w jednej sieci: uruchom u siebie usługę pokoi (<code>cd cloud &amp;&amp; npm install &amp;&amp; npx wrangler dev --ip 0.0.0.0</code>,
+  bez konta Cloudflare) i otwórz grę z <code>?relay=ws://&lt;adres tego komputera&gt;:8787/relay</code> — wtedy działa 5-znakowy kod pokoju
+  (UTWÓRZ POKÓJ / DOŁĄCZ). Druga strona ze starszą wersją gry: dopiszcie <code>?codes=json</code> do adresu (stare, długie kody).
+  Nie łączy przez internet? Gospodarz dopisuje <code>?codes=long</code> do adresu i wysyła nowe zaproszenie — dłuższe kody niosą wszystkie
+  adresy (krótki kod gościa niesie tylko jego adres publiczny IPv4).</p></details>
+<details><summary>Połączenie przez internet</summary><p>W jednej sieci zostaw puste. Przed zaproszeniem lub dołączeniem wpisz serwery STUN lub TURN jako listę JSON.</p>
+<label>Serwery ICE<textarea id="ice" placeholder='[{"urls":"stun:adres:port"}]' spellcheck="false"></textarea></label></details>
+<div class="opts"><input type="checkbox" id="opt-cam" checked><input type="checkbox" id="opt-box"><input type="checkbox" id="opt-skid" checked>
+<input type="checkbox" id="opt-vec"><input type="checkbox" id="opt-night" checked></div>
+<!-- The town's scripts come from ../osiedle/index.html at start-up (town_demo.mjs): all but the sandbox's own page and test API. -->
+<script type="module" src="./town_demo.mjs"></script></html>
