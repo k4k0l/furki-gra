@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FURKI — intro</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR42mNgoAb4v9n9PzkYxQARTlaSME4DCNlKPwMo9gLVw4D+Bgx8GAycAWQnZYoyEyUAAMq0hphym5uLAAAAAElFTkSuQmCC">
+<!-- Z483: the intro film and the credits on their own (the same as INTRO and CREDITS in the game's start menu; view_kino.js, view_kino_dane.js) -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
+  #start canvas { image-rendering: pixelated; image-rendering: crisp-edges; width: min(100vw, 160vh); height: auto; }
+</style>
+</head>
+<body>
+<div id="start"><canvas id="ekran" width="640" height="400"></canvas></div>
+<script src="js/view_title.js"></script>
+<script src="js/view_kino.js"></script>
+<script src="js/view_kino_dane.js"></script>
+<script>
+// furki — Z483: intro.html, the film on its own page (the film on its own, without the game). A title card in
+// the start screen's pixel font; a click, a tap or a key plays the intro (N: only the credits); at the end the card again.
+(() => {
+  if (typeof document !== 'object' || !document.getElementById) return; const cv = document.getElementById('ekran'), box = document.getElementById('start');
+  if (!cv || !box || typeof PIXF !== 'object') return; const g = cv.getContext('2d'); let t = 0;
+  function card() { if (KINO.st) return; requestAnimationFrame(card); t++; g.fillStyle = '#000'; g.fillRect(0, 0, 640, 400);
+    const say = (s, y, px, col) => PIXF.text(g, s, Math.round((640 - PIXF.width(s, px) + px) / 2), y, px, () => col);
+    say('FURKI', 80, 14, '#ffb855'); say('INTRO · FILM JAK Z LAT 90.', 224, 2, '#ffd283');   // (640 × 400, px ≥ 2: the accents need two pixels)
+    if (Math.floor(t / 30) % 2) say('KLIKNIJ ALBO NACIŚNIJ KLAWISZ', 276, 2, '#ffffff');
+    say('N — SAME NAPISY · C — KINESKOP · ESC — STOP', 340, 2, '#aa5414'); }
+  const play = (m) => { if (KINO.st) return; box.style.display = 'none'; kinoGo(m, { done: () => { box.style.display = 'flex'; requestAnimationFrame(card); } }); };
+  box.addEventListener('pointerdown', (e) => { e.preventDefault(); play('intro'); });
+  addEventListener('keydown', (e) => { if (KINO.st) { kinoKey(e); return; } if (/^(Shift|Control|Alt|Meta)/.test(e.code) || e.code === 'Escape') return;
+    e.preventDefault(); play(e.code === 'KeyN' ? 'credits' : 'intro'); });
+  requestAnimationFrame(card);
+})();
+</script>
+</body>
+</html>
