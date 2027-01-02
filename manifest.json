@@ -1,0 +1,3714 @@
+{
+ "name": "furki",
+ "version": "v283",
+ "protocol": 5,
+ "format": 1,
+ "generator": "experiments/publish_preview.mjs (D341)",
+ "recipe": {
+  "generator": "experiments/publish_preview.mjs (D341)",
+  "generatorSha256": "07c37653fdaaef59534c6cf5069990f6545238627b523ae4ca4b7ccaa719bf35",
+  "allowlistSha256": "38605a825e82476a54e3b894e446ca05eeab99ff9c56dc079c5533566a7155f1",
+  "releaseSha256": "f4c0ecd50071752ec585533a1265fb86fb4945dd55a527789d116168d51d4d7a",
+  "node": "v25.8.1"
+ },
+ "site": "https://kakol.pro/furki-gra/",
+ "transformations": [
+  {
+   "id": "T1-redirect",
+   "file": "index.html",
+   "what": "strona główna: przekierowanie do osiedle/ (publish/index.html Labu nie wchodzi)",
+   "count": 1
+  },
+  {
+   "id": "T2-lab-links",
+   "file": "osiedle/index.html",
+   "what": "odsyłacze do plików Labu (../../*.md, np. MAPA-ZATOKA, PROJEKT-PLANSZY) → sam tekst",
+   "count": 2
+  },
+  {
+   "id": "T3-radio-live-off",
+   "file": "osiedle/js/radio.js",
+   "what": "radio internetowe domyślnie wyłączone (USTAWIENIA → RADIO NA ŻYWO włącza)",
+   "count": 1
+  },
+  {
+   "id": "T4-uwagi-off",
+   "file": "osiedle/js/uwagi.js",
+   "what": "kanał uwag (lokalny serwer Labu) wyłączony",
+   "count": 1
+  },
+  {
+   "id": "T5-artifact-links",
+   "file": "osiedle/index.html",
+   "what": "odsyłacze do artefaktów claude.ai (dla znajomych martwe) usunięte",
+   "count": 2
+  },
+  {
+   "id": "T6-local-addresses",
+   "file": "osiedle/sceny.html",
+   "what": "adresy lokalnego serwera uwag (pętla zwrotna, port Labu) → „(adres lokalny Labu)”",
+   "count": 1
+  },
+  {
+   "id": "T7-names",
+   "file": "osiedle/sceny.html",
+   "what": "nazwiska i nazwy cudzych utworów (D334 c) oraz usuniętych składników (D333) → […]",
+   "count": 3
+  },
+  {
+   "id": "T8-jokes-own",
+   "file": "osiedle/js/suchary_*.js",
+   "what": "suchary wujka: tylko własne (id 1001+); 231 zebranych z list fanów i artykułów (prawa niejasne) poza paczką (D1288)",
+   "count": 231
+  },
+  {
+   "id": "T9-owner-words",
+   "file": "osiedle/sceny.html",
+   "what": "na stronie „Do sprawdzenia” bez cytatów właściciela (<p class=\"words\">) — tytuły, scenki i statusy zostają (D1289)",
+   "count": 182
+  },
+  {
+   "id": "T10-sprawdz-off",
+   "file": "osiedle/js/view_title.js",
+   "what": "USTAWIENIA bez linii „DO SPRAWDZENIA” (wewnętrzny dziennik zgłoszeń) — tylko w Labie: lokalnie albo ?lab=1",
+   "count": 1
+  }
+ ],
+ "licences": [
+  {
+   "component": "eSpeak NG",
+   "licence": "GPL-3.0-or-later",
+   "package": "@echogarden/espeak-ng-emscripten@0.3.5",
+   "tarball": "https://registry.npmjs.org/@echogarden/espeak-ng-emscripten/-/espeak-ng-emscripten-0.3.5.tgz",
+   "integrity": "sha512-Izbkm7NWccwb//RKgOp1/0k21StKN1DFIn+K7GU1XN7n6pmSi4bsk/0tYUsgQbysC4GVyrVompNmLInU/BFE+A==",
+   "files": [
+    "osiedle/vendor/espeak-ng/espeak-ng.js",
+    "osiedle/vendor/espeak-ng/espeak-ng.data",
+    "osiedle/vendor/espeak-ng/COPYING",
+    "osiedle/vendor/espeak-ng/SOURCE.md",
+    "osiedle/vendor/espeak-ng/trim.mjs"
+   ],
+   "source": [
+    "https://github.com/echogarden-project/espeak-ng-emscripten/tree/ea36b43595facf07f1c5dc487b9f0de3340c1b5e",
+    "https://github.com/echogarden-project/espeak-ng (fork)",
+    "https://github.com/espeak-ng/espeak-ng",
+    "https://www.npmjs.com/package/@echogarden/espeak-ng-emscripten/v/0.3.5"
+   ],
+   "recipe": "osiedle/vendor/espeak-ng/trim.mjs",
+   "notice": [
+    "THIRD-PARTY-NOTICES.md",
+    "osiedle/vendor/espeak-ng/SOURCE.md"
+   ]
+  },
+  {
+   "component": "czcionki (w paczce, osiedle/fonts/)",
+   "licence": "OFL-1.1",
+   "names": [
+    "IBM Plex Mono",
+    "Inter",
+    "Space Grotesk"
+   ]
+  },
+  {
+   "component": "piosenka w intro „Miasto grzechu” (utwór własny właściciela, Suno)",
+   "licence": "wszelkie prawa zastrzeżone (nie MIT)",
+   "files": [
+    "osiedle/audio/intro_muzyka.mp3"
+   ],
+   "notice": "THIRD-PARTY-NOTICES.md"
+  },
+  {
+   "component": "kod i teksty gry",
+   "licence": "MIT",
+   "holder": "k4k0l",
+   "file": "LICENSE"
+  }
+ ],
+ "files": [
+  {
+   "path": ".nojekyll",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "size": 8661,
+   "sha256": "bf18c4b79b982f7d1450c82de06658ee6344b2bf6efea8d40cd6c79d30c55a84"
+  },
+  {
+   "path": "LICENSE",
+   "size": 1411,
+   "sha256": "c75890a888d440234eae3826560ecc44df94c96fb3ddafdad102cf1359cfa879"
+  },
+  {
+   "path": "README.md",
+   "size": 11093,
+   "sha256": "0db26a6e2ac6a8679c58c7041268068cca103233e26214b1f2eae39a2a81bbf1"
+  },
+  {
+   "path": "THIRD-PARTY-NOTICES.md",
+   "size": 5047,
+   "sha256": "831eefcce97b0087dd0faa3add8ef7a278d530b015c0d4b16db631269bee700c"
+  },
+  {
+   "path": "index.html",
+   "size": 387,
+   "sha256": "4733c8186b9d7c054789b986e6543c2aa593e2bde6a683821217c1f19ae1ad86"
+  },
+  {
+   "path": "multiplayer/README.md",
+   "size": 30332,
+   "sha256": "31795d3fd8845be35747ec9d25dcd7ea58306bf9b0ac4c8e13110e8a3a1fa1a1"
+  },
+  {
+   "path": "multiplayer/bots/pitchbot.mjs",
+   "size": 4277,
+   "sha256": "762080bf17fd42df7f25339421e79805d3fba9024c6e15bf3e7bed039efed7fe"
+  },
+  {
+   "path": "multiplayer/chmura.mjs",
+   "size": 11192,
+   "sha256": "594f16fc3542adeda99077982aa2de0a129ff9b1d879ed8a610ef9fd6b3b6c75"
+  },
+  {
+   "path": "multiplayer/clock.mjs",
+   "size": 2506,
+   "sha256": "540cbe1e98a4856cbe77d615dc397917be1fc343543a1b568a56675a9dfb9af6"
+  },
+  {
+   "path": "multiplayer/core.mjs",
+   "size": 2207,
+   "sha256": "5b1d1ac96fbad5a4318ae1f2b3e4f0fbab4d20ab4cfae219f57272938b517f4f"
+  },
+  {
+   "path": "multiplayer/demo.mjs",
+   "size": 7064,
+   "sha256": "7e9d2a5d873c7ff7502e02fcd44aad440241f53b62cb5f392ccb8451bcfee927"
+  },
+  {
+   "path": "multiplayer/graj_page.mjs",
+   "size": 5691,
+   "sha256": "352ace4f1f249513687f4c3e4a2f9b3fcee2f174fcf718f6e4e09e83c9f0e0aa"
+  },
+  {
+   "path": "multiplayer/index.html",
+   "size": 6632,
+   "sha256": "9c18ddaedfcd2d832a6ee121be7ff11e67658bdaa176894ce990f60f7e1b8345"
+  },
+  {
+   "path": "multiplayer/invite.mjs",
+   "size": 19776,
+   "sha256": "5050cd297637dbd1e513caca92a4c42c1ebc48c6d2ef9314f30ef4a1aece9bfe"
+  },
+  {
+   "path": "multiplayer/keys.mjs",
+   "size": 1621,
+   "sha256": "86dc932f57f77aaa6992e74858f25b5dafdb0a22e16240d48d969d485db5c882"
+  },
+  {
+   "path": "multiplayer/laduj.mjs",
+   "size": 5945,
+   "sha256": "21ff9b247b2115935837a52123e6f0d55f1a91ff0791f304873c43530866a9c0"
+  },
+  {
+   "path": "multiplayer/lobby.mjs",
+   "size": 15887,
+   "sha256": "2d468a8c0b50fa2a1a31fb8e903282d680dfacff92dc491a2e8933f45926a025"
+  },
+  {
+   "path": "multiplayer/netmap.mjs",
+   "size": 6017,
+   "sha256": "1a00181d39e21ac6c4795f8a6f00274e24b865965413e5c8224bcaea8dbfa04d"
+  },
+  {
+   "path": "multiplayer/netsw.mjs",
+   "size": 2356,
+   "sha256": "ae0a898ec8eb3d0d54f84b17b6102853a4f855ad4334522220dafffd5196f327"
+  },
+  {
+   "path": "multiplayer/pitch.mjs",
+   "size": 2129,
+   "sha256": "f202d24b59fb9a1eebdfdf1a878c96d8420c13585afce17078c64d6c4b720855"
+  },
+  {
+   "path": "multiplayer/predict.mjs",
+   "size": 25541,
+   "sha256": "990d4f43504574dd61efe5ab70a499746a8b2fb9db164dcdb42c660098e46443"
+  },
+  {
+   "path": "multiplayer/qr.mjs",
+   "size": 8778,
+   "sha256": "f2b595614fc834ecadaf69581fc4fee6865db2d462bf0d9a195206d6d41c91b5"
+  },
+  {
+   "path": "multiplayer/replicate.mjs",
+   "size": 13603,
+   "sha256": "fd6e46b66487f1aebdec426d2f47424b92fad0a7ac34bd514f9469c0b1dd13f8"
+  },
+  {
+   "path": "multiplayer/room.mjs",
+   "size": 9214,
+   "sha256": "7776f219bcec4259fa8c5b9e5fd3c276f1cb0d18f57c25709d7a22b4e0ed19d5"
+  },
+  {
+   "path": "multiplayer/rtc.mjs",
+   "size": 18677,
+   "sha256": "3610c717e4bb2bfb836c4c75ece4a758dc443bd43bea5bf010cd8efc71e38c82"
+  },
+  {
+   "path": "multiplayer/rura.mjs",
+   "size": 5064,
+   "sha256": "df94c7585b83ee5fb74072bd103b543349d5ba12c0e0cd0d7b58af8dce86ffe5"
+  },
+  {
+   "path": "multiplayer/sdpcode.mjs",
+   "size": 29854,
+   "sha256": "14a9641ae50c094254cf63adaab5315f7996ec83a5975c18d84a0e3c0b03f664"
+  },
+  {
+   "path": "multiplayer/session.mjs",
+   "size": 16533,
+   "sha256": "cbb889c14ef67c70f9545ffaf0485edf90b24a5739908be28bae81ba0e89232f"
+  },
+  {
+   "path": "multiplayer/smooth.mjs",
+   "size": 3743,
+   "sha256": "beda61ec220a300cf0147c2c2dd38866cfc2b06cbe7af99cda3d3b0d0e675755"
+  },
+  {
+   "path": "multiplayer/szuflada.mjs",
+   "size": 5968,
+   "sha256": "bb21d3597a5950d2c1e5916ba53fd78789179201fcc665f39b6e382eeb5f8dcc"
+  },
+  {
+   "path": "multiplayer/town.html",
+   "size": 22076,
+   "sha256": "0e12e33c658d49785f952f5171a0e94c8369acf688c4b877ab499ecbb7fa7a33"
+  },
+  {
+   "path": "multiplayer/town.mjs",
+   "size": 37490,
+   "sha256": "1f74ae34df840d0e4672f5627bd97f5c823fa4b7df225b882f31d2e0089e1015"
+  },
+  {
+   "path": "multiplayer/town_demo.mjs",
+   "size": 40195,
+   "sha256": "a5922000a87671b9618b45e1f13d707598e192c65874a1c4d3df67e20ead796b"
+  },
+  {
+   "path": "multiplayer/town_shim.js",
+   "size": 749,
+   "sha256": "0ede81e098daddad26c418a6087d9b3a67ef4a01a45b03c03c04c61522d8a2bf"
+  },
+  {
+   "path": "multiplayer/trybuna.mjs",
+   "size": 11108,
+   "sha256": "594585abde0b3174c7c47967e7610f39d592649c4401c70ba54e9a83551180ab"
+  },
+  {
+   "path": "multiplayer/trybuna_page.mjs",
+   "size": 17538,
+   "sha256": "529c9fa915080aab2e529e3f0656d39d130b8ca6cac49becbbc1e5c4ac0931d9"
+  },
+  {
+   "path": "multiplayer/vdelta.mjs",
+   "size": 10860,
+   "sha256": "de1d31723e9c1a1786f5e4fd89a430b5e052f20b1850fb1248fd4ad0c90f1516"
+  },
+  {
+   "path": "osiedle/audio/README.md",
+   "size": 5409,
+   "sha256": "bba53086cbc1c2504b62d32b8831f9a466c4b24bc668b5260fe6036eedd7e645"
+  },
+  {
+   "path": "osiedle/audio/deszcz.mp3",
+   "size": 51512,
+   "sha256": "85061f0b77bd2cdb86ed7b8708b689855bca3666ed6753ff325ec019fd1cb447"
+  },
+  {
+   "path": "osiedle/audio/golebie_1.mp3",
+   "size": 14915,
+   "sha256": "29650e4e4198ecd0879c705cd584df8567ab5ac1fcb322b72c46a42a3a4213ac"
+  },
+  {
+   "path": "osiedle/audio/golebie_2.mp3",
+   "size": 14915,
+   "sha256": "cf2a612fe9e0bb9a778f57d90ff9747dfa2037622c3fa00da16506ebac58da8d"
+  },
+  {
+   "path": "osiedle/audio/intro_muzyka.mp3",
+   "size": 1536834,
+   "sha256": "d8b25cd304d7d0178dd155b35f5d884f78e3ad5131f9bf264cf57439cbc74ebb"
+  },
+  {
+   "path": "osiedle/audio/klakson_1.mp3",
+   "size": 5511,
+   "sha256": "3a3947bdda4d8e82cc68f27e0d2e18fa99d00e7a344eb24c8e9e2e3579926e6d"
+  },
+  {
+   "path": "osiedle/audio/klakson_2.mp3",
+   "size": 5511,
+   "sha256": "6f964cbd4f727f24282d94e920f2693d3b2e9e8d41959dca1068f33633004223"
+  },
+  {
+   "path": "osiedle/audio/klakson_3.mp3",
+   "size": 2376,
+   "sha256": "d9deac7b10fa5a513c8f39111316863037dfa04ff994d58839794e63bec8b1ae"
+  },
+  {
+   "path": "osiedle/audio/ogien.mp3",
+   "size": 31529,
+   "sha256": "c62ca45370dcff11e9ced44c20fe700dc3fad0179c28aa26c446fbe99e89a82d"
+  },
+  {
+   "path": "osiedle/audio/park.mp3",
+   "size": 61570,
+   "sha256": "30da9fb9c97d8f3307dbcadb6e546336c4579923d99f22fd4ea76b6a0285f27d"
+  },
+  {
+   "path": "osiedle/audio/pies_1.mp3",
+   "size": 2846,
+   "sha256": "09755a70910a91e3b1194eecb6b5ade5fd8de7f53e03a2b8480149edbbd5ea42"
+  },
+  {
+   "path": "osiedle/audio/pies_2.mp3",
+   "size": 3003,
+   "sha256": "a17307b1900fa3849604e2e53e3bd5aea3a5e25517e4c309b4b9d4c8674bfa65"
+  },
+  {
+   "path": "osiedle/audio/pies_3.mp3",
+   "size": 3003,
+   "sha256": "51048edc50b2b19d0c6a923bff282e20e1f1032c0b455875ea13c93947779ce0"
+  },
+  {
+   "path": "osiedle/audio/pies_4.mp3",
+   "size": 2846,
+   "sha256": "375351e7998382e41260579efc5df0637578958d5a30ec29d3bf3661ecc297f0"
+  },
+  {
+   "path": "osiedle/audio/pisk.mp3",
+   "size": 16508,
+   "sha256": "f936f8d6775162254b93c2a05c24a94e21b5bcb84106ed9af4292fedb3c155d6"
+  },
+  {
+   "path": "osiedle/audio/port.mp3",
+   "size": 61570,
+   "sha256": "09751a7dae85b4ebf5b5f63bfece89f61e3043b311f57e4e0dd9473fc2351b24"
+  },
+  {
+   "path": "osiedle/audio/silnik.mp3",
+   "size": 16508,
+   "sha256": "a0d1ccf2ca19ac9c6d8fe7e0fc85685e1756d2b3533a12856853cb5ba30edc73"
+  },
+  {
+   "path": "osiedle/audio/strzal_1.mp3",
+   "size": 3316,
+   "sha256": "3b6bf0650bcee0ab6d1e05426be47aaef26928f12da43c439216e8322011ba64"
+  },
+  {
+   "path": "osiedle/audio/strzal_2.mp3",
+   "size": 3316,
+   "sha256": "d7ac658d4dc0aad1f107955ce89dbd416642fae51b2d6eec36ee9c3d19cba971"
+  },
+  {
+   "path": "osiedle/audio/strzal_3.mp3",
+   "size": 3316,
+   "sha256": "8e98427be0825a6c02c2bc99d16318f90116a445780ad99e3ca0e997f1869d56"
+  },
+  {
+   "path": "osiedle/audio/strzal_4.mp3",
+   "size": 3316,
+   "sha256": "452ef61285811753d83cb318aedefd26a567a6ddeb73e4c3f8fc23af0232b8fa"
+  },
+  {
+   "path": "osiedle/audio/syrena.mp3",
+   "size": 31529,
+   "sha256": "9823210e2c90cd0da6ac12ef66f32c214c7e8ad92e03e217bd2add6964747871"
+  },
+  {
+   "path": "osiedle/audio/tlo_dzien.mp3",
+   "size": 61570,
+   "sha256": "74ae747f8cbfb192e5b2fbc4eabe54b5fd42b5a56d4711766893c953fca34c51"
+  },
+  {
+   "path": "osiedle/audio/tlo_noc.mp3",
+   "size": 61570,
+   "sha256": "312c77b3924f5bc284a378d18fc4cef3394493ef55add315e7c95e5804d1ce9d"
+  },
+  {
+   "path": "osiedle/audio/tlum.mp3",
+   "size": 51512,
+   "sha256": "8052bb1250ef86bb1395919dba097001007261ac959d1eeec7e7080eefed2819"
+  },
+  {
+   "path": "osiedle/audio/ulewa.mp3",
+   "size": 61570,
+   "sha256": "773dd182f63a8e13b7beb0b6555f29aa30446b6799f440c194e7fc8e65b975d5"
+  },
+  {
+   "path": "osiedle/audio/wybuch_1.mp3",
+   "size": 15698,
+   "sha256": "be954541581018c33518b1a1122a9cdf0ed0a92bacb53dc9e9258ea845b4b1df"
+  },
+  {
+   "path": "osiedle/audio/wybuch_2.mp3",
+   "size": 15698,
+   "sha256": "38ed7ce07b12296670591e3a0404f85b28137e67beb2d370bdadb08e1d247ab7"
+  },
+  {
+   "path": "osiedle/audio/wybuch_3.mp3",
+   "size": 15698,
+   "sha256": "f44439ebf5bfd78f917ca3ec35f7467604bf18a53d3b26323143b8e82bfd319c"
+  },
+  {
+   "path": "osiedle/audio/zaklady.mp3",
+   "size": 61570,
+   "sha256": "1ecde8133bab3340962b33b1dacc9c091849ffdfad3d97399cf32a9b07e4d36a"
+  },
+  {
+   "path": "osiedle/audio/zderzenie_1.mp3",
+   "size": 3160,
+   "sha256": "248ef12b81c371f65213eb12136f3fa139a6f047b41d7fa90363b6bf8b75e337"
+  },
+  {
+   "path": "osiedle/audio/zderzenie_2.mp3",
+   "size": 4257,
+   "sha256": "0d22639c6f4a6401263dabaaa41c8650d31fe543d798c37284345d17ba42c224"
+  },
+  {
+   "path": "osiedle/audio/zderzenie_3.mp3",
+   "size": 9743,
+   "sha256": "3ec4697ab1134451e03802ba67d14c7da3277462836b2afd0c746aeacf0934f6"
+  },
+  {
+   "path": "osiedle/audio/zderzenie_4.mp3",
+   "size": 9743,
+   "sha256": "260068be04b1b69aa03935ab845f9f03aae9053c5dfee0c721de79737628903f"
+  },
+  {
+   "path": "osiedle/fonts/OFL-IBMPlexMono.txt",
+   "size": 4363,
+   "sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+  },
+  {
+   "path": "osiedle/fonts/OFL-Inter.txt",
+   "size": 4377,
+   "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+  },
+  {
+   "path": "osiedle/fonts/OFL-SpaceGrotesk.txt",
+   "size": 4402,
+   "sha256": "c6dec685825f73b18c20926fddc65e8315642e12986f15db0699170940a09efc"
+  },
+  {
+   "path": "osiedle/fonts/SOURCE.md",
+   "size": 3214,
+   "sha256": "71faea14fddf53d0347736d462869ace29641dad0fda2eb4d9674b18a4232f77"
+  },
+  {
+   "path": "osiedle/fonts/fonts.css",
+   "size": 9171,
+   "sha256": "9e1749ccf7631513e1e8098976b3f9df4bf018e456dae29533ee79dbf5f859dd"
+  },
+  {
+   "path": "osiedle/fonts/ibm-plex-mono-latin-400-normal.woff2",
+   "size": 14672,
+   "sha256": "8e78b2a9c6e08d97f5a6b1a8a3d1fd6859ee314e52eb23e5097e108e41128dbc"
+  },
+  {
+   "path": "osiedle/fonts/ibm-plex-mono-latin-500-normal.woff2",
+   "size": 15120,
+   "sha256": "4ae77c15808b998b83d3927645b467fd8e6da04a11394f33477a37dac67a99fd"
+  },
+  {
+   "path": "osiedle/fonts/ibm-plex-mono-latin-ext-400-normal.woff2",
+   "size": 12112,
+   "sha256": "551db3bf9d398498cede7159f1e25bba04d9cc545a17cf07aba07e635533a89f"
+  },
+  {
+   "path": "osiedle/fonts/ibm-plex-mono-latin-ext-500-normal.woff2",
+   "size": 12208,
+   "sha256": "3e032ecd524c884778b85a7f9209bafe0d514cc449d2ec42a810fa51dea576d5"
+  },
+  {
+   "path": "osiedle/fonts/inter-latin-400-normal.woff2",
+   "size": 23184,
+   "sha256": "08cda4409b33df8ec06d085f3fba5631df7721043a255907dfbd26de967c59e2"
+  },
+  {
+   "path": "osiedle/fonts/inter-latin-500-normal.woff2",
+   "size": 23924,
+   "sha256": "d7e8778c4f1ea16acf0f62abee75800334b2e7aaffbc0f0a4f8110ecbf8dbf9f"
+  },
+  {
+   "path": "osiedle/fonts/inter-latin-600-normal.woff2",
+   "size": 24036,
+   "sha256": "feee3c632557d09f868113a4f8bad0c06255e6c9d0fd9294e8e07635f0d891c6"
+  },
+  {
+   "path": "osiedle/fonts/inter-latin-ext-400-normal.woff2",
+   "size": 31544,
+   "sha256": "584414dc31341ed8443277f6aedcde91ed2b55d19b97604418747b7a5f7d07f5"
+  },
+  {
+   "path": "osiedle/fonts/inter-latin-ext-500-normal.woff2",
+   "size": 32644,
+   "sha256": "d61bfe22835d2a6434426027cd6e1df985208eb4c2bbebf426559520ae66262f"
+  },
+  {
+   "path": "osiedle/fonts/inter-latin-ext-600-normal.woff2",
+   "size": 32736,
+   "sha256": "ffb43dac9f10b2d5e3d0e7dfbbaae3d212cfb5c6266585aa56356ce3d1ff8955"
+  },
+  {
+   "path": "osiedle/fonts/space-grotesk-latin-500-normal.woff2",
+   "size": 14812,
+   "sha256": "9105c6ab2d4daeff1f0aa487ea33f02dc68cd1fc469aab6c4917877f241deab7"
+  },
+  {
+   "path": "osiedle/fonts/space-grotesk-latin-700-normal.woff2",
+   "size": 14272,
+   "sha256": "33d055773b9cbf6fa9efb87dde5eb1605dcf24de375a1ed578d103219dabd095"
+  },
+  {
+   "path": "osiedle/fonts/space-grotesk-latin-ext-500-normal.woff2",
+   "size": 10692,
+   "sha256": "8292f663770f3e95ce3954be7a3329e33c1689ffc8c0648c59b636d922a4935f"
+  },
+  {
+   "path": "osiedle/fonts/space-grotesk-latin-ext-700-normal.woff2",
+   "size": 10280,
+   "sha256": "cae96fbb6447c3b4bb318491cd3c43dcbf75577df8ae7c02e2d99a3a79ecace7"
+  },
+  {
+   "path": "osiedle/index.html",
+   "size": 109983,
+   "sha256": "9b3eb988653b94cc26d7927b268b605a4bcd7e1e8f97d6d2d4e08aba22ade55c"
+  },
+  {
+   "path": "osiedle/intro.html",
+   "size": 2739,
+   "sha256": "7b5733cca4458d2d0bbb7f3aca8f897893a6f9725eef1dd0b2253a3f3c7871c1"
+  },
+  {
+   "path": "osiedle/js/airfield.js",
+   "size": 16914,
+   "sha256": "fed6f381934612bd3fb00884e422c7187b6777a4031ce0630fdf710e8cb17f36"
+  },
+  {
+   "path": "osiedle/js/animals.js",
+   "size": 30542,
+   "sha256": "e6af128bce588831ac0e3d00e71e815478714d1df13b5b8343b2b583c46fc541"
+  },
+  {
+   "path": "osiedle/js/animals_gore.js",
+   "size": 11090,
+   "sha256": "ce579a3be886a706c6c854f5d63f26ce479cd4113fb50e77c28876cd2414fcd5"
+  },
+  {
+   "path": "osiedle/js/arc_wall.js",
+   "size": 3823,
+   "sha256": "90a3301d28041d50d20acd2421fdd2b1e094c5bacfa6718ec9353ebc877465d1"
+  },
+  {
+   "path": "osiedle/js/automat.js",
+   "size": 15142,
+   "sha256": "2d81426b855667053bd60876f9114222a1db08fef761479e26ba46875bc3d5d3"
+  },
+  {
+   "path": "osiedle/js/base.js",
+   "size": 10123,
+   "sha256": "be796a883e81327ff9ba1ac872f8317aa43e2f8c75497d2b552aad98e6f5dde5"
+  },
+  {
+   "path": "osiedle/js/base_army.js",
+   "size": 24092,
+   "sha256": "5f608e62483a039e9dd388b9c1b39f1d8b608de7a8dc229b52a4dfe5896d8631"
+  },
+  {
+   "path": "osiedle/js/base_heli.js",
+   "size": 6954,
+   "sha256": "3d76880ea22c67c07a7a29c4606afc5008f6325d6b932ca457fdb6782eb51f75"
+  },
+  {
+   "path": "osiedle/js/base_stealth.js",
+   "size": 11896,
+   "sha256": "176e4e42f39b458cd7f8c0ff505a0c125010f88995075a834df1c809edbcf61f"
+  },
+  {
+   "path": "osiedle/js/bay.js",
+   "size": 17217,
+   "sha256": "b2ed18ecf93d5b29cf33270224935507537079812f939683a612fb91ddfe41ae"
+  },
+  {
+   "path": "osiedle/js/beach.js",
+   "size": 9571,
+   "sha256": "53c479743bf6fd5518d0b30eadb5ddf5fd40bf7f6042a99fab26665a9d7da0a4"
+  },
+  {
+   "path": "osiedle/js/bot_aas.js",
+   "size": 10688,
+   "sha256": "6e14dd6200fe5deab48459df83e95a5fa6ea8cf74f87ac7a5db6363119e37f31"
+  },
+  {
+   "path": "osiedle/js/bot_aim.js",
+   "size": 7410,
+   "sha256": "c307940ac63e4d6aa365d6a48b477e375004faa56de14e167fc90c6c52ef8e96"
+  },
+  {
+   "path": "osiedle/js/bot_brain.js",
+   "size": 19095,
+   "sha256": "b7fdddbcefa5d8eed433f0725564b8d1638ecc02baa7283a48b3f5d080a1ae74"
+  },
+  {
+   "path": "osiedle/js/bot_chars.js",
+   "size": 6231,
+   "sha256": "c225cc76829e57c6ac05f8dc23d2f756a8729fa07f1232fa11e63b9b7bfc1e89"
+  },
+  {
+   "path": "osiedle/js/bot_drive.js",
+   "size": 7312,
+   "sha256": "950c4384a9ca38c0f575c8f85f4e83bec47968653fa24e7c281bdfdd4ec638d4"
+  },
+  {
+   "path": "osiedle/js/bot_fight.js",
+   "size": 12653,
+   "sha256": "f85f39722c7f4cba1be2af0b5aa2efed5ceed2b7743db1cccbd7cb66edcc830a"
+  },
+  {
+   "path": "osiedle/js/bot_gadka.js",
+   "size": 6819,
+   "sha256": "d5ffa2738a849f3749d6dcd02674de6759d58556c4cae5244d1d3aecb665a7d9"
+  },
+  {
+   "path": "osiedle/js/bot_k1.js",
+   "size": 4555,
+   "sha256": "3b30a87e0fed0a83ed7668ea697dcc691104bfa84ca9fee3094495e4b531ca41"
+  },
+  {
+   "path": "osiedle/js/bot_map.js",
+   "size": 10594,
+   "sha256": "2cc79ebe7f5e9bf1d6b15610fbc2aaf3f18e5d0e1e3a1372d6ea1dbaaf078d5d"
+  },
+  {
+   "path": "osiedle/js/bot_memory.js",
+   "size": 5137,
+   "sha256": "f815ffb299795420319442ca4086dab3a4d4247a6b607ee093895ebe9b7b764e"
+  },
+  {
+   "path": "osiedle/js/bot_moves.js",
+   "size": 12091,
+   "sha256": "3abc9f44067cee16ab1b752b979988d495c01b83f561f22757dff85adfca0182"
+  },
+  {
+   "path": "osiedle/js/bot_nav.js",
+   "size": 13808,
+   "sha256": "68871e289396a2a3d48e8b333e4cb2e1bde4686c0e73dc917061e855d7863401"
+  },
+  {
+   "path": "osiedle/js/bot_percept.js",
+   "size": 12236,
+   "sha256": "7b9644ac5ef78b425a8bee58e41389f5b8b4515e7264bea9728729e369cccf14"
+  },
+  {
+   "path": "osiedle/js/bot_pursuit.js",
+   "size": 2313,
+   "sha256": "033228e865561edd591d323adaf0bdae6e44fabe2c8d915575af047ab6f9082a"
+  },
+  {
+   "path": "osiedle/js/bot_rakieta.js",
+   "size": 14244,
+   "sha256": "9dab7a93a6f834931b052bc8dffb352e7bf8947d911e1e742e0a5e5c10c4bff9"
+  },
+  {
+   "path": "osiedle/js/bot_seat.js",
+   "size": 5434,
+   "sha256": "2903fd79e7715f9fd1962edcf640c45ae69305651186ed965fbae26ece2cbf57"
+  },
+  {
+   "path": "osiedle/js/bot_sight.js",
+   "size": 15840,
+   "sha256": "ace5c9b69a5907ca9896d1fc347ef0be247adf829287ebf527690691d841c61b"
+  },
+  {
+   "path": "osiedle/js/bot_tactics.js",
+   "size": 3448,
+   "sha256": "b35e9837da30c45108a295872b8c61fdf9539395895da0b67024569cd7251935"
+  },
+  {
+   "path": "osiedle/js/bot_trasa.js",
+   "size": 4344,
+   "sha256": "9d82cfebb793a6d74ce6d68c92d2f2c48de54001602774b0682190d678bfe6d6"
+  },
+  {
+   "path": "osiedle/js/bot_tryb.js",
+   "size": 5306,
+   "sha256": "ab88ccb20b8e74ca9d169615192ec65c886bd80431e935a1e7aa2702f7932191"
+  },
+  {
+   "path": "osiedle/js/bot_ulica.js",
+   "size": 9982,
+   "sha256": "8a99f367b3581b3994e4cd2846670c18c822bbb35da79759ebd53c2eb4ed1524"
+  },
+  {
+   "path": "osiedle/js/brawl.js",
+   "size": 6072,
+   "sha256": "368fdf82791c1eef7771436d0101aac5b3c03e1292dcf483ac29e0044280b351"
+  },
+  {
+   "path": "osiedle/js/breakable.js",
+   "size": 19305,
+   "sha256": "f301380e4f671489e83934a760bac93accaa26865086bbde548a24cc83359dfb"
+  },
+  {
+   "path": "osiedle/js/bridge.js",
+   "size": 9330,
+   "sha256": "73cfd8e0042f78d889cb66f23ca08f2edadd0907287627a62579fc74aba79343"
+  },
+  {
+   "path": "osiedle/js/bron.js",
+   "size": 10150,
+   "sha256": "49119676394a46b39cc064d57dd94ca823f23c02e6b1a67fb71501d0e95a7108"
+  },
+  {
+   "path": "osiedle/js/bronnet.js",
+   "size": 4577,
+   "sha256": "958d0b0ef299b580d4a3acc75fad1e69a69d90dcb5a4196a320cbb2fd6d1b4de"
+  },
+  {
+   "path": "osiedle/js/bumps.js",
+   "size": 6788,
+   "sha256": "ad6e28a22b2d92e5a70ea2bf55c2330461c76d65c57cae27b16226039453af1a"
+  },
+  {
+   "path": "osiedle/js/busker.js",
+   "size": 9712,
+   "sha256": "82123fa45af8dbed1f89a9b4a95b2f98e96ad1fd2c8867c03ad8af67b3f73287"
+  },
+  {
+   "path": "osiedle/js/cargo.js",
+   "size": 8575,
+   "sha256": "6ca5e31c3dc4b635e61a38f9d5a5c89f6e7fc030cdd15f8072bf4b9e0e126468"
+  },
+  {
+   "path": "osiedle/js/cement.js",
+   "size": 8440,
+   "sha256": "f6d1ffdd9984e2ac54ae99e073d9dda14b520d34284f7ea5aad9f73446370f9c"
+  },
+  {
+   "path": "osiedle/js/charakter.js",
+   "size": 5885,
+   "sha256": "b8624ab70a46aec47f066c4d264cf23ac59b9714e340a4cbbce1df1277981c60"
+  },
+  {
+   "path": "osiedle/js/closures.js",
+   "size": 8730,
+   "sha256": "7df1443eb53fe01e808947623eb85ec0d8a596785707187f5e2d82168dcaf5be"
+  },
+  {
+   "path": "osiedle/js/coast.js",
+   "size": 13553,
+   "sha256": "8b75c9a1c5296cd65fe1d2c38736496ce9451734a867ec3a9a5bf826504fa184"
+  },
+  {
+   "path": "osiedle/js/collide.js",
+   "size": 38401,
+   "sha256": "f3dc2cbad64997d0c011e05d3a38e740f55aab359962b5b3b783bd7573651720"
+  },
+  {
+   "path": "osiedle/js/combo.js",
+   "size": 11324,
+   "sha256": "c699c32608e32a954c94a75ea65bcc14852012899f3e1a303141db7177383721"
+  },
+  {
+   "path": "osiedle/js/concrete.js",
+   "size": 4967,
+   "sha256": "04bfc0f367937d7367566b1ac1a188adf639d0298e0e7874fff5e68f9276657b"
+  },
+  {
+   "path": "osiedle/js/courier.js",
+   "size": 24225,
+   "sha256": "bb9646ca809f11b06ce4aac3ce8222a360dd715192c957fff6532051d2707ac3"
+  },
+  {
+   "path": "osiedle/js/courts.js",
+   "size": 12533,
+   "sha256": "663d523af8fc356406680a4033432712260b8b8e666f0db75b2cac7df7774d36"
+  },
+  {
+   "path": "osiedle/js/crews.js",
+   "size": 21310,
+   "sha256": "9b1bf77f850b49d66563db4be8a44c0a73fbdac82fb7874e9a860c31293aacdf"
+  },
+  {
+   "path": "osiedle/js/crowd.js",
+   "size": 20253,
+   "sha256": "5533ce7ce7b77ea33b8efe0293cc73ca5131995a88b110ea6cf6284059a2393c"
+  },
+  {
+   "path": "osiedle/js/crush.js",
+   "size": 4219,
+   "sha256": "38a7e3d8d3eba8c9d43419bd385ad3126cec3559b965f3dc421aa1514054b018"
+  },
+  {
+   "path": "osiedle/js/curves.js",
+   "size": 9387,
+   "sha256": "bbd1ebdd5554da034ca70655a381f444c9fd4a9ad51cab9eb190cb5e2d600903"
+  },
+  {
+   "path": "osiedle/js/czat.js",
+   "size": 3953,
+   "sha256": "2355db77c0ad698218b851c65a8a463b2582157e7ad889c5333f0c0566ec473c"
+  },
+  {
+   "path": "osiedle/js/dachrzeczy.js",
+   "size": 7369,
+   "sha256": "0fbeb548003f479d98ea93c03454e29e29ade6267c8614380a6af0737d861d99"
+  },
+  {
+   "path": "osiedle/js/dachy.js",
+   "size": 18267,
+   "sha256": "7afa4678be8e8869ba30f2a483431ceea646e39a18a0bfdf9b77e2228262739a"
+  },
+  {
+   "path": "osiedle/js/dayclock.js",
+   "size": 1815,
+   "sha256": "ea53bf3a61e3cf87f59d6d1b10781f6a0b8a8d8b8807560b7eb8030b3378d90d"
+  },
+  {
+   "path": "osiedle/js/decor.js",
+   "size": 21559,
+   "sha256": "61f387c955cdf350d7bf6eb1f169b456998b4223a86b529dce47cea0a85ed16c"
+  },
+  {
+   "path": "osiedle/js/deptak.js",
+   "size": 16103,
+   "sha256": "218a043acfbde2b0b0ce37b93f7447aadf8105253190a94a26f205fe359d9c3c"
+  },
+  {
+   "path": "osiedle/js/diag.js",
+   "size": 16765,
+   "sha256": "44e19941dcaff158331f94badd8531421b994bd51a4f002b8ccc5eefee01b29b"
+  },
+  {
+   "path": "osiedle/js/diag_lock.js",
+   "size": 8826,
+   "sha256": "983f703478fece3edeb9e53094532aa055532e29b4fba16aaf0a0bc1e73fef8d"
+  },
+  {
+   "path": "osiedle/js/diag_net.js",
+   "size": 9325,
+   "sha256": "d9bf60cf0f66b5c23307abcb4cea220495b792e5cc74a7c53314ba78b43582a9"
+  },
+  {
+   "path": "osiedle/js/diag_traffic.js",
+   "size": 19318,
+   "sha256": "c08719937ee13e99761abeb51e3c4a6d55a70249296cfa719f86fa652dbd5095"
+  },
+  {
+   "path": "osiedle/js/dla_ciebie.js",
+   "size": 8353,
+   "sha256": "c4f14b462c8ec3bb90dd94a6b52c5aedeaabb987a7e0791e002217b2586df45b"
+  },
+  {
+   "path": "osiedle/js/dogs.js",
+   "size": 21785,
+   "sha256": "eb0fe0af4b50c58add27cd9e57a61797eaff535ad313c6e491a1a71f61bb1e30"
+  },
+  {
+   "path": "osiedle/js/donice.js",
+   "size": 10453,
+   "sha256": "efc935f4752895f4c41b674b3a230859f6e7e4608ed1d3f5fd549ddfa8290bae"
+  },
+  {
+   "path": "osiedle/js/drag.js",
+   "size": 11536,
+   "sha256": "587fcf28aca2e6decf6beecd1a849a09ab0d11a617380302c7c8ef1347fb04b6"
+  },
+  {
+   "path": "osiedle/js/drivers.js",
+   "size": 14611,
+   "sha256": "6e224d459c5497a5355e3564bc365fb5a2b48cfeb295d1586fef9d4ffa5a1b56"
+  },
+  {
+   "path": "osiedle/js/drvmind.js",
+   "size": 28581,
+   "sha256": "f1324affbde3699fa65ed25a3a0214c08b666e57ee6e24f4dfcf219d7b3a6ab2"
+  },
+  {
+   "path": "osiedle/js/events_fest.js",
+   "size": 7370,
+   "sha256": "776662bbb55162f40cd2816b6bae138c6edb731ab8b1a533abb939809e41a817"
+  },
+  {
+   "path": "osiedle/js/events_town.js",
+   "size": 29349,
+   "sha256": "1b4ec3bd26d352476cb440e44f24a53edf63e504ed411eaa36aaf09640d2824b"
+  },
+  {
+   "path": "osiedle/js/events_wed.js",
+   "size": 21239,
+   "sha256": "2c6d2f555a23644e1cc0266a9edd4167a4b75fb7fac1b24ae45c2b2eca9b2b4a"
+  },
+  {
+   "path": "osiedle/js/fakty.js",
+   "size": 10400,
+   "sha256": "e77e15b1efa09b5c548600f35d68b747d2279c507a20cecc56a833c1e89115c9"
+  },
+  {
+   "path": "osiedle/js/fala_strachu.js",
+   "size": 5076,
+   "sha256": "8b22c2a7213dbac44b57c47885b150c5ccb18cffacfed0fd9e6312c3d764b641"
+  },
+  {
+   "path": "osiedle/js/ferry.js",
+   "size": 17174,
+   "sha256": "901b6362ee112db25245d6d5807c77694e7523773a4f961674cd7081b77e722e"
+  },
+  {
+   "path": "osiedle/js/fields.js",
+   "size": 10490,
+   "sha256": "d90732950ec2e20462c5fb4b8148112e13cd319e3940219ccfa97e4c7bdc67f6"
+  },
+  {
+   "path": "osiedle/js/fill.js",
+   "size": 12026,
+   "sha256": "f79d2c95ab7525f90cb802be8e2b7d6dde44eea3ac1834c553a3bc49489896f4"
+  },
+  {
+   "path": "osiedle/js/firetruck.js",
+   "size": 5007,
+   "sha256": "031696e11801b9a0fd1363aa67a31f6b25aa0c5b46b3900ed507b29335e77e62"
+  },
+  {
+   "path": "osiedle/js/flaszki.js",
+   "size": 5089,
+   "sha256": "6b95462e5461ee38da4f768c4a298f97a597ec036c0dab19fc5677fb5d2caddd"
+  },
+  {
+   "path": "osiedle/js/flyover.js",
+   "size": 7333,
+   "sha256": "147fc7ff2a1a2ba94a8ff4ab9a093544d0b7354e08f2ed066cd775226001f043"
+  },
+  {
+   "path": "osiedle/js/formy.js",
+   "size": 3964,
+   "sha256": "d3c3f03b5a65a60e33a80b04964d5400f3f1c3c225293c79bc97e858f6326c4d"
+  },
+  {
+   "path": "osiedle/js/gadgets.js",
+   "size": 9314,
+   "sha256": "90f415b2b6e9da2b3b1fd273da4a4549e2fcc37cb1cc85c72296399e989376cf"
+  },
+  {
+   "path": "osiedle/js/gang.js",
+   "size": 14381,
+   "sha256": "d8ba7d15719bf5c81a03c383596b618c54a5725de16ef33a305523dba265b748"
+  },
+  {
+   "path": "osiedle/js/gapie_film.js",
+   "size": 2386,
+   "sha256": "08108987b777d3744b806c694d0f3380a788fbd5301d369794be1b59e22fc308"
+  },
+  {
+   "path": "osiedle/js/garbage.js",
+   "size": 3789,
+   "sha256": "ab10cd2922bd27705339c983ca5b5cbb9472058a476b4d31b9e6ec99ec08eb40"
+  },
+  {
+   "path": "osiedle/js/gates.js",
+   "size": 25216,
+   "sha256": "13f1a2d2f69599716dfcb7610632209831c1a0400a2b97fdd5729fc43e927c1d"
+  },
+  {
+   "path": "osiedle/js/gen.js",
+   "size": 23823,
+   "sha256": "ff9b335c30d3c59f6f45f3c54171092c09a3e1359fad6d5f306243568642f2fd"
+  },
+  {
+   "path": "osiedle/js/gracze.js",
+   "size": 1634,
+   "sha256": "aa7f5d196e8e31944592f8dc1e0305f81e6e5be5f88ce57d8e03368a6ad5771b"
+  },
+  {
+   "path": "osiedle/js/grid.js",
+   "size": 6516,
+   "sha256": "02b41086211cb3b292def7644b12cde319fdcae6a7d3f607a1a4f479fb0c5832"
+  },
+  {
+   "path": "osiedle/js/grip.js",
+   "size": 8158,
+   "sha256": "ac213ba1cdb94b6b3d6a7bc2f6eb7dbe68717089b0e682f25bd31a7cfcaa75ad"
+  },
+  {
+   "path": "osiedle/js/hose.js",
+   "size": 9546,
+   "sha256": "2648ef736287ff3fecdda39cffb1ebee9a58fb650889fa9f4b40eecdc36f923e"
+  },
+  {
+   "path": "osiedle/js/icecream.js",
+   "size": 6673,
+   "sha256": "834419f9f6d25f75e7e0027a12e5b6a8890f49c7a1cc6bbd2dbde4c4c3be479a"
+  },
+  {
+   "path": "osiedle/js/idm.js",
+   "size": 3821,
+   "sha256": "b2bcab062cf956fcd16db44db2a8a1d297cdc03241e1caec178d04b3a02dcda7"
+  },
+  {
+   "path": "osiedle/js/imiona.js",
+   "size": 4696,
+   "sha256": "d78701965cadd9047f1c707439db2059b50ba32c7497af4bcc83532cd12d66a1"
+  },
+  {
+   "path": "osiedle/js/jazda.js",
+   "size": 18073,
+   "sha256": "bfa107277abc744b62cf38f37f97893b7699d9af4417ebb38badc4200c57196d"
+  },
+  {
+   "path": "osiedle/js/jobs.js",
+   "size": 25664,
+   "sha256": "a57d23fbd40fe32a07e62db12290eec155c35076c83cf04299579b1a23638ec0"
+  },
+  {
+   "path": "osiedle/js/jobs_po.js",
+   "size": 8125,
+   "sha256": "75b867e49eadfb9b15b89e9f2d47547c4da0046f6ab00fb74514fea1c0e80064"
+  },
+  {
+   "path": "osiedle/js/jump.js",
+   "size": 7716,
+   "sha256": "bf0002347087ab7948a5a851415e9c735a83ce56b845e6995ff0fbb04a1934a8"
+  },
+  {
+   "path": "osiedle/js/jx_zones.js",
+   "size": 15340,
+   "sha256": "0b0c086f28eeebe5b94f33e61aa6ad5edda036bfd2857ee70581f469b3b028a4"
+  },
+  {
+   "path": "osiedle/js/kanal_ekipa.js",
+   "size": 18757,
+   "sha256": "09e9c7ba441343062fb3b86783c61bba82142f1650ad8f003d3844af91b209d7"
+  },
+  {
+   "path": "osiedle/js/kanal_poscig.js",
+   "size": 14996,
+   "sha256": "74e5b48bd8af0e2a21a13dc9d07c7525f1478feb5859e0f731a4b5b4174d73fb"
+  },
+  {
+   "path": "osiedle/js/kanal_wejscie.js",
+   "size": 7175,
+   "sha256": "3678f004940f872eccb2b9a8e6002ad7908a15c359a513f8db5bf97a050b7716"
+  },
+  {
+   "path": "osiedle/js/karty.js",
+   "size": 14384,
+   "sha256": "333854ba31fb14938a57f97c05eb1ce73bcd698f186175860ddd9caf8e428ccc"
+  },
+  {
+   "path": "osiedle/js/kierowca.js",
+   "size": 7550,
+   "sha256": "d3c8c31d68da3f4219d054c357bca58aea192fd2e96fe0b038c980ad7d44b755"
+  },
+  {
+   "path": "osiedle/js/kit_town.js",
+   "size": 23956,
+   "sha256": "ec6b30423523fc6a3c70a1a3a1afb8bc85b541e63168097b267d288a9dbcde67"
+  },
+  {
+   "path": "osiedle/js/konwoj.js",
+   "size": 22396,
+   "sha256": "53a0b4aa8aa9387d432d282a6bb12a27ed83c1003774b13f3235071b35cbda29"
+  },
+  {
+   "path": "osiedle/js/korek.js",
+   "size": 11517,
+   "sha256": "20de7508bbe000cd2899c5df8538f90a3c8205f195d2e7a8914751decead91f2"
+  },
+  {
+   "path": "osiedle/js/krawez.js",
+   "size": 3776,
+   "sha256": "d512a7240dcd495e8072241280becf15a88f92902980037fdffa6afbbbaa2d4a"
+  },
+  {
+   "path": "osiedle/js/kraweznik.js",
+   "size": 5536,
+   "sha256": "fc53df2514b1432c950bb526b9079f7370b450211dfeb2c25baf9918afa6fb54"
+  },
+  {
+   "path": "osiedle/js/kronika.js",
+   "size": 32823,
+   "sha256": "bf4e27a8f66251eea1ee7ed8a0e824c959e95cb7ebfeaa46b96c77df9166429c"
+  },
+  {
+   "path": "osiedle/js/kronika_dane.js",
+   "size": 13962,
+   "sha256": "879ebe9da962f788be4ad8d863f682c53d25cb66b8857f2fa3819ca6c603e010"
+  },
+  {
+   "path": "osiedle/js/kronika_zpamiec.js",
+   "size": 9820,
+   "sha256": "207e0a9f11940eaf72cad3b71e9bfe53ef056de1399607edb831fcaf7423c19b"
+  },
+  {
+   "path": "osiedle/js/lanes.js",
+   "size": 3306,
+   "sha256": "d97b3b86d7b2cc9fa06ca721676f69f0d08243e0fcb909d9da58bac2001fb4e2"
+  },
+  {
+   "path": "osiedle/js/latka.js",
+   "size": 25868,
+   "sha256": "feffbb6e41653210a3c27392b3fed723e1469b33ee00dd93dddf7c2b1ce03df1"
+  },
+  {
+   "path": "osiedle/js/latka_apply.js",
+   "size": 25728,
+   "sha256": "4eb670781af7797a2f8565a907900897c16cacbcbf30fdee935eddaaa1c3abdc"
+  },
+  {
+   "path": "osiedle/js/latka_miejsca.js",
+   "size": 13136,
+   "sha256": "e2dafe88c35215460563b448a20b37931c57b8ca132d0a4f05bf725eebe43b33"
+  },
+  {
+   "path": "osiedle/js/layer_gap.js",
+   "size": 4387,
+   "sha256": "e40a66e5bd997240a8c8ca98b8237f5381bcb172896ab03ce80d47c14aa83707"
+  },
+  {
+   "path": "osiedle/js/lektor_espeak.mjs",
+   "size": 3408,
+   "sha256": "4bc87a3084ba361544c63b5892b8bfc2918898d248ed664c9f796719ce923ede"
+  },
+  {
+   "path": "osiedle/js/life.js",
+   "size": 4474,
+   "sha256": "6dde81a42540bbcaa8bebc4100784398b3f02f8fddf3ef03064f7a260cf2c8c3"
+  },
+  {
+   "path": "osiedle/js/life_call.js",
+   "size": 8692,
+   "sha256": "57c9548f500c476c70c43a2261392689a66f167a1c21f1fe32bd48e17f1790fd"
+  },
+  {
+   "path": "osiedle/js/limuzyna.js",
+   "size": 8600,
+   "sha256": "8aeeebd65010c64e6a323aba81785ad8846a37bcb9cd9b0aee82981b7e8e148a"
+  },
+  {
+   "path": "osiedle/js/list_gonczy.js",
+   "size": 16150,
+   "sha256": "865824e34cf4a41ad8e900692620f40d77dadfbc5b05df1e653f5fb2673b31d2"
+  },
+  {
+   "path": "osiedle/js/lodai.js",
+   "size": 7550,
+   "sha256": "531fb0db34c4d4db7d73eb2e2d285b002c0175343ff1a40423bba67259c05fe6"
+  },
+  {
+   "path": "osiedle/js/lodzie.js",
+   "size": 5879,
+   "sha256": "7538a44cc1ed32830ff76026faf93d37765d8fef22b060ce5c64688dca571285"
+  },
+  {
+   "path": "osiedle/js/ludzie.js",
+   "size": 35058,
+   "sha256": "edf4feb7715530b8351ef2687bbefb67f48083b89d577da2158cffd4896ce84c"
+  },
+  {
+   "path": "osiedle/js/magnet.js",
+   "size": 7925,
+   "sha256": "5d8108e0fcefec97273d021a97e94495c1b053c7656adf9a7c6ebd9fe4c2c882"
+  },
+  {
+   "path": "osiedle/js/map_registry.js",
+   "size": 8881,
+   "sha256": "b6575c9e8defb939f4ab525fed33b5603f53bc64b9a7f0ed06eeb5cd0ac2f688"
+  },
+  {
+   "path": "osiedle/js/map_wies.js",
+   "size": 9700,
+   "sha256": "2491bbfaf33804908df289baaaf9ecc53a14d21932800c5d394101100efa82f8"
+  },
+  {
+   "path": "osiedle/js/map_zatoka.js",
+   "size": 21053,
+   "sha256": "4abaf053425cf2d05ef2e01703af04acfefdcd04a21f926538d20a0eed275de7"
+  },
+  {
+   "path": "osiedle/js/map_zatoka_a.js",
+   "size": 7793,
+   "sha256": "7bdb43912fc0e6a859188e8a3a413552061c00ace2240338cc5b18a5bf2c5e43"
+  },
+  {
+   "path": "osiedle/js/map_zatoka_d.js",
+   "size": 16623,
+   "sha256": "87e04b98713ebf5f255d77f6051cd4ab2b25efad258b58cf2169b010cbcfb44a"
+  },
+  {
+   "path": "osiedle/js/map_zatoka_k.js",
+   "size": 12516,
+   "sha256": "9d0e17718de6565c697cd383760c0214b49c3c78c9c7623907ac8e1a2f32f44a"
+  },
+  {
+   "path": "osiedle/js/map_zatoka_l.js",
+   "size": 2846,
+   "sha256": "cab3325353429db150ec75936b75b257adc8d8b221fd099b049f80efd4dcd28f"
+  },
+  {
+   "path": "osiedle/js/map_zatoka_p.js",
+   "size": 12010,
+   "sha256": "9983294644230722e0dd71990ccfbb5f86ad86b21ce154e423dfda04b01b89f8"
+  },
+  {
+   "path": "osiedle/js/map_zatoka_w.js",
+   "size": 17850,
+   "sha256": "9bc2be6432f165f4792033e354fcb538b2633c55c5b9ef3098c221bc3ffa5926"
+  },
+  {
+   "path": "osiedle/js/maps.js",
+   "size": 46818,
+   "sha256": "367d1d741c0dd49abbb8eff099f48641565bfb9eaf1c65b1e9b54ec9fbb8f8e0"
+  },
+  {
+   "path": "osiedle/js/marynarze.js",
+   "size": 5641,
+   "sha256": "d4003b26a469422f9f986c0df1cfa1710d106c548855dde5a51ec0101ad6531f"
+  },
+  {
+   "path": "osiedle/js/materials.js",
+   "size": 3590,
+   "sha256": "8542250611b2a88f47ad20fb778d9e960862d2e91af69d4926906b4ac51ee070"
+  },
+  {
+   "path": "osiedle/js/mats.js",
+   "size": 11741,
+   "sha256": "e1fdce47e3ba466e5006cc82c355a799198e461001ab455bf8a8892685a4ab66"
+  },
+  {
+   "path": "osiedle/js/median.js",
+   "size": 10850,
+   "sha256": "f91fa8f3ccafa8ab07eac0368147f0fa43a214272e89d46134f235ef1449d337"
+  },
+  {
+   "path": "osiedle/js/mewy.js",
+   "size": 12187,
+   "sha256": "05d62c832d87a7ba98dd82d905bb97fd26a5f81ecf1d378f35db7c0770d574b6"
+  },
+  {
+   "path": "osiedle/js/mg.js",
+   "size": 8079,
+   "sha256": "6171c71e6b13db49dda083b6f1a29c17768c9409609dfaf5a2c114969c7def8f"
+  },
+  {
+   "path": "osiedle/js/mg_auto.js",
+   "size": 12269,
+   "sha256": "adcd17d672c38a8298c1a1808bd645983c815bd451d828d7c0f6be386cadd3f6"
+  },
+  {
+   "path": "osiedle/js/mg_czar.js",
+   "size": 26827,
+   "sha256": "6ea2b5f1dfc1f95cbae48e106b6f1d8ea497da241ba7bf3d5988388bf37e391c"
+  },
+  {
+   "path": "osiedle/js/mg_moc.js",
+   "size": 54557,
+   "sha256": "0f4dbf0e4f078dbc8cd5aac579ba92472e91ae331560bb11f92fb6b4473c32c1"
+  },
+  {
+   "path": "osiedle/js/mg_model.js",
+   "size": 34490,
+   "sha256": "5fdd5c86d2365e66be928b904452854f217029547051228aa758e801f0338e90"
+  },
+  {
+   "path": "osiedle/js/mg_olej.js",
+   "size": 16342,
+   "sha256": "3033a4f759d33239ac3a1a491be7f0395fdac643e785f28bd310e11217ee2c31"
+  },
+  {
+   "path": "osiedle/js/mg_persony.js",
+   "size": 22209,
+   "sha256": "1db60f508384b803c93bd280713bfe50f5ee170256c5297aff269cc46f216304"
+  },
+  {
+   "path": "osiedle/js/mg_pojazdy.js",
+   "size": 12042,
+   "sha256": "3a41b8399a62b7d88052833db8b0d6c3dd8d63a3836ade2e7f1719ffd3693ab7"
+  },
+  {
+   "path": "osiedle/js/mg_powt.js",
+   "size": 16176,
+   "sha256": "bb89772d9ff16e638a644a9170f3a32d80bb22438c0846189ea77a65f4267501"
+  },
+  {
+   "path": "osiedle/js/mg_reakcje.js",
+   "size": 17792,
+   "sha256": "8717532d946fa254d30c76a3a7f631a3939a41a5e842de46faf26569b3725f23"
+  },
+  {
+   "path": "osiedle/js/mg_rece.js",
+   "size": 17304,
+   "sha256": "a7b95b5823ff70fe7352d18b438b83b74e5f2722572d4a55b3f4431019d5e36c"
+  },
+  {
+   "path": "osiedle/js/mg_reg.js",
+   "size": 46655,
+   "sha256": "5eed693e1a529ed336bf0ed64c283ca64e1425d8714d6da0b27ea16f1c6e7a5c"
+  },
+  {
+   "path": "osiedle/js/mg_tasma.js",
+   "size": 8783,
+   "sha256": "20ed3a3e0aa8fb3ca3007b9fbc836df1617d08dd1d67ab4428a07bf609a3c6aa"
+  },
+  {
+   "path": "osiedle/js/mg_tempo.js",
+   "size": 15737,
+   "sha256": "4517a49630eb9aa598b3fb9dded8b393d3d4ffb10126d15d638fac6c379ee613"
+  },
+  {
+   "path": "osiedle/js/mg_trybuna.js",
+   "size": 7065,
+   "sha256": "6b8b892a01f081e10a56e2208263614ac41784ec51f7251b7bff49bb5e555b18"
+  },
+  {
+   "path": "osiedle/js/mg_wladza.js",
+   "size": 17708,
+   "sha256": "862865a3ed337f2add50e57fc7b2b322baa19d6253c9ed01a28183373208bc16"
+  },
+  {
+   "path": "osiedle/js/mg_wladza2.js",
+   "size": 25051,
+   "sha256": "ec3c39be82cdb230095a962d75f80ab5e85e0682c9ddd2cd8fbfed6a2e8d749c"
+  },
+  {
+   "path": "osiedle/js/mg_wujek.js",
+   "size": 9677,
+   "sha256": "534c2a9470cf29ff417a1c5a0969ec7ab14b914659d4ea102f8b946496536403"
+  },
+  {
+   "path": "osiedle/js/miejsce.js",
+   "size": 6672,
+   "sha256": "8ee94654e5607ab619541c064dbf9857a61f7a61b66093c8499c93d537b7dd9d"
+  },
+  {
+   "path": "osiedle/js/model.js",
+   "size": 22730,
+   "sha256": "198397ced5f0bd87d6dd048440f15a72af7bd88e9987e56da535869f4e8a7e33"
+  },
+  {
+   "path": "osiedle/js/modes.js",
+   "size": 3645,
+   "sha256": "83b340ce6792d994de02c7e3602959c4195e0859a8e62b63456febe64bdec3e3"
+  },
+  {
+   "path": "osiedle/js/naczepa.js",
+   "size": 19336,
+   "sha256": "331af353df5050267d8aee0678e4a36a78c74986a77009a63985cd093a8646f0"
+  },
+  {
+   "path": "osiedle/js/naped.js",
+   "size": 8672,
+   "sha256": "82e8cfe37d5adb3ab68e9b14c4a310867d49a2e81cf083c5738d0f9e65d909e8"
+  },
+  {
+   "path": "osiedle/js/nawierzchnia.js",
+   "size": 7180,
+   "sha256": "508ae417a819bf98ac1af6edd63dc9954acf3d202af3117657666d11c6906cc2"
+  },
+  {
+   "path": "osiedle/js/near.js",
+   "size": 6014,
+   "sha256": "abc1ee6017b5dfc5729ad30ca651ebcf071b6e98e6c00aa66aa32ec129a47a3e"
+  },
+  {
+   "path": "osiedle/js/netf.js",
+   "size": 6112,
+   "sha256": "d57fe6bfcb34439f659be031f93591bc8da6c635e01f4f3437b3c2d4a1d5b651"
+  },
+  {
+   "path": "osiedle/js/netf_keys.js",
+   "size": 6125,
+   "sha256": "74e4f42efbd564b3f969ead08a8834f4b7590562a050aea8996fd4a1562f3a74"
+  },
+  {
+   "path": "osiedle/js/netgore.js",
+   "size": 7591,
+   "sha256": "d930637756a604f56330bdd2948581b2ed463dc4334850c32b65cde37f22070d"
+  },
+  {
+   "path": "osiedle/js/niepokoj.js",
+   "size": 9333,
+   "sha256": "63c755925b213da65530090aaeff0ff49b2289da9b567c1282da845dd7bb9962"
+  },
+  {
+   "path": "osiedle/js/nitro.js",
+   "size": 8630,
+   "sha256": "85981f3fb02b9f11d4db3d314e72b7d0d1e54cb0d61f4663df90140d1f8860c7"
+  },
+  {
+   "path": "osiedle/js/objdef.js",
+   "size": 7680,
+   "sha256": "5a352c5a8af81f7296d42a7122c29af2926add0a52d7a7ab649621ed32f0c419"
+  },
+  {
+   "path": "osiedle/js/objstep.js",
+   "size": 19395,
+   "sha256": "06aed246f421eedd95a9db36c7ee9d481a2e1e09dc2bf3c3562542f196eafbbc"
+  },
+  {
+   "path": "osiedle/js/obrain.js",
+   "size": 4484,
+   "sha256": "b60fe7d0cf0891cd5ee3fc416c4fefe3056c9bbe08c4feecf46393a5ef8eb175"
+  },
+  {
+   "path": "osiedle/js/odmiana.js",
+   "size": 16686,
+   "sha256": "dde5d6dbc2e47f783eaeabf727288a59a6df81c6a35e0a453a7ccf4de60608cb"
+  },
+  {
+   "path": "osiedle/js/odrodzenie.js",
+   "size": 14861,
+   "sha256": "37354bf2c86849f3b67131a18f78825bba0b692e1e682811f41dae5bf1ef46c6"
+  },
+  {
+   "path": "osiedle/js/oferta.js",
+   "size": 11092,
+   "sha256": "16ae81378fb8cb19c7cdd14c239d91282d82cf34c483807ea43d41935a9bd673"
+  },
+  {
+   "path": "osiedle/js/oko.js",
+   "size": 8000,
+   "sha256": "30b64b7c94a810bc77c3b0871dbeb59a696fa4435303d1d15adb56e87d9e751d"
+  },
+  {
+   "path": "osiedle/js/omijanie.js",
+   "size": 10964,
+   "sha256": "0e6ca639b4399cbb169e123befd6871555c85103cf58f558d326bd00e6d6e3c8"
+  },
+  {
+   "path": "osiedle/js/operator.js",
+   "size": 2023,
+   "sha256": "f8785dbb117b05142dba47be358a4f2043b16e06ca03d51e6564bd6ab78b6d29"
+  },
+  {
+   "path": "osiedle/js/opony.js",
+   "size": 13877,
+   "sha256": "6de1a998f097a28ae743dcfd36285de6277b0a90f86c0f5644ab3afe688e496c"
+  },
+  {
+   "path": "osiedle/js/opony_ext.js",
+   "size": 8128,
+   "sha256": "f073e8bd93fd7edd8059584aa177793f6d16bbdb6ce3a7fd44563d45889fe392"
+  },
+  {
+   "path": "osiedle/js/osl_obejscie.js",
+   "size": 3881,
+   "sha256": "4978ce08af85cd32d8f0dbe8cccead682b2162fb9707e8999366d2d9782fada8"
+  },
+  {
+   "path": "osiedle/js/oslona.js",
+   "size": 16201,
+   "sha256": "8a0345dbde51160a1a2eef1d59ae03855a8f9ec7329fcb7c26a9e531625e8889"
+  },
+  {
+   "path": "osiedle/js/otocz.js",
+   "size": 6839,
+   "sha256": "24222d2615211053c9cd11ab65840c37d34875e25ec24406acd04cd9e5df63ab"
+  },
+  {
+   "path": "osiedle/js/pamiec.js",
+   "size": 5824,
+   "sha256": "a1ad1120847ef25b6eeab607653c14daa49a23840eb74950c260cd7d34f8b742"
+  },
+  {
+   "path": "osiedle/js/pamiec_miasta.js",
+   "size": 8231,
+   "sha256": "def2fda4140e02f8e708247b47ec1153f999041a546d50494fe310e8513f3441"
+  },
+  {
+   "path": "osiedle/js/pamiec_strzalu.js",
+   "size": 3296,
+   "sha256": "696b66ee8fd21e8e35f8b887e4fdd837dc6ee35af1ecbd22c78d5ba6d14a409d"
+  },
+  {
+   "path": "osiedle/js/pas_blok.js",
+   "size": 28946,
+   "sha256": "37a53dbcec2b919e1e1bfa20e3d86ddab24142d73729d23a9180238da21a5ae9"
+  },
+  {
+   "path": "osiedle/js/pasy.js",
+   "size": 9365,
+   "sha256": "c7da0f86ccf6effb4e833a6440c259abd81b3fd4c973085670beb68936a26fa0"
+  },
+  {
+   "path": "osiedle/js/pavenet.js",
+   "size": 10715,
+   "sha256": "23c16e6fe1f27f0e165b35a8f66d3c9f7249fefdb0b05b6643f9010b5df786ee"
+  },
+  {
+   "path": "osiedle/js/ped_look.js",
+   "size": 4546,
+   "sha256": "fe0f6ac5a6b0be0f19d054facff1b8c8a71e9e547808eb65212c3410a5b0b35f"
+  },
+  {
+   "path": "osiedle/js/ped_wake.js",
+   "size": 1870,
+   "sha256": "0a0424d7add7781493b00ab58d222eed64e8db19818c92b32d55ab826a0771df"
+  },
+  {
+   "path": "osiedle/js/peds_fair.js",
+   "size": 3897,
+   "sha256": "0d85b8e48f3629db5b326dd8bff88bc7ba236f20e89054bad1add37622aaa032"
+  },
+  {
+   "path": "osiedle/js/peds_pace.js",
+   "size": 8789,
+   "sha256": "9b3578487bcfd51c2f763d804106dacc258a01f2e7c66662fdd2c53d2dfccd39"
+  },
+  {
+   "path": "osiedle/js/peds_react.js",
+   "size": 6976,
+   "sha256": "949891624375f555a95a67aef082061589efe952cca716775c15f2204e4b6bcc"
+  },
+  {
+   "path": "osiedle/js/phone.js",
+   "size": 4058,
+   "sha256": "8c9dacdde2c238eb982720f119c97dec36940637aadd65d7d75f5a52bf0e4c67"
+  },
+  {
+   "path": "osiedle/js/pierwsze.js",
+   "size": 2680,
+   "sha256": "66397aff60e84b9a7d358ec58ae09a03975691ded1f6b9f167f30a2357970af8"
+  },
+  {
+   "path": "osiedle/js/pigs.js",
+   "size": 8161,
+   "sha256": "bce8cf8e1037d8da65d05b81b6df641c830d44d8d256c613b4a7871bc60fbe4a"
+  },
+  {
+   "path": "osiedle/js/pijak.js",
+   "size": 14722,
+   "sha256": "ae67caf9e523d94dac02495fe9f6deeb8bdaab62933f014de4561b685e34b687"
+  },
+  {
+   "path": "osiedle/js/pitch.js",
+   "size": 8864,
+   "sha256": "ec65d3b84f7a3b1936a16713167ca7203f3b689fd940fd943ffa2b0defb2425d"
+  },
+  {
+   "path": "osiedle/js/plakat.js",
+   "size": 7003,
+   "sha256": "4a7d7ce06b4a253e7ca4aa222371d7116a763e1252fd81bfa2689897b87de7cc"
+  },
+  {
+   "path": "osiedle/js/players.js",
+   "size": 6186,
+   "sha256": "9cbfe829e89e979dba6168558d84a9a766335abb913ed2b90384968768cd71f9"
+  },
+  {
+   "path": "osiedle/js/podworze.js",
+   "size": 4881,
+   "sha256": "a720a93fb8c8a0317341872765455fad4268ac75b235ff12ebc10db0592fd622"
+  },
+  {
+   "path": "osiedle/js/pogoda.js",
+   "size": 38437,
+   "sha256": "0acb41e536d4f97bb45b0fd30c54d75c69f7141edad1ccc644b704814c35137b"
+  },
+  {
+   "path": "osiedle/js/pogoda_los.js",
+   "size": 2686,
+   "sha256": "ef8093570d99d696fc2999475f0a85ce79c421cb7703a08781223e6e14b17460"
+  },
+  {
+   "path": "osiedle/js/pogoda_sluzby.js",
+   "size": 10933,
+   "sha256": "14d4cfcb7a3d54887a580d4a3e0c6144243661c3a05dd3106e9ecf8ef27aa539"
+  },
+  {
+   "path": "osiedle/js/pogrzeb.js",
+   "size": 9741,
+   "sha256": "0408bdec90f2e2b5a10d823685ea4af6338d28d15e4a40e994514d16ca40cd08"
+  },
+  {
+   "path": "osiedle/js/pogrzeb_def.js",
+   "size": 1435,
+   "sha256": "087a7ebf9d36899b773457f5d448c3fc693144dd7dfcb0e9e1cca45670197c0d"
+  },
+  {
+   "path": "osiedle/js/pojazdy.js",
+   "size": 14293,
+   "sha256": "0870906ddc55dd105ad7566055e01113e592c7d4b6e43365a43adf2663803600"
+  },
+  {
+   "path": "osiedle/js/pojazdy2.js",
+   "size": 30958,
+   "sha256": "563093649731172e6b6b43ccba1b18d10a5ab3b39a9bae38e3c10c867da7a3f4"
+  },
+  {
+   "path": "osiedle/js/pojazdy_planszy.js",
+   "size": 7946,
+   "sha256": "e1026daaaf9b2acb1d55dbf12ab96b24e436a7e7960181c9af825b2cc933f9c5"
+  },
+  {
+   "path": "osiedle/js/pojazdy_zad.js",
+   "size": 20120,
+   "sha256": "83073ac2c0da27629e12949e26cd6fe47328282c3498c8ce06b8e4d3d4ddc165"
+  },
+  {
+   "path": "osiedle/js/police.js",
+   "size": 35770,
+   "sha256": "69110593b6f4e35c61dab6d9a34cc3b2dba176377440237487ea822dac85b786"
+  },
+  {
+   "path": "osiedle/js/police_ai.js",
+   "size": 7285,
+   "sha256": "b618f7d6d44d630a4827137c24c3c2a7880eac2d6368e552ab9d4b107d618eeb"
+  },
+  {
+   "path": "osiedle/js/police_boat.js",
+   "size": 7571,
+   "sha256": "f4f10286f6495fd00c9a0a00021768a5e0b8a4236359f30317dbeb631632dc1b"
+  },
+  {
+   "path": "osiedle/js/police_city.js",
+   "size": 18055,
+   "sha256": "48eeeaa70b86c6ecc0035ad7e1ce760f8f4a0ecda53cdd3c7cc5620344ad4b34"
+  },
+  {
+   "path": "osiedle/js/police_cuff.js",
+   "size": 2788,
+   "sha256": "351b930df23b748f06b7f6362771e19002cdb7e231e603f6d4bfed3847bf97cd"
+  },
+  {
+   "path": "osiedle/js/police_ease.js",
+   "size": 3528,
+   "sha256": "3f582d51c9d819ccf6c3aa46f2e8d6d6e07f791f35269f5c6a8fa5e61f05577e"
+  },
+  {
+   "path": "osiedle/js/police_eyes.js",
+   "size": 21473,
+   "sha256": "55a15da6df00e09c50a127cbae64e5829837d2d5671b53cd577ce1898f012a50"
+  },
+  {
+   "path": "osiedle/js/police_fair.js",
+   "size": 9255,
+   "sha256": "7dc329d50fe96fc2cd83b6f6018bcbea174ea7387ca181b20cc0348096f31c07"
+  },
+  {
+   "path": "osiedle/js/police_idm.js",
+   "size": 2097,
+   "sha256": "6e02fae75bda98a177373751aff80be22c92cd96369a795c53b77dbaa264ee15"
+  },
+  {
+   "path": "osiedle/js/police_modes.js",
+   "size": 4399,
+   "sha256": "8b70b70c7d52464b758c9d4b72f7207f94e1ec0053c5f4df538d908fb7c348d7"
+  },
+  {
+   "path": "osiedle/js/police_ram.js",
+   "size": 7601,
+   "sha256": "71b3697bb552bd21425f451a438321c6452e10fe2eddca0281623d0f73aa93b8"
+  },
+  {
+   "path": "osiedle/js/police_sewer.js",
+   "size": 8595,
+   "sha256": "962908137cdf8115d40fbdc23c50cd6d45efcc8b7c0ece978ff43882f2b8d76d"
+  },
+  {
+   "path": "osiedle/js/police_tackle.js",
+   "size": 15476,
+   "sha256": "fa38082acd1373422ff769362df7d90785915f463cd10386b998254ac57ec476"
+  },
+  {
+   "path": "osiedle/js/poll.js",
+   "size": 16624,
+   "sha256": "87d8bacc5f8e54c817c435301e2c8c9f9108fa9335b5cb1002a2ddd581cbc7b2"
+  },
+  {
+   "path": "osiedle/js/props.js",
+   "size": 22279,
+   "sha256": "5f957d5d818e03c54cb5cce5049dd546bdb8d4eb29fc930bcdc72476f9a6b937"
+  },
+  {
+   "path": "osiedle/js/props2.js",
+   "size": 22213,
+   "sha256": "a3bf519821f9c22552191be30b720ef6043b61ce9dc928d35457fa6a47f35778"
+  },
+  {
+   "path": "osiedle/js/props_life.js",
+   "size": 4436,
+   "sha256": "9e5bade84a3a7f3c07290fce29b79b5a5cb35afd7e0ec06d2efbf46eb7023fb1"
+  },
+  {
+   "path": "osiedle/js/protest.js",
+   "size": 18524,
+   "sha256": "b5c27421e678ed17c2997471ea893ea6db553d54b9c6a6c644d8a5f17c595644"
+  },
+  {
+   "path": "osiedle/js/przebiegi.js",
+   "size": 25712,
+   "sha256": "915076b136d27ed1f66cd0aedb3191a54fc1b6c009a7569c97147ad4fe640fab"
+  },
+  {
+   "path": "osiedle/js/przejscie.js",
+   "size": 13235,
+   "sha256": "1fd8a828df29ce249b59f766d74f4e7b4ac55eeebdde8b0af7d4de5dc8160000"
+  },
+  {
+   "path": "osiedle/js/ptaki.js",
+   "size": 14653,
+   "sha256": "58fbbf34c7bb998f766de6139a93d69c74f81d2260a9f27e9589909c1369ebd3"
+  },
+  {
+   "path": "osiedle/js/push_out.js",
+   "size": 1335,
+   "sha256": "0449188fc60675055c62486430f34f5ad7c7ed8c8e6e739cccbae2669854d026"
+  },
+  {
+   "path": "osiedle/js/radio.js",
+   "size": 24484,
+   "sha256": "235e646fbbcf3437a1b7a59a00f8a2fc8f29fa51b9b398dd32bee5d5a242a452"
+  },
+  {
+   "path": "osiedle/js/radio_news.js",
+   "size": 31753,
+   "sha256": "91ee8a3ee3d469718eaa1b86a8c7e9c3270e5722576a5bd8c606438fba53cc93"
+  },
+  {
+   "path": "osiedle/js/ragnet.js",
+   "size": 4838,
+   "sha256": "f7a8ed9e8a85226d4c9a76a2f5858bb0ab4bb1ee897743b4afa61b1eb8f7a92c"
+  },
+  {
+   "path": "osiedle/js/ragsim.js",
+   "size": 28683,
+   "sha256": "81aa05b0aa8551b44973991b46e2f0b193bfd51179dc9dfc625c4d41beeeddd8"
+  },
+  {
+   "path": "osiedle/js/rail.js",
+   "size": 24607,
+   "sha256": "537aa932070d493ceb04df09b3037a4a88d50bb1779e1e8216521565e7618183"
+  },
+  {
+   "path": "osiedle/js/railfix.js",
+   "size": 6392,
+   "sha256": "ac1126aa7de481d34bb61a41e4d51d75c5e1d433dce39183cf9949da508815b9"
+  },
+  {
+   "path": "osiedle/js/railm.js",
+   "size": 5109,
+   "sha256": "22f6dc8d7f80c9b03f2c2cff1cabcc45ae10cf0b4993f0e96418828c6e19cfeb"
+  },
+  {
+   "path": "osiedle/js/railride.js",
+   "size": 13420,
+   "sha256": "989ed2700d7005c34252ddc10fc494ae9ae4f03649b34a1641f553ee8a62c14d"
+  },
+  {
+   "path": "osiedle/js/railsw.js",
+   "size": 5958,
+   "sha256": "3951ef164002f253b576a59610a2bb52e36954f7eb13bb7ff03206ceb643555a"
+  },
+  {
+   "path": "osiedle/js/railtun.js",
+   "size": 12374,
+   "sha256": "c697d726cd5c25fbf41e6c671afe2b389c3e2738ecda5986ec8accbb22bddc7b"
+  },
+  {
+   "path": "osiedle/js/railx.js",
+   "size": 36643,
+   "sha256": "c1e4e80cd633b56c652158d5560349b403b9314320be351fc1c4ed962248858e"
+  },
+  {
+   "path": "osiedle/js/reag_duze.js",
+   "size": 29587,
+   "sha256": "6ee75e88e3c4e41f2adadf2f91235bfa2483bd4ad02c571f5f39939d96e69d21"
+  },
+  {
+   "path": "osiedle/js/reakcja.js",
+   "size": 30439,
+   "sha256": "3432cdf2ebeacf9816888cb23c91aadfe57f5a0411794e92b3dea4edd26b626e"
+  },
+  {
+   "path": "osiedle/js/rec.js",
+   "size": 3002,
+   "sha256": "9870661fc44e3f375f88b36c11f674cfee2391421d21d9996b3359951d30fb30"
+  },
+  {
+   "path": "osiedle/js/render.js",
+   "size": 17458,
+   "sha256": "61c556f333ad8e425fd045b684e20bea2f42ea30aa93d644d80456b5d78e1c14"
+  },
+  {
+   "path": "osiedle/js/rezyser.js",
+   "size": 30720,
+   "sha256": "e4ca0502dc42d5eddcddac7628575e93075983a0deea4b33e96d60b0dc5eeecf"
+  },
+  {
+   "path": "osiedle/js/rnd.js",
+   "size": 1220,
+   "sha256": "4920e39b44defa9f5aa4a3c98386fd3b87fec591de4db2a9169b02fb3e093b0f"
+  },
+  {
+   "path": "osiedle/js/roofs.js",
+   "size": 12675,
+   "sha256": "54da3d3ab5b0b49dfe19f3827f9d0a4b17569a68bb3444c80d8a89dbe260cf65"
+  },
+  {
+   "path": "osiedle/js/ryby.js",
+   "size": 6561,
+   "sha256": "f22339f6cb9fcdd8d2fef6d691bf87571fda767b21ef0eedcd2ef8df97c1e0e8"
+  },
+  {
+   "path": "osiedle/js/rywal.js",
+   "size": 1247,
+   "sha256": "d6ce1766e5823cd4c212bf65c7d26497086701faabad74826347e482bb4a2d61"
+  },
+  {
+   "path": "osiedle/js/samolot.js",
+   "size": 4484,
+   "sha256": "06d53082af7740db61e1d73002738bbdcb13e5fa1860d3a970ea126be0971c88"
+  },
+  {
+   "path": "osiedle/js/scen.js",
+   "size": 9276,
+   "sha256": "baf23bca5db5eabdd743d0f537523ef9ce79852af7951ab05ef5254e5943c933"
+  },
+  {
+   "path": "osiedle/js/scen5.js",
+   "size": 11179,
+   "sha256": "7813606eb08be4b4d4b8727d6163594c49f8baa78878d72e56280dce705e5bbb"
+  },
+  {
+   "path": "osiedle/js/scenes.js",
+   "size": 67235,
+   "sha256": "7f34f139ec9c1f1cbf8082fcec970b565e1fba8c68702fbe8584f2034a08e49e"
+  },
+  {
+   "path": "osiedle/js/scenes2.js",
+   "size": 69207,
+   "sha256": "d0f13c88cc72464006445a673bbfc1ff8779f2a575495e2c339aec6839530857"
+  },
+  {
+   "path": "osiedle/js/scenes3.js",
+   "size": 5714,
+   "sha256": "5dc22b22290ea1d4931eb0e8865d8aaab85414b76d965cf9da26c9efc4acf3ed"
+  },
+  {
+   "path": "osiedle/js/scenes_bron.js",
+   "size": 6867,
+   "sha256": "ebd1ae9d3029acf198be8a829e221e898cf6e69f638078418563c326f61801eb"
+  },
+  {
+   "path": "osiedle/js/scenes_czat.js",
+   "size": 3848,
+   "sha256": "745df6e356a7420d6c239695d7df78f542b34169ec3cd48a4f731ee3891c8ee9"
+  },
+  {
+   "path": "osiedle/js/scenes_dol.js",
+   "size": 2691,
+   "sha256": "5cbe663c78e50de0563be031b65f136e2b3adb46ae28a2dce8138b7e575cd873"
+  },
+  {
+   "path": "osiedle/js/scenes_donice.js",
+   "size": 1890,
+   "sha256": "115c0b09c19a80b292cf54ff55aaf7b52e8fefcc3abee33ad4116e372bddbdef"
+  },
+  {
+   "path": "osiedle/js/scenes_edytor.js",
+   "size": 4920,
+   "sha256": "983706a1248754a19f973d6e309411b3918d9cdad4236f3dfea4b6aad5ef29a0"
+  },
+  {
+   "path": "osiedle/js/scenes_ekran.js",
+   "size": 2986,
+   "sha256": "ad907b87e704314c6077640a0b1491f422b0972bffcb969e4753591bb02824cd"
+  },
+  {
+   "path": "osiedle/js/scenes_fill.js",
+   "size": 4926,
+   "sha256": "dfd30b09d81796ad68c76c551bbf88ec25c13b063d2b474deda6ada784ae07cb"
+  },
+  {
+   "path": "osiedle/js/scenes_flaszki.js",
+   "size": 887,
+   "sha256": "887c65640e45fea2831d81333daead8f014f31562ef1f011c7e495c763714600"
+  },
+  {
+   "path": "osiedle/js/scenes_formy.js",
+   "size": 1163,
+   "sha256": "e4566984ff2e63e4eb5042a52d50897cfa0b627468d1e2782e2b9a476c583a82"
+  },
+  {
+   "path": "osiedle/js/scenes_galka.js",
+   "size": 2048,
+   "sha256": "783de19ef1dc6334917a5763d1baf5b294af1b6548fd1c1a1a8b8bdba739154e"
+  },
+  {
+   "path": "osiedle/js/scenes_gen.js",
+   "size": 3341,
+   "sha256": "80db26e9ac6a512cf80720641f6b7f1d48bf4f6646ac19d97092eff6018eb221"
+  },
+  {
+   "path": "osiedle/js/scenes_jazda.js",
+   "size": 2617,
+   "sha256": "8b9c2b97f96753ffc16924d6518c23da5be7d7b3a23f63e4e63ddea8fde53884"
+  },
+  {
+   "path": "osiedle/js/scenes_karty.js",
+   "size": 1254,
+   "sha256": "c30669bda754eec623bf1f9417c516980440d7962bd7ac59c0f0958719e08081"
+  },
+  {
+   "path": "osiedle/js/scenes_konsola.js",
+   "size": 1716,
+   "sha256": "3499c9961b1fde39c42a9400386970fcefc0bc76ab250991e170d54a7101f233"
+  },
+  {
+   "path": "osiedle/js/scenes_konwoj.js",
+   "size": 2211,
+   "sha256": "c65915a4a346ec9e5a6491f8b93eb710829b82c39a67bc9f397e106339aa5a85"
+  },
+  {
+   "path": "osiedle/js/scenes_korek.js",
+   "size": 2256,
+   "sha256": "bb21f26ddd59e7bf9fab9239178ccd0d1fa4af67add3cd67ad00974c45db68fa"
+  },
+  {
+   "path": "osiedle/js/scenes_kronika.js",
+   "size": 5839,
+   "sha256": "e70d49ecfe9c46732a6f3934b799c7130cb6c385448d123bf41791f0372d9c36"
+  },
+  {
+   "path": "osiedle/js/scenes_kukielki.js",
+   "size": 2488,
+   "sha256": "0a0f60bbfeea62a1bee74381eb5f16653924f072ad295904676ff2a66493b912"
+  },
+  {
+   "path": "osiedle/js/scenes_limuzyna.js",
+   "size": 2889,
+   "sha256": "8949ef2b9d3bbec3987ed3aff6c632483fbaa80c5489778a31e9dde047122025"
+  },
+  {
+   "path": "osiedle/js/scenes_ludzie.js",
+   "size": 10754,
+   "sha256": "5611fc7ee92c7774bbf90ca1753bfbddd82e305d0f3f04109a6b2b3c5f6a2f9b"
+  },
+  {
+   "path": "osiedle/js/scenes_menu.js",
+   "size": 1749,
+   "sha256": "d62d9b0e75b5b3d3d54a42d6b0989486a1adcf2575a12ecbd246bd15a7980cc3"
+  },
+  {
+   "path": "osiedle/js/scenes_mgmodel.js",
+   "size": 4089,
+   "sha256": "51d43e74a5797897d4c74dd42ce100b4b1cccbb4b175b4421f05a6b33062a685"
+  },
+  {
+   "path": "osiedle/js/scenes_mobile.js",
+   "size": 1209,
+   "sha256": "46e6fee2246d67d50f1275a3a4806b23baa694c6d7f6c238e970bea9edb3a8fd"
+  },
+  {
+   "path": "osiedle/js/scenes_naczepa.js",
+   "size": 3468,
+   "sha256": "8d1e93db4b53ae1ed0ddaa942a47372eb4a0075494b851636fd209ebe5ff6e9e"
+  },
+  {
+   "path": "osiedle/js/scenes_objdef.js",
+   "size": 2820,
+   "sha256": "e76bf2226e647a82becac2164ead42ed011d0d2be32abdcd1a20f5164bd71c2a"
+  },
+  {
+   "path": "osiedle/js/scenes_oko.js",
+   "size": 3626,
+   "sha256": "498dbc6eaddadf0e6fab94013cb20e2c862a62751b0c58a75f314db6cf8b3d9c"
+  },
+  {
+   "path": "osiedle/js/scenes_oko_dotyk.js",
+   "size": 1719,
+   "sha256": "5388e258c8896a0f32b43c9aa6554e8c09b9cac5ea251e1a4a6a76ecf8b60e1c"
+  },
+  {
+   "path": "osiedle/js/scenes_opony.js",
+   "size": 4666,
+   "sha256": "0afa84caed20cf4c6c4fb1f6e85470eac9d6f8cab4273757fda0e09cf2fca253"
+  },
+  {
+   "path": "osiedle/js/scenes_pasblok.js",
+   "size": 4524,
+   "sha256": "ccf4817971ff0c08b7c77dba54228f237966aa9a6abc0bd2091656eb2a9c86f2"
+  },
+  {
+   "path": "osiedle/js/scenes_plakat.js",
+   "size": 2164,
+   "sha256": "424c6bb1ed3dd967c24990c84c6bc2bc81c8f92a5a049f03ee7edc203f90465e"
+  },
+  {
+   "path": "osiedle/js/scenes_pogoda.js",
+   "size": 6040,
+   "sha256": "a991227c5916296fbfd272faa40b3b40f11c4853d5ae303ba1c5b134debdff58"
+  },
+  {
+   "path": "osiedle/js/scenes_pojazdy.js",
+   "size": 9581,
+   "sha256": "0761298e4a124fca620b5128b54594ba13f26e61e13a46165aee98e77d946930"
+  },
+  {
+   "path": "osiedle/js/scenes_pojazdy2.js",
+   "size": 7333,
+   "sha256": "571b29adec64e2b21be65ba6a903493ea526259714ad81710d2742f04c09c6fc"
+  },
+  {
+   "path": "osiedle/js/scenes_poscig.js",
+   "size": 3280,
+   "sha256": "8309b03ffaf5477f6db72291a559e3b3595833dabd6567bc701c18a4dcc61982"
+  },
+  {
+   "path": "osiedle/js/scenes_protest.js",
+   "size": 3497,
+   "sha256": "ea22ac976a92c574ad9063160a13a74cc38f4197132b4ce1fed09a4b3d08271a"
+  },
+  {
+   "path": "osiedle/js/scenes_railm.js",
+   "size": 4644,
+   "sha256": "b8eb2d9de7716f7977187eef2b89e0dc74f52175580199fe5d027036999057a6"
+  },
+  {
+   "path": "osiedle/js/scenes_railx.js",
+   "size": 5566,
+   "sha256": "f136fe5c2ed735d874fe5aa863852f3d939a62a4716d328737104afd2ab12243"
+  },
+  {
+   "path": "osiedle/js/scenes_ramab.js",
+   "size": 2065,
+   "sha256": "6fa39743e475623ee7e95e525aa4c7ef814ee1022aaffec12b16977dd754f72b"
+  },
+  {
+   "path": "osiedle/js/scenes_reag.js",
+   "size": 7013,
+   "sha256": "96e389231951401a219f1f6417697ea6de7edeca74e0250cacb0a59b555cd70c"
+  },
+  {
+   "path": "osiedle/js/scenes_reag_duze.js",
+   "size": 5402,
+   "sha256": "d6008d1d5ccb221a80dd0284c2f186fd85b59cb88c4ae94d25d4ca40768fdcd7"
+  },
+  {
+   "path": "osiedle/js/scenes_rusz.js",
+   "size": 2351,
+   "sha256": "57515757b1c9e37d8d29b00595123968f2f0770ee74cb5f3af0344ba02eba504"
+  },
+  {
+   "path": "osiedle/js/scenes_tryb.js",
+   "size": 4691,
+   "sha256": "34f0c4305fa670e92ef6725e9a17778d985589b76e8a642b82ae0ac03f45e8e5"
+  },
+  {
+   "path": "osiedle/js/scenes_tryb_imprezy.js",
+   "size": 1942,
+   "sha256": "f66d985b819cea7303ebc5cb2471e151141d3bc9e61ab1239b5ff0885407a0f5"
+  },
+  {
+   "path": "osiedle/js/scenes_trybuna.js",
+   "size": 1771,
+   "sha256": "42833397a164717da333ac0e01ac3d9264e7f19ab4bf1232a5d756f167e5f34b"
+  },
+  {
+   "path": "osiedle/js/scenes_v275o.js",
+   "size": 4156,
+   "sha256": "e6ad20a1d9389d3aba7897d0ebd7e6a3caced1fcf330a0aa6f369753c45e9d16"
+  },
+  {
+   "path": "osiedle/js/scenes_v276b.js",
+   "size": 4322,
+   "sha256": "4447ae96d2af661d5fd67a7e66b8a67a0fa154fb94e84d1e695a6533fa53617d"
+  },
+  {
+   "path": "osiedle/js/scenes_v276c.js",
+   "size": 1876,
+   "sha256": "148621189c36648b79355acd503a077e93df14e741edd15609c449da357a392f"
+  },
+  {
+   "path": "osiedle/js/scenes_v281a.js",
+   "size": 4034,
+   "sha256": "a8bf638af80bf9095d6c23ad6c600e830706cf86165c8957e1ea1aa63315b2fb"
+  },
+  {
+   "path": "osiedle/js/scenes_v281b.js",
+   "size": 2135,
+   "sha256": "04f9f14b1ee0f0047e8e3acbe2f44402fc884b28b758e402eea520a484ac6daa"
+  },
+  {
+   "path": "osiedle/js/scenes_v281c.js",
+   "size": 6432,
+   "sha256": "5a206dd148bb819e0617425fd627b1bd017376cbe128fc28256c007a5ff0040f"
+  },
+  {
+   "path": "osiedle/js/scenes_v281d.js",
+   "size": 5907,
+   "sha256": "4568e42ebcce9ab6923a5ff538312af9fc89f805c1cf8a1ca30d794103fae17f"
+  },
+  {
+   "path": "osiedle/js/scenes_v281e.js",
+   "size": 7729,
+   "sha256": "ea1e768a87609433d37b0d74d1c90d0196461f329042fde1937384cd7b56ba42"
+  },
+  {
+   "path": "osiedle/js/scenes_v281f.js",
+   "size": 11247,
+   "sha256": "f006e446ef18d2a00db59fc99990dde70496aad92c899338a7901a745b59d8d1"
+  },
+  {
+   "path": "osiedle/js/scenes_v281g.js",
+   "size": 6333,
+   "sha256": "604b2dbc34ba072b99028a84c134e7840aee1027469726df38c79569befebb2f"
+  },
+  {
+   "path": "osiedle/js/scenes_v281h.js",
+   "size": 6243,
+   "sha256": "05c0f7d702c2bbee995d193416e9199f5e564d9d183514fdf7242afd3a9a41bc"
+  },
+  {
+   "path": "osiedle/js/scenes_v281i.js",
+   "size": 5059,
+   "sha256": "e11937db1aac2feb2c5c96b726bd57caf9f4b067fa9be55751396b13bb46991d"
+  },
+  {
+   "path": "osiedle/js/scenes_v281j.js",
+   "size": 2790,
+   "sha256": "f9c1bfc87ef5df56a939688dd2cfda4771e4213be14e34ce11fe7990887a9a0c"
+  },
+  {
+   "path": "osiedle/js/scenes_v281l.js",
+   "size": 6236,
+   "sha256": "0667550c15d79c25480864d888fcc07aa2497f5543baeed18d9a797cf925e829"
+  },
+  {
+   "path": "osiedle/js/scenes_v281m.js",
+   "size": 8477,
+   "sha256": "b39406d70f18421d6fcb158ed298e21b679f24ac3dab874d57ce3dfb6bd56d5f"
+  },
+  {
+   "path": "osiedle/js/scenes_v281n.js",
+   "size": 5611,
+   "sha256": "cc5ccc28995f20ad83fd81419029bbb03f1ec387b819bf7e536ceb98a0b7104c"
+  },
+  {
+   "path": "osiedle/js/scenes_v281o.js",
+   "size": 5423,
+   "sha256": "5d7140b489316c93418c8ddca003020e5fb4d25fd2652d5c8909aea392a4ce18"
+  },
+  {
+   "path": "osiedle/js/scenes_v281p.js",
+   "size": 5080,
+   "sha256": "8c973c416c4692511ce4d397a0143ac26536215ace984a67b0df2f9ec0e92615"
+  },
+  {
+   "path": "osiedle/js/scenes_v281q.js",
+   "size": 6759,
+   "sha256": "69223a75867c4e0b527d3e0b2a34c2a11cfe14936f8d06ac658c69bec5656bf1"
+  },
+  {
+   "path": "osiedle/js/scenes_v281r.js",
+   "size": 2066,
+   "sha256": "585d769df33d9a724a163a5dbd8dc96cd374ac88b4bcba474a7db5389fbdeff4"
+  },
+  {
+   "path": "osiedle/js/scenes_v284.js",
+   "size": 6317,
+   "sha256": "f93e1b1f941190fd73807172a1ac43c6afd1414e6151fd415926ccc66d67987e"
+  },
+  {
+   "path": "osiedle/js/scenes_v285a.js",
+   "size": 7802,
+   "sha256": "a749c4e765e7cfcb920c41d8cd6dc496d72877a2d0d89fcffbb7208fe03cba70"
+  },
+  {
+   "path": "osiedle/js/scenes_v285b.js",
+   "size": 4551,
+   "sha256": "5d94d8547956337a169989c2ce5028d5cc46ab10224a32f109fb3c15673f0423"
+  },
+  {
+   "path": "osiedle/js/scenes_v285c.js",
+   "size": 1598,
+   "sha256": "4644465670c74325eac291980635a891f64388b7ab18a18fbc416cc1288dc986"
+  },
+  {
+   "path": "osiedle/js/scenes_v285e.js",
+   "size": 8392,
+   "sha256": "bae54f137c529ecd1b4392a65d3dbd3ccd64eff5cf69202f4bd0633a5e66002c"
+  },
+  {
+   "path": "osiedle/js/scenes_v285f.js",
+   "size": 2575,
+   "sha256": "fefd892885c041c81fdb0856412e3c266ec42581061207f50e3e88a4e55669c2"
+  },
+  {
+   "path": "osiedle/js/scenes_v285g.js",
+   "size": 7834,
+   "sha256": "6660fac955471e73a8217f171a932edf5f48c3f9769b0393df1eb125d3f31a95"
+  },
+  {
+   "path": "osiedle/js/scenes_v285h.js",
+   "size": 4563,
+   "sha256": "4f99df3792603eefd31109c86686b7f32475575bb53af6d20bf00d8c556d20cc"
+  },
+  {
+   "path": "osiedle/js/scenes_v286a.js",
+   "size": 1652,
+   "sha256": "b6a6492d3e84cd33a7b05e8eb7bd6c6a6130bf5f42e99c9299c329611956182e"
+  },
+  {
+   "path": "osiedle/js/scenes_venue.js",
+   "size": 3259,
+   "sha256": "82e31e232c8daf09289b32d725163ee539673d2fb6fae4c69894eb3a77ee9819"
+  },
+  {
+   "path": "osiedle/js/scenes_wyp.js",
+   "size": 6404,
+   "sha256": "923fe8640954baf592d3148149db47777b20d3baf53f9fd49df72331dbfe1a34"
+  },
+  {
+   "path": "osiedle/js/scenes_z323.js",
+   "size": 2030,
+   "sha256": "349425d28dce857b78f8cf6d1b9813cbd33c61422c22fbfce5b30117940da62c"
+  },
+  {
+   "path": "osiedle/js/scenes_zarc.js",
+   "size": 1913,
+   "sha256": "8449a4c45ba2dde03ae92c018d7cade8763d23ef7da76b8abd2442f36d453692"
+  },
+  {
+   "path": "osiedle/js/scenes_zawody.js",
+   "size": 5354,
+   "sha256": "d2b4e440313a4e58943ab4fab48f6120986b07fced58a82bface9516076fa618"
+  },
+  {
+   "path": "osiedle/js/scenes_zboty.js",
+   "size": 4933,
+   "sha256": "a59aa4f1cee1b84404766c1c0c322995e7a16d8ac4662f1136d1bdc50ffa2d36"
+  },
+  {
+   "path": "osiedle/js/scenes_zcombo.js",
+   "size": 4232,
+   "sha256": "7ed4837645b403596b40bc40fd01c0042012396469dd0f2b12fb4d5c99e02587"
+  },
+  {
+   "path": "osiedle/js/scenes_zfx.js",
+   "size": 7144,
+   "sha256": "37f2e28eb164b4760affdf2fdf9fe6746a301c4a852d6808c08a2d8e82dd0508"
+  },
+  {
+   "path": "osiedle/js/scenes_zkurier.js",
+   "size": 1128,
+   "sha256": "0bb0bcca202df464e6cc25e8827f225db3454333e6dcf1e577cce34782d3aec3"
+  },
+  {
+   "path": "osiedle/js/scenes_znaped.js",
+   "size": 4099,
+   "sha256": "c370acdf89389c174306a1d5e0f7045d9ba5e0db39685e2773f0505a3b64c01d"
+  },
+  {
+   "path": "osiedle/js/scenes_zp1.js",
+   "size": 2345,
+   "sha256": "ab257dbee461815fa0938c6bc83758ed9e2ed49e8be25e99559a04697d2f0bad"
+  },
+  {
+   "path": "osiedle/js/scenes_zpamiec.js",
+   "size": 3511,
+   "sha256": "761ee59b8d83ec7f3dac24b90878df663695e2ba569ebf56015448463b4d7653"
+  },
+  {
+   "path": "osiedle/js/scenes_zplan.js",
+   "size": 4760,
+   "sha256": "683948246da0703021d94febaf3df763521df6e177de8de78bfe6e9edf543087"
+  },
+  {
+   "path": "osiedle/js/scenes_zport.js",
+   "size": 11443,
+   "sha256": "1a2d842bbc4999b822d6d14b11a2a2db6b4318e102c7c0bbd2cf2c30bebbdb01"
+  },
+  {
+   "path": "osiedle/js/scenes_zspawn.js",
+   "size": 3651,
+   "sha256": "9ac7831658bea5f1e35767d976cf866c8dbb6cf981b8c4e1b07bb4499c4092a2"
+  },
+  {
+   "path": "osiedle/js/scenes_zsz2.js",
+   "size": 5933,
+   "sha256": "96788ff230236221ca7336c26bead7f444b71af70b0781e9ccf86d6e60ba6b55"
+  },
+  {
+   "path": "osiedle/js/scenes_ztunel.js",
+   "size": 5169,
+   "sha256": "4f7cdecb21f58f7163674391a25e85100dc4f5b3a6a94efff9358cb657c5999a"
+  },
+  {
+   "path": "osiedle/js/scooters.js",
+   "size": 8420,
+   "sha256": "c7efd33a69f88aeaa4aaf0ad8f69ad87268f493fe7ddaf8cd44cba65cbb2ae8c"
+  },
+  {
+   "path": "osiedle/js/services.js",
+   "size": 25253,
+   "sha256": "321220d6f61f3454d333711ca2028a37d7d9985be5256744d15140ed3bbcd32e"
+  },
+  {
+   "path": "osiedle/js/services_town.js",
+   "size": 23048,
+   "sha256": "8a419018cf56499a609be1135c35e6ce9cbd89b54896f96b60a4f3aa0333e229"
+  },
+  {
+   "path": "osiedle/js/sewer.js",
+   "size": 24716,
+   "sha256": "27bb8bf7eb6302b1b3aa269e7f279877082cc2dbcf1b21759a8107f1f8651535"
+  },
+  {
+   "path": "osiedle/js/sim.js",
+   "size": 63785,
+   "sha256": "9f046f8781bd4ffddbe9357a03943429c40361683c0997fcfbd83da9d12ca005"
+  },
+  {
+   "path": "osiedle/js/skan.js",
+   "size": 16167,
+   "sha256": "366fe7749a536390142bca5ac684fa4a55fbced80791f000bf122523dc634c5f"
+  },
+  {
+   "path": "osiedle/js/sklepikarz.js",
+   "size": 9250,
+   "sha256": "25424a076a2529cfeb425c35ac558d5a53a2966caa1e171e191135f3aa0d2506"
+  },
+  {
+   "path": "osiedle/js/skutki.js",
+   "size": 15316,
+   "sha256": "800c5c4e51eb977a01c5fef6de8dc2b942b60a94526d866517b3b46b440cb2e2"
+  },
+  {
+   "path": "osiedle/js/slady.js",
+   "size": 9532,
+   "sha256": "69dd05c9905f5fe1e31cc05ba576a50104ba9d638c13f231605b9cefd3b8466e"
+  },
+  {
+   "path": "osiedle/js/slip.js",
+   "size": 4209,
+   "sha256": "02c19e098fcf52af459aae2ca07b41c1ee53541e3ccfe47232f12a267d9243bb"
+  },
+  {
+   "path": "osiedle/js/smierci.js",
+   "size": 15682,
+   "sha256": "cd8323b72f3dd8709b299bf6c79f696c21f62bd088f4ecf7f541749629b5aac9"
+  },
+  {
+   "path": "osiedle/js/smiglowiec.js",
+   "size": 13935,
+   "sha256": "78c7dac1956b6408a6df7bcd7b5a96655b9601cf3ad344afa7b288ecbcd5be74"
+  },
+  {
+   "path": "osiedle/js/sound.js",
+   "size": 14867,
+   "sha256": "e7fd239372905775711f3e92ca29dcac56a40e21d9e6a801a1ef47be0f331501"
+  },
+  {
+   "path": "osiedle/js/spawn_ahead.js",
+   "size": 5995,
+   "sha256": "bd7ddccc95fa4a2c1c66f3f65a57d437253ae1f05185e8318a42a442d1b5b6c6"
+  },
+  {
+   "path": "osiedle/js/spawn_back.js",
+   "size": 13232,
+   "sha256": "0d2b728d0f6bb42e435d9d0b41fdc59d7ee30c3fd0f26771f667711b5032c411"
+  },
+  {
+   "path": "osiedle/js/spawn_pass.js",
+   "size": 1785,
+   "sha256": "0ffb3d7daffcc0aee4be7efa4478d74a637c39dbd1dd27c82606ccf9dd4093ae"
+  },
+  {
+   "path": "osiedle/js/spawn_refill.js",
+   "size": 3895,
+   "sha256": "c15a9f30cd9870d9a4a7f4854de9da8c28d7093e42996bbf54bbe520d8a0332e"
+  },
+  {
+   "path": "osiedle/js/spawn_rush.js",
+   "size": 3267,
+   "sha256": "bfe61aeec40cac5e3639650136fe97d91d10674ad2d3b1824b16a11df4a69183"
+  },
+  {
+   "path": "osiedle/js/squares.js",
+   "size": 12556,
+   "sha256": "a34528c0acf7cb81e953bb9f5948f05778c2dd2cc57f8bf8c5def7e17cec7197"
+  },
+  {
+   "path": "osiedle/js/start_lagodny.js",
+   "size": 3195,
+   "sha256": "2f6449f0544bde9a9d5a48581b615ffd669f736c7307f46c1be4bc29752ae9d5"
+  },
+  {
+   "path": "osiedle/js/stim.js",
+   "size": 3801,
+   "sha256": "cadfe43116bafc490d658c3f9a6a2ed872a8cc7dc1b17d5837b0167ca7c31a7d"
+  },
+  {
+   "path": "osiedle/js/stluczka.js",
+   "size": 12106,
+   "sha256": "471038d39efe863a7fcb553f818155c1ffdef38796de252bee776392c43f4ce3"
+  },
+  {
+   "path": "osiedle/js/strach_broni.js",
+   "size": 5803,
+   "sha256": "4851247d1f8b77edec41c999b236b0dd8438f82805f45c065eba8797fb9893c5"
+  },
+  {
+   "path": "osiedle/js/street_props.js",
+   "size": 10212,
+   "sha256": "17f31b5e94dc52a40861425fc3efdd0329ce4c0640e46e1a81aae9ff41f9ddfa"
+  },
+  {
+   "path": "osiedle/js/strefy.js",
+   "size": 5721,
+   "sha256": "8bd8bb2b65538c4d83ce6e6b19a0ce30f6bf4526243fbf9f1f70a1ac5da93c52"
+  },
+  {
+   "path": "osiedle/js/suchary_1.js",
+   "size": 410,
+   "sha256": "0f6e2f84505e84d63919e7fda7c8dd3af83723b2d967074196ca1713802c52e4"
+  },
+  {
+   "path": "osiedle/js/suchary_2.js",
+   "size": 2372,
+   "sha256": "d5ebaabd1846109f530a2f2902819b1a4facd20e64c2cb68d9b931716bcac6bb"
+  },
+  {
+   "path": "osiedle/js/suchary_3.js",
+   "size": 17390,
+   "sha256": "e9dcc8d136ef56083cd8e23f720abd17f8849b2cd93390b8448716df0bde2f9e"
+  },
+  {
+   "path": "osiedle/js/surface.js",
+   "size": 8575,
+   "sha256": "993a9cd9e1d904fccdc51605d10f634078c7decd7245fe2703b250902981196f"
+  },
+  {
+   "path": "osiedle/js/sweeper.js",
+   "size": 5214,
+   "sha256": "c405c908ba856042e1ab6593ad7e5565b1032d57c0b517264a7fb788eb9fb172"
+  },
+  {
+   "path": "osiedle/js/swiadek.js",
+   "size": 6275,
+   "sha256": "9fc8295d16c1f9445be63ca57146b6f67e4a3607740a5804472bffe85e4d0e3b"
+  },
+  {
+   "path": "osiedle/js/swim.js",
+   "size": 9755,
+   "sha256": "3b4e7a6957cce0a152b9606f315d749f0e77fd456c171238a68392f5f24492e6"
+  },
+  {
+   "path": "osiedle/js/szklo.js",
+   "size": 12009,
+   "sha256": "372085c31a4a66afd77636569b45c8aa35fcccad2a6074c9d9a3678cf6dad3f8"
+  },
+  {
+   "path": "osiedle/js/takt.js",
+   "size": 4635,
+   "sha256": "27e3283ffa29531bc0bbd16fa096e226e06c622e306e578cebd77a7d299ce963"
+  },
+  {
+   "path": "osiedle/js/tank.js",
+   "size": 4852,
+   "sha256": "ddc3447a7b7a65761fd0702e862cacb2822b00c1af33f674e56a41c4336f4dc2"
+  },
+  {
+   "path": "osiedle/js/tape.js",
+   "size": 9260,
+   "sha256": "37fac4028bb35aa3a2c05c5c503754a8289bbb00c0515c42aa307037ba4bdd70"
+  },
+  {
+   "path": "osiedle/js/taxi.js",
+   "size": 17744,
+   "sha256": "f86d315456e173f1e35d4d714c9a95d4919c63485d963267efae1ed08f5de826"
+  },
+  {
+   "path": "osiedle/js/telefon.js",
+   "size": 6608,
+   "sha256": "14f918c067c318fe5f6e951dffe146b5e71e88ca4b1a7c6925480a0bc69f093e"
+  },
+  {
+   "path": "osiedle/js/testapi.js",
+   "size": 9604,
+   "sha256": "80488f588bb30aa39bcff2b19469dd970a9bcc14bf15d06931cb00c5d5ff29cc"
+  },
+  {
+   "path": "osiedle/js/thirdrail.js",
+   "size": 11048,
+   "sha256": "c8b1d4b132f26b1a3efebe6c8db3cfc1c0aca586f1a50ec25c52e8cdcfc17f0a"
+  },
+  {
+   "path": "osiedle/js/tlod.js",
+   "size": 3769,
+   "sha256": "2993384119c69e5e11a82f38367abdd9525d46168ab3b1a080cdaa7f0b6e131e"
+  },
+  {
+   "path": "osiedle/js/tow.js",
+   "size": 10528,
+   "sha256": "f2ed5ce1506056e35357476e4d547bd8aa6147dd55efdce6ac345107b0f24fef"
+  },
+  {
+   "path": "osiedle/js/traffic.js",
+   "size": 104239,
+   "sha256": "8346545f9d4afee3c227dbe1c6c462f16e15658ac42f5102ab656432d2e15e4e"
+  },
+  {
+   "path": "osiedle/js/traffic_spawn.js",
+   "size": 9869,
+   "sha256": "92f1be153438f4b8d7d8bd8ea1801a1ce5dfc664d5a90d2921285f4cc0ad7d7c"
+  },
+  {
+   "path": "osiedle/js/traits.js",
+   "size": 1833,
+   "sha256": "2e80fce589269a5882a39760e21655de23f6b0807b1661d7e5821f24c2da7765"
+  },
+  {
+   "path": "osiedle/js/trips.js",
+   "size": 16211,
+   "sha256": "a092bdeaa2cae704226915bf28da6ae8a42586fe566a976a135f896d6ee39e88"
+  },
+  {
+   "path": "osiedle/js/tryb.js",
+   "size": 35473,
+   "sha256": "1b52d9932715e86ddaa65dca0b0ae719385fda4997317ab5e2dfda360ca2a975"
+  },
+  {
+   "path": "osiedle/js/tryb_boty.js",
+   "size": 5369,
+   "sha256": "cb4d61941146c0430bc5dea4a98dab5a16d856e8558b4b492288ed3fddf84433"
+  },
+  {
+   "path": "osiedle/js/tryb_dm.js",
+   "size": 6030,
+   "sha256": "201383e437b40dc02afb0666ac37abc4966b5790efbd94ad9acc9067f40599b6"
+  },
+  {
+   "path": "osiedle/js/tryb_imprezy.js",
+   "size": 15694,
+   "sha256": "848ca033e459a6ef395ada88006196c8774979eae0aee6f04a20f1b1f881559f"
+  },
+  {
+   "path": "osiedle/js/tryb_lowcy.js",
+   "size": 15314,
+   "sha256": "3efec29393ec1814abedae3b8e5fa4e82cc22ccb98e0aa626a595b954512a7a2"
+  },
+  {
+   "path": "osiedle/js/tryb_rows.js",
+   "size": 6481,
+   "sha256": "36e09743bc7560111432b7a84cd0e04f88c2861e2e2c81368591d74e864b5d66"
+  },
+  {
+   "path": "osiedle/js/tryb_verbs.js",
+   "size": 22252,
+   "sha256": "2379fde3d4a9c7f45c6f5d3aa63b8b27e61ef91968e3b28877d7eccbad05a930"
+  },
+  {
+   "path": "osiedle/js/trybuna_odznak.js",
+   "size": 2259,
+   "sha256": "5409dbb546626150f6a149a04e4bfc9cbab0aed97b100346258f1a6e1b9ce0ac"
+  },
+  {
+   "path": "osiedle/js/turn_body.js",
+   "size": 6125,
+   "sha256": "9af96c1dd621d4d33e22073ecc0b03407335f6b8c0ab6a6a3c403b545dda4d2c"
+  },
+  {
+   "path": "osiedle/js/turn_yield.js",
+   "size": 9705,
+   "sha256": "2125a54ab5114e635cbe68d6e301e032f244c752d64db4174a9117efb724add7"
+  },
+  {
+   "path": "osiedle/js/ucieczka.js",
+   "size": 13078,
+   "sha256": "5db2871fd0ce80067282b2ccc5938f5da576e615f9f663e5e0343cc9912a6f9e"
+  },
+  {
+   "path": "osiedle/js/ufo.js",
+   "size": 9651,
+   "sha256": "7decc0cc2e3dd1dbffa23dbb4aebdd52f05e9967c9e817ef730536a47a979ffd"
+  },
+  {
+   "path": "osiedle/js/ui.js",
+   "size": 18332,
+   "sha256": "bef8c7cb71ef3ef33e95d73761d7447ea22d0bb6cc28998fa5613ad7241f639b"
+  },
+  {
+   "path": "osiedle/js/uturn_from.js",
+   "size": 1563,
+   "sha256": "c5c242880ca5a2f649fcf55657b5abd9677c01efabc39fec3d4ac2b98272ba7a"
+  },
+  {
+   "path": "osiedle/js/uwagi.js",
+   "size": 7310,
+   "sha256": "42345b4684f123f3ce29618a103b99d5aa679ec72830461de579023d1bd3264f"
+  },
+  {
+   "path": "osiedle/js/veh_ctl.js",
+   "size": 3770,
+   "sha256": "f7f573ea274399c68d66249a48259dd93169d4623e2a0633f3fe3c1f913c7703"
+  },
+  {
+   "path": "osiedle/js/veh_keep.js",
+   "size": 7879,
+   "sha256": "3405d4974912dac7c63a204027c85c78d3ffaf5113068503b58ba190970cdb89"
+  },
+  {
+   "path": "osiedle/js/veh_left.js",
+   "size": 4772,
+   "sha256": "2d4187df4d5ee45ea085d2297001ee60ab7dd961bf804499f3d0155aeba2cebc"
+  },
+  {
+   "path": "osiedle/js/venue.js",
+   "size": 27699,
+   "sha256": "00d85bc68e7e36920f339c3eb1b95fd62fb4b669ad94a7f723f9539c1a51e9b3"
+  },
+  {
+   "path": "osiedle/js/view_actors.js",
+   "size": 48868,
+   "sha256": "a35eb102d4ff40a8f6297ed4b86643c744a9cdd39f99add3da6abeeeba4b8d0f"
+  },
+  {
+   "path": "osiedle/js/view_ai.js",
+   "size": 4043,
+   "sha256": "143cc7e1803c4ff51551e1ed1bf0bb37ab6d0e2246dc64abc18aa83ef7affa29"
+  },
+  {
+   "path": "osiedle/js/view_airfield.js",
+   "size": 17100,
+   "sha256": "260fd917d0f9bf5262e45d8e3518029e9b3355a6dfbb7902d5ae25e37b720cf0"
+  },
+  {
+   "path": "osiedle/js/view_animals.js",
+   "size": 19445,
+   "sha256": "7213c2a767c931602e5fad70445d00e4cadb7062f93b7f26cd8f5c18ed2acc35"
+  },
+  {
+   "path": "osiedle/js/view_animals_gore.js",
+   "size": 11503,
+   "sha256": "ce9a7f96904237639e8cfb0d7e4463ea9bc8fb1961b35980f30b489b2adb13ea"
+  },
+  {
+   "path": "osiedle/js/view_base.js",
+   "size": 10846,
+   "sha256": "b158f76cea2dcf47959f609785e00aa497e61bd95638de7eef108928a72a0b85"
+  },
+  {
+   "path": "osiedle/js/view_base2.js",
+   "size": 18826,
+   "sha256": "6e1db3ac45a53b9723ed24436a3e789a9b2c9578dea6be331572c0d1489d5ecb"
+  },
+  {
+   "path": "osiedle/js/view_bay.js",
+   "size": 14860,
+   "sha256": "fa6c686ce542e3217ed018a17959abbf7e1002fff3f9d22e9834342511b53481"
+  },
+  {
+   "path": "osiedle/js/view_bitka.js",
+   "size": 9937,
+   "sha256": "09f7e953bf02ef2b3f184bc82e7033d2d867b8c084f132316a60b0234b0eb8b5"
+  },
+  {
+   "path": "osiedle/js/view_bots.js",
+   "size": 9735,
+   "sha256": "6dc60a2c8c014c59489d8f37ca54a27da41f43dedb09460418dd3630f3db0cc6"
+  },
+  {
+   "path": "osiedle/js/view_bron.js",
+   "size": 16036,
+   "sha256": "b0ab86cf35eba294b41b437c9a83c89df338ef3de557668abc13d8e2e5ced1eb"
+  },
+  {
+   "path": "osiedle/js/view_build.js",
+   "size": 31787,
+   "sha256": "bee228f24401b64a289acd09d400d8fb9466c2e32e78c8df1c2728967da9c6a8"
+  },
+  {
+   "path": "osiedle/js/view_cars.js",
+   "size": 24152,
+   "sha256": "04679647c02ff02dff9fbfb7eb7cfc0c2ad9d25c350bbdd491a0986c26d3ec5a"
+  },
+  {
+   "path": "osiedle/js/view_city.js",
+   "size": 25478,
+   "sha256": "0f75bea518a2195304fa97ccd4905fca7b2d2ebf33d2ff7dcf2f904f1b24d5f7"
+  },
+  {
+   "path": "osiedle/js/view_clock.js",
+   "size": 13740,
+   "sha256": "a2607915ec7f518ff154bd2a8ad7c72f3b54184352ac6d6f8ac366ad369669f4"
+  },
+  {
+   "path": "osiedle/js/view_coast.js",
+   "size": 18083,
+   "sha256": "7b659ba0f3c48f7ce6be16d5eceac45a9ab86757a34be42ebfb9859d7a59e31e"
+  },
+  {
+   "path": "osiedle/js/view_combo.js",
+   "size": 4141,
+   "sha256": "92583495bde409c4f4c833ac91167f8b651f53a3fb892e850be5fcca87a4eddb"
+  },
+  {
+   "path": "osiedle/js/view_courts.js",
+   "size": 6448,
+   "sha256": "f5eb3e77210aa9ecfd1af35649bac918432d7a81eaad8c48040fd56b0740c3b3"
+  },
+  {
+   "path": "osiedle/js/view_crane.js",
+   "size": 10682,
+   "sha256": "69bc1b473ba073693dca17efb2e07fa7090e436b929f6be54dda0314050529e8"
+  },
+  {
+   "path": "osiedle/js/view_crews.js",
+   "size": 6009,
+   "sha256": "8b5071bf428dabcae9d3e568e344b24c91e8ee34ec6b919615193aadafd49c87"
+  },
+  {
+   "path": "osiedle/js/view_crt.js",
+   "size": 19317,
+   "sha256": "83b637bcac0c45efd61e1dfcf26afa6896858591cabc276eb872dac4f16c0a8e"
+  },
+  {
+   "path": "osiedle/js/view_czar.js",
+   "size": 6593,
+   "sha256": "b190de0e8059b0c066c9c279502d6fd28fa79d1b3488c59ccef1321d601980b9"
+  },
+  {
+   "path": "osiedle/js/view_czat.js",
+   "size": 25121,
+   "sha256": "6262a5c99dc00d66de4bc9a8c706c1ee30995cbfc27d5caee8e4577508c35568"
+  },
+  {
+   "path": "osiedle/js/view_dachrzeczy.js",
+   "size": 8375,
+   "sha256": "defa528b26f6ef880619be6bde975161979c2f46e0b21543f153e4c5c83f0336"
+  },
+  {
+   "path": "osiedle/js/view_dachy.js",
+   "size": 7950,
+   "sha256": "38adbcc136dce975c8263f55a237b4a013cf99a2dac5037160bc9742792587eb"
+  },
+  {
+   "path": "osiedle/js/view_debris.js",
+   "size": 23397,
+   "sha256": "f81c808b2e46b2d575ae96dabbfa6f548bc04b8673fbce3073a7dabd444f1c90"
+  },
+  {
+   "path": "osiedle/js/view_decor.js",
+   "size": 17473,
+   "sha256": "55189a5d47f53a6b1f44468091cdfb7918fb7c2d8c9b4f6efeb656486b11c31c"
+  },
+  {
+   "path": "osiedle/js/view_diag.js",
+   "size": 16592,
+   "sha256": "8034f3be6d45212db3548ff311d89fcdac96dcf7c76a19f2f100eadf647a6139"
+  },
+  {
+   "path": "osiedle/js/view_dol.js",
+   "size": 10286,
+   "sha256": "824a924bcf326e6c13bdd6dc90b065d727d3cccab3f9c62328fcc84b7325bece"
+  },
+  {
+   "path": "osiedle/js/view_donice.js",
+   "size": 3753,
+   "sha256": "9574e6a1f8d8b5643ee438172298b8693589201ac38160c0469a250999797403"
+  },
+  {
+   "path": "osiedle/js/view_doors.js",
+   "size": 19437,
+   "sha256": "651628408a59b80a6cacf4ceacf41ff6b165d872316e890590997a39866d50f1"
+  },
+  {
+   "path": "osiedle/js/view_drag.js",
+   "size": 8468,
+   "sha256": "7be10f192565f21f1963af50658d23994b5a9e33dc9ee1f4348fcf7f9d0142ba"
+  },
+  {
+   "path": "osiedle/js/view_edytor.js",
+   "size": 29144,
+   "sha256": "9b4f7c77ee64215b16159da6c2235d236f0acbb3d93b87275025634f0c3d3ca0"
+  },
+  {
+   "path": "osiedle/js/view_espeak.js",
+   "size": 6502,
+   "sha256": "019de1fe508fc80dfde26b0887f36fa2851ca81984bb071fbb3d7c9ff413968a"
+  },
+  {
+   "path": "osiedle/js/view_events.js",
+   "size": 13790,
+   "sha256": "e607df72241aeac1a3003d5e75271d244d234248844013aef74b615773dab808"
+  },
+  {
+   "path": "osiedle/js/view_fill.js",
+   "size": 5610,
+   "sha256": "772adb2b731e3e4204e3b52c1691ba10f455b6837bc44e3a2ff0967a3e6c5cf9"
+  },
+  {
+   "path": "osiedle/js/view_flaszki.js",
+   "size": 4503,
+   "sha256": "150e9075ef685108289749469c845ff9d2848401da8512a5a0ba87991505e539"
+  },
+  {
+   "path": "osiedle/js/view_formy.js",
+   "size": 2995,
+   "sha256": "b6a4fe27f9e4e58cb5653b6a49c58ea291933aae2c59e6eef1adb85abfb286c7"
+  },
+  {
+   "path": "osiedle/js/view_fx.js",
+   "size": 20367,
+   "sha256": "4605ef29ba05aa585e7574284b83c118f4bce2d12080255eaff527d4f80be490"
+  },
+  {
+   "path": "osiedle/js/view_fxpix.js",
+   "size": 11057,
+   "sha256": "3b753bc9a8169028195172ac3ad282e36894927faf550f80e16ad4a9b3fb10ee"
+  },
+  {
+   "path": "osiedle/js/view_gadgets.js",
+   "size": 5931,
+   "sha256": "18d8f38f499aa1f979ee0b12e1be14648a589398e7f84d61a6e01e1eb885beee"
+  },
+  {
+   "path": "osiedle/js/view_galka.js",
+   "size": 18768,
+   "sha256": "05f5ef5b13998c35fde32f65622f6e33d364df6e04caeb33c9b3320a7aa968cf"
+  },
+  {
+   "path": "osiedle/js/view_gapie.js",
+   "size": 1075,
+   "sha256": "aa70f19a13db6c1ea1cfd7263144b86f96837ceb84814cdb663cd49b320c43b9"
+  },
+  {
+   "path": "osiedle/js/view_gates.js",
+   "size": 5560,
+   "sha256": "583c2ee37c176676a1beaf5e3451f29d3bf010feff206bf88616abcf926e9222"
+  },
+  {
+   "path": "osiedle/js/view_gen.js",
+   "size": 4713,
+   "sha256": "2b7d432ea64f2e359507f21d7ff7db6a2742c75229a2501693e3c9cf0bab897f"
+  },
+  {
+   "path": "osiedle/js/view_gps.js",
+   "size": 22446,
+   "sha256": "71d39bd086a7f387eb455df0bd39c368058bde9af3b8cc61dfc0d3f2488c7e17"
+  },
+  {
+   "path": "osiedle/js/view_ground.js",
+   "size": 22085,
+   "sha256": "2a53b8abdcbfe8d5c8ff7d4a66acb679edf1c9a989beba64cf7c63649b890e09"
+  },
+  {
+   "path": "osiedle/js/view_hud.js",
+   "size": 36558,
+   "sha256": "431d8949e71a0e1cd614a79b45c47e5ff77161b7dccc5356345c719cdaa419bf"
+  },
+  {
+   "path": "osiedle/js/view_intro.js",
+   "size": 29372,
+   "sha256": "07c25eceb108bc94e33aaa7714c84ceadb9fdb340df10188c4877d66637fac86"
+  },
+  {
+   "path": "osiedle/js/view_jobs.js",
+   "size": 7239,
+   "sha256": "5dccd931b9dca2823d385d338cdf8c1d394766d18b64285002ced9e6fc177331"
+  },
+  {
+   "path": "osiedle/js/view_kanal.js",
+   "size": 4509,
+   "sha256": "db2638a658453ff0211232a930de32d53fc5ce8119827c42317313ab116c75df"
+  },
+  {
+   "path": "osiedle/js/view_kanal_poscig.js",
+   "size": 5186,
+   "sha256": "3a55fbe9647c176c3d35d1906ac110adf4fa45094320b933a039a7dc112c1ed8"
+  },
+  {
+   "path": "osiedle/js/view_karty.js",
+   "size": 16926,
+   "sha256": "e0a7219c9f91bc03ffdcf21392334d82c84003f1b3d71b2ae112c76032b6e509"
+  },
+  {
+   "path": "osiedle/js/view_keycard.js",
+   "size": 35749,
+   "sha256": "8200c360d3312addaf2df38ab37e5bb8f6cb4c6c38e2df849a605bdc601768ed"
+  },
+  {
+   "path": "osiedle/js/view_kino.js",
+   "size": 45800,
+   "sha256": "e8152f9120c44089e119c9b71ce828344709267c81e0397b1ab83726a6e3dde6"
+  },
+  {
+   "path": "osiedle/js/view_kino_dane.js",
+   "size": 76364,
+   "sha256": "2847e64c993b81a5fd99ca6a3fefc8d426512e7756c92154befd6d38c9640051"
+  },
+  {
+   "path": "osiedle/js/view_kolejka.js",
+   "size": 8185,
+   "sha256": "7269ef60727d89221190b83affd1f337e26c58e35fdcd32cd035f13ac81c2e35"
+  },
+  {
+   "path": "osiedle/js/view_konsola.js",
+   "size": 35285,
+   "sha256": "5e068986663c67c5d171207555c5d99089b848fe9365ad0a570585bcf7dac534"
+  },
+  {
+   "path": "osiedle/js/view_konwoj.js",
+   "size": 9354,
+   "sha256": "9605f6017e885474e66897fd1038c6bdf89e83d48e8404bf7bad8f3eceaee781"
+  },
+  {
+   "path": "osiedle/js/view_korek.js",
+   "size": 2580,
+   "sha256": "33a750188cc01fa403049c6b74bcb8e17d5f2fca3922bc6394abdbfad3879a1c"
+  },
+  {
+   "path": "osiedle/js/view_kronika.js",
+   "size": 19306,
+   "sha256": "a7c12dd831fbdcf43726a43af0438440f362e8feffc8c472c5e9a880551d3562"
+  },
+  {
+   "path": "osiedle/js/view_ladowanie.js",
+   "size": 20599,
+   "sha256": "1d6c0d2a2333b0c897b52bad7f76ac47cb9df92cbf02dae36d2a82bdba48b491"
+  },
+  {
+   "path": "osiedle/js/view_lagodny.js",
+   "size": 1513,
+   "sha256": "dbead6d21857c62537cce352ebdaba30da2ce1efe233ce9631ce441c5ed24b8e"
+  },
+  {
+   "path": "osiedle/js/view_latka.js",
+   "size": 19673,
+   "sha256": "306f9fc75708d2d1c5ed770cd5a9065c7155efbc9ffc2a5573f577606d23bad7"
+  },
+  {
+   "path": "osiedle/js/view_latwe.js",
+   "size": 13160,
+   "sha256": "ff09bd6397f4c70fe8003594250561b28223c72e4fa339774fade7f8d31e2f9c"
+  },
+  {
+   "path": "osiedle/js/view_lektor.js",
+   "size": 6200,
+   "sha256": "5eee098535f7a59969ca671fc3654865d8ca8ccb24bb9c2f7eed3d8d5c2a4b77"
+  },
+  {
+   "path": "osiedle/js/view_levels.js",
+   "size": 15141,
+   "sha256": "3a75ff4e05ff4fee1cbdb8ac2a35226374e646801751c777d6172e26673b03f5"
+  },
+  {
+   "path": "osiedle/js/view_limuzyna.js",
+   "size": 4450,
+   "sha256": "dad29b0c383978ccc1652ffee3f8fddc84a555b540a2ed5c6fb563dfdbde956b"
+  },
+  {
+   "path": "osiedle/js/view_lodzie.js",
+   "size": 6009,
+   "sha256": "b72fc775495a94b1eb0e00ba5a6939a3a720c3f8ff048592a835919db5ad42d5"
+  },
+  {
+   "path": "osiedle/js/view_ludzie.js",
+   "size": 36353,
+   "sha256": "81cbe59840d04ac49c236fb095f83c858c78edd73934c1e1e8fb27f8c42e5c8a"
+  },
+  {
+   "path": "osiedle/js/view_mapa.js",
+   "size": 11451,
+   "sha256": "3c307b8dfa8f0a6345478e5ac78bec6b010ce956e2a7f4c2de243a833c88ac33"
+  },
+  {
+   "path": "osiedle/js/view_mapa_dane.js",
+   "size": 31832,
+   "sha256": "e9e6c74c701fd05deea0e7186a520a362ac3c28e895a52e11c3d5245fba51307"
+  },
+  {
+   "path": "osiedle/js/view_mapa_rys.js",
+   "size": 18889,
+   "sha256": "dcd5137c811a9c7d979da53ebe66b53d255a7c7b7a25166122d28e99b97e51c7"
+  },
+  {
+   "path": "osiedle/js/view_match.js",
+   "size": 5760,
+   "sha256": "588a038362bc87bad597d7f9e9280e6ec776476ae29ed83e7afec7b2a0bf0b1d"
+  },
+  {
+   "path": "osiedle/js/view_median.js",
+   "size": 15334,
+   "sha256": "e164d6c2a9e74823d3a3e3fda856ed69804b4e3684e81febc3cf235437205f99"
+  },
+  {
+   "path": "osiedle/js/view_menu.js",
+   "size": 19704,
+   "sha256": "dd2391858527b425acdc0f84f32e572e68ddb578e661d0bf5934f7c1956e6d3e"
+  },
+  {
+   "path": "osiedle/js/view_mewy.js",
+   "size": 3679,
+   "sha256": "da28acc8d64e1f37484cca8fe5e613757fcae961c6cb1c352eb151e652cff83a"
+  },
+  {
+   "path": "osiedle/js/view_mgmodel.js",
+   "size": 16134,
+   "sha256": "99a048acd69831c0c46b3b2d18bd1f7d6ae6c6fc4a4b00ce6e6dadb2ce92732d"
+  },
+  {
+   "path": "osiedle/js/view_miejsce.js",
+   "size": 9828,
+   "sha256": "b7be4e0641e2ee23c51ee83b9fbc61e4de0ff9bec888e299e61ccf36afaf4728"
+  },
+  {
+   "path": "osiedle/js/view_minimap.js",
+   "size": 39447,
+   "sha256": "22a4eaca06112a974f82ed811671c714054f627e799b0f0e511ec01d44cb8376"
+  },
+  {
+   "path": "osiedle/js/view_mobcss.js",
+   "size": 9275,
+   "sha256": "2f5c0f9e8470b8ac2ff0c31a8eafd9a025076e991651d3040a5f6bf418866979"
+  },
+  {
+   "path": "osiedle/js/view_mobile.js",
+   "size": 18685,
+   "sha256": "4977aa8e8b6a71d8338b7e902131fd9943147e4bdec4ac44390af4f48ce334d5"
+  },
+  {
+   "path": "osiedle/js/view_mobscena.js",
+   "size": 5979,
+   "sha256": "6d50da5b5779d52a1534c64ecc0ed06926a36fe4f058475de442868fb4d9a2e7"
+  },
+  {
+   "path": "osiedle/js/view_mobui.js",
+   "size": 62565,
+   "sha256": "876c6e6e5a8eba63d1cc77a43fbb397f47045ca5dfe57994dd261e1861f7113e"
+  },
+  {
+   "path": "osiedle/js/view_mobzamk.js",
+   "size": 6499,
+   "sha256": "661de97e9e972cbf35b3f482a0d2f2b835fe2af456cf0c280aa6cf3fc4501e2e"
+  },
+  {
+   "path": "osiedle/js/view_mowa.js",
+   "size": 12918,
+   "sha256": "6815cd16e2df9ed9e68f464564c775d18fd9211f5b6ac054bf98c2d0d3ac5c57"
+  },
+  {
+   "path": "osiedle/js/view_msgs.js",
+   "size": 28822,
+   "sha256": "81b93ce0a8aac241904af68aee0273575bd8b6e56f387dabe6bff7235a41df28"
+  },
+  {
+   "path": "osiedle/js/view_msgtel.js",
+   "size": 16801,
+   "sha256": "6c8b729c75158910f2738c52eafd37c0ab6e4325794f3280d1b5533dbcc76df9"
+  },
+  {
+   "path": "osiedle/js/view_naczepa.js",
+   "size": 5833,
+   "sha256": "1f3fd940eb02130ae1e02352d4b8056cd668feab1c37a9d3594a28cd9f5f255e"
+  },
+  {
+   "path": "osiedle/js/view_naped.js",
+   "size": 827,
+   "sha256": "13569f7b62760dd2a40d21ded9938e9c3c34ef29629e265f76fb84fb250b290e"
+  },
+  {
+   "path": "osiedle/js/view_napisy.js",
+   "size": 6600,
+   "sha256": "1c371d8c559ad3bcbd43825001b9849cf694c31b8eb440f2f84c9d121b24e32d"
+  },
+  {
+   "path": "osiedle/js/view_nauka.js",
+   "size": 31628,
+   "sha256": "bb4cd711a34f1818d8d55ce3d404c6cc3468cea278849aaaea2ef9c0b4a50a8f"
+  },
+  {
+   "path": "osiedle/js/view_nowy.js",
+   "size": 4949,
+   "sha256": "e247d90cc1ac52bfc0fd33876feb3bdb89b3e2c65330eb3a119d32dd35dbee68"
+  },
+  {
+   "path": "osiedle/js/view_objdef.js",
+   "size": 5685,
+   "sha256": "5240335cf39e13ef841f5bdc00db2c81591699dbc137a9014c9238f196a9d22c"
+  },
+  {
+   "path": "osiedle/js/view_odrodzenie.js",
+   "size": 2486,
+   "sha256": "3c95e90e26d266f34672886847a6d2273baec324b5c5c4ddc4b8da02c3c20e55"
+  },
+  {
+   "path": "osiedle/js/view_odznaki.js",
+   "size": 4431,
+   "sha256": "e2941e1875448979a4140b9525a9bcff7a50dc85fc6103facad95206e187983e"
+  },
+  {
+   "path": "osiedle/js/view_oferta.js",
+   "size": 5562,
+   "sha256": "824ed5f9bd1380e60d1fa50bb5ad4d0bb0b61d883d68f728ec3f035e744a3ed0"
+  },
+  {
+   "path": "osiedle/js/view_oko.js",
+   "size": 31544,
+   "sha256": "08bb330f8a735254821a1fa4a80e532c9b8e323d65b720e2ff31b8777e21611f"
+  },
+  {
+   "path": "osiedle/js/view_oko_dotyk.js",
+   "size": 7721,
+   "sha256": "cc29f070efca2e78d09b0d0f86b084fa85a3adeb30654f96cf6d6d3533952ad9"
+  },
+  {
+   "path": "osiedle/js/view_olej.js",
+   "size": 2388,
+   "sha256": "228773e69f6cd205e73277298a9ac13dde412761210aa11ce69ac360976b779f"
+  },
+  {
+   "path": "osiedle/js/view_op.js",
+   "size": 4728,
+   "sha256": "4872d715b675e109a7d023562152e0208fa5d86cc1f116d2105b7fed5a299128"
+  },
+  {
+   "path": "osiedle/js/view_opony.js",
+   "size": 12928,
+   "sha256": "fc023a9029750498451326bdff636ded636dc95a959bd9b501743deba9d1650e"
+  },
+  {
+   "path": "osiedle/js/view_pad.js",
+   "size": 31171,
+   "sha256": "9241c2bc83954a7087154294bae435253a8d63b7a644dabcad0f9a24895cb4f1"
+  },
+  {
+   "path": "osiedle/js/view_padhint.js",
+   "size": 33353,
+   "sha256": "c0e0c5e4131637ce2d05c1763d971a306c50c12c805154ed74d02924f599661e"
+  },
+  {
+   "path": "osiedle/js/view_pasblok.js",
+   "size": 1080,
+   "sha256": "f5bc10f73a339fa151df2f9a6bfa5e35bc2309c37054dcd4efc0742ef7dea187"
+  },
+  {
+   "path": "osiedle/js/view_pasy.js",
+   "size": 1611,
+   "sha256": "1376475100348a63a13bea543083a13e7a0494fcfb916eef5101c5a796af5e49"
+  },
+  {
+   "path": "osiedle/js/view_perlin.js",
+   "size": 11311,
+   "sha256": "7c86a8a14a744fc6167b5e15a802e950663339e26aeb13a43da44e08c63abe8a"
+  },
+  {
+   "path": "osiedle/js/view_pix.js",
+   "size": 30936,
+   "sha256": "7dd2ba1f466554060d444f5296daa5b9bd277773a40c89f995c86833f0f13a91"
+  },
+  {
+   "path": "osiedle/js/view_pix_menu.js",
+   "size": 992,
+   "sha256": "d4b4f127b67bac71fb6db5c810d9b0833aac2d16b0a4c831bb09d96e8839b74e"
+  },
+  {
+   "path": "osiedle/js/view_pixgpu.js",
+   "size": 22595,
+   "sha256": "fc070432044ffba2986b003498a322a93ac37292f9864ff6d8ab5ced2795eaff"
+  },
+  {
+   "path": "osiedle/js/view_plakat.js",
+   "size": 7520,
+   "sha256": "0b4f69289cc888f672a8f234e97cf51294d38e43037cb0b34ae3f583f307eafb"
+  },
+  {
+   "path": "osiedle/js/view_pogoda.js",
+   "size": 32118,
+   "sha256": "0addbca7755ed8745e156fe4a1c3a0402ee4be9adb41b5fe4da88f21acf57ce2"
+  },
+  {
+   "path": "osiedle/js/view_pogoda_los.js",
+   "size": 545,
+   "sha256": "c54c3a7666eeaeb1e0163ce4077c163de03594dc8311fc9bd0b5e6cba6142d23"
+  },
+  {
+   "path": "osiedle/js/view_pojazdy.js",
+   "size": 36376,
+   "sha256": "2ff3b587155e09ca5fe8ec94ecd864790e2569539f16d1822f04f925845127ef"
+  },
+  {
+   "path": "osiedle/js/view_pojazdy2.js",
+   "size": 12163,
+   "sha256": "128b3e481215452bd43d345e9e3d377552256807a8a1a1f94640b2a7a06a2ae8"
+  },
+  {
+   "path": "osiedle/js/view_pojazdy_planszy.js",
+   "size": 3153,
+   "sha256": "d729e587bf7c66278d04ad14638c89424e7dc1c3ff4a89fbf9bd4fe2abdeeea8"
+  },
+  {
+   "path": "osiedle/js/view_poll.js",
+   "size": 6074,
+   "sha256": "882450c8b7e6a4193d32be741ff0d64de297c96c80a94c6b1e3a44a0797d8a44"
+  },
+  {
+   "path": "osiedle/js/view_probki.js",
+   "size": 14247,
+   "sha256": "b2841762d9b0065067bebba86f6e1afeb63f8ad448208cf6e3a3aef9328c7aad"
+  },
+  {
+   "path": "osiedle/js/view_probki_dane.js",
+   "size": 9010,
+   "sha256": "cd8af1f4306ed4322ad67b676004ece3637c8bc6ca0367ee3920250d58328cd5"
+  },
+  {
+   "path": "osiedle/js/view_prom.js",
+   "size": 3853,
+   "sha256": "dc384e92158c03152a6d311bfd31d4fd8d641d84b8e911c3c2ed8dd57fadd9a2"
+  },
+  {
+   "path": "osiedle/js/view_props.js",
+   "size": 7535,
+   "sha256": "84b2eec403bca7a404efdcc2d2a75f6a95d11a3135babd2272420ace9f8b4134"
+  },
+  {
+   "path": "osiedle/js/view_props2.js",
+   "size": 10711,
+   "sha256": "1ee1d816de9b87016339a19c2eb18520eb9f0c183b26641fa82f1075de8b9b32"
+  },
+  {
+   "path": "osiedle/js/view_protest.js",
+   "size": 4828,
+   "sha256": "7f444f2f9150934fbcd2ce6cbd0ae4f570816e86c966769a9fb5fded65c99ce0"
+  },
+  {
+   "path": "osiedle/js/view_przebiegi.js",
+   "size": 6521,
+   "sha256": "f8941ebe69e57c1a25f518511f41ec7069ff49b6c8041a89815814a5b17e4da1"
+  },
+  {
+   "path": "osiedle/js/view_przejscie.js",
+   "size": 8691,
+   "sha256": "2e993c2c61d736033c3f7757919a782562a39996daa642eb023d5326e4295550"
+  },
+  {
+   "path": "osiedle/js/view_ragdoll.js",
+   "size": 5778,
+   "sha256": "58a117ed8ceaed89746ee8cf25354c43dab3a01bafb86adf48add7dfeecee4c6"
+  },
+  {
+   "path": "osiedle/js/view_ragsim.js",
+   "size": 6848,
+   "sha256": "3bd21c4692581b95625b61ab2b6f28d22d0caf069f30d0d0934926951cb2078a"
+  },
+  {
+   "path": "osiedle/js/view_rail.js",
+   "size": 22272,
+   "sha256": "4851746d8b7ab64ff096b3c3d92b1988c8d497e18c2b2bb0a390bdd0de2a7583"
+  },
+  {
+   "path": "osiedle/js/view_railm.js",
+   "size": 5554,
+   "sha256": "b3f9549b6b18ff45d98b284b1b8df01c2d57b75815716a6a02f3dd426252313e"
+  },
+  {
+   "path": "osiedle/js/view_railsw.js",
+   "size": 6638,
+   "sha256": "c9c2a3b97401bf571508e8445fc84fbdde821bdb78825e5e0948378809e1b7ba"
+  },
+  {
+   "path": "osiedle/js/view_railtun.js",
+   "size": 7417,
+   "sha256": "5f026c1b8ff7307c6f938077f9c076c2709b894de93c9ab338c7857cdd3a263e"
+  },
+  {
+   "path": "osiedle/js/view_railx.js",
+   "size": 19942,
+   "sha256": "27a8cbb6e2704553ba2eb0495249e02e9e37d4f4cefb17b2d7ba86be9425809d"
+  },
+  {
+   "path": "osiedle/js/view_reag_duze.js",
+   "size": 13430,
+   "sha256": "85117039fa54cb2e3807f1956f6c06e6fd7349e21b537b306a35cabf86f86e64"
+  },
+  {
+   "path": "osiedle/js/view_reakcja.js",
+   "size": 18826,
+   "sha256": "2d8084380d67750774cad15cd0601d537ac8786b5dbaacbf38a8dd2a82eb936f"
+  },
+  {
+   "path": "osiedle/js/view_res.js",
+   "size": 6440,
+   "sha256": "9bde877fa268ad0a4480ee40a8631e9b185301330d36ab6ebf908c46bc97182a"
+  },
+  {
+   "path": "osiedle/js/view_ryby.js",
+   "size": 4761,
+   "sha256": "4b74dd4e2d0f2316d6e9316497f09dbc8d9f50392a403a66a335af80bacd1ab5"
+  },
+  {
+   "path": "osiedle/js/view_rywal.js",
+   "size": 5212,
+   "sha256": "021ab7ee869f1c3db294a6f51c8b069d70d61430e520ada5899e930ac18d4c67"
+  },
+  {
+   "path": "osiedle/js/view_scen5.js",
+   "size": 10945,
+   "sha256": "5833978272288b5717c1b2f014d074bd2aae324cfb4ea95df4db44c8bdb37211"
+  },
+  {
+   "path": "osiedle/js/view_scores.js",
+   "size": 6211,
+   "sha256": "20b5983b564d558b584f36317446e1bfc2053f9a456f502915e24ae69ff367b7"
+  },
+  {
+   "path": "osiedle/js/view_sewer.js",
+   "size": 10498,
+   "sha256": "a9af14ca1a491dca9ffa4c09532aebbec0cd5ff83cd1e7e998a104dd0efe9c4a"
+  },
+  {
+   "path": "osiedle/js/view_sky.js",
+   "size": 7612,
+   "sha256": "c51c088effb18e05841b3f7fd939682a5658f816526a1000769fc5ab682e777d"
+  },
+  {
+   "path": "osiedle/js/view_slady.js",
+   "size": 3861,
+   "sha256": "1056aff32cddfcd21a979a21a1c4de4fae2695127bab8aac819ffd4bc6fc7783"
+  },
+  {
+   "path": "osiedle/js/view_smierci.js",
+   "size": 10445,
+   "sha256": "fd61a4df50acd3412c85182600545313505358f4151cc9954d3e97e8a147602d"
+  },
+  {
+   "path": "osiedle/js/view_smiglowiec.js",
+   "size": 6265,
+   "sha256": "49007b74bba0535aaf0ebe5b6ad012dc47ef533514302a3b484e40b644a953bb"
+  },
+  {
+   "path": "osiedle/js/view_stroje.js",
+   "size": 8596,
+   "sha256": "a777dd67d1947485b9dd28e52ec579115b6228a2aa27d2a5330425888f3afbb3"
+  },
+  {
+   "path": "osiedle/js/view_style.js",
+   "size": 16290,
+   "sha256": "77c8535d123fbe86a66a7655568046ee3a614ab06acfb5dbacafc2000a12cca8"
+  },
+  {
+   "path": "osiedle/js/view_surfx.js",
+   "size": 13587,
+   "sha256": "1c9f5799da0320ef90404851b3305d9dd4b8067ffcb4909e2243586d400bf29c"
+  },
+  {
+   "path": "osiedle/js/view_susp.js",
+   "size": 9288,
+   "sha256": "d94885d13161b06a2dcbe3a422cec67df5de0c226b6eb9ece607b4356e57be01"
+  },
+  {
+   "path": "osiedle/js/view_swiadek.js",
+   "size": 3026,
+   "sha256": "4d702043df6dc79681262f1eaa4be84ff49ea3dff6b6cec0236c6a08f63aa128"
+  },
+  {
+   "path": "osiedle/js/view_szklo.js",
+   "size": 8796,
+   "sha256": "5c4f09bb7b33e2e73687aabc24880a59477270f7176203ac8aa3bf3778b73cd6"
+  },
+  {
+   "path": "osiedle/js/view_tank.js",
+   "size": 1245,
+   "sha256": "ba7104a9146008c4f6085cb75f415a9e88d3288d36e22b1ac57c2e19a370a540"
+  },
+  {
+   "path": "osiedle/js/view_tape.js",
+   "size": 4447,
+   "sha256": "2c117f39c672ab4652c9e5e1bda227cc4d6b79284f2389f01edbd680e5490681"
+  },
+  {
+   "path": "osiedle/js/view_textures.js",
+   "size": 16542,
+   "sha256": "e671a685c10e0711db1a11d0f4f00bd4c3a96863875aaeff2074a1cbd62a0127"
+  },
+  {
+   "path": "osiedle/js/view_title.js",
+   "size": 48574,
+   "sha256": "2436d54f8f49af84e5f2fd6e085737f835a8595dc1613ef97ef2cd2798fabf32"
+  },
+  {
+   "path": "osiedle/js/view_tryb.js",
+   "size": 25314,
+   "sha256": "3004d1c94b5b2d59ce5a309850408dfe89cdcd05faab730ab6475fdfee31067f"
+  },
+  {
+   "path": "osiedle/js/view_tryb_imprezy.js",
+   "size": 3680,
+   "sha256": "33ffcdd19d052ee21728085c0fc108c611e5bfd91650618b3cd70fd3ffdb5b06"
+  },
+  {
+   "path": "osiedle/js/view_trybglos.js",
+   "size": 2131,
+   "sha256": "82c701b5e67bd627e6698568c79ca190c0bbbad655bfd2e8deb4b247fcd3dc65"
+  },
+  {
+   "path": "osiedle/js/view_trybuna.js",
+   "size": 915,
+   "sha256": "b63611632daa8d10be4568fe2f114179de3a4288412090fec2a844d0ea629ef1"
+  },
+  {
+   "path": "osiedle/js/view_tufts.js",
+   "size": 8603,
+   "sha256": "97b503027f9aacc462f4bca75a243cc81958577d1f351e76659f50e939df6f7e"
+  },
+  {
+   "path": "osiedle/js/view_tunel.js",
+   "size": 4228,
+   "sha256": "4bd1ce29443554acaefbc2bd4d747d63bfd8682fd184e76da0be14e5850922ba"
+  },
+  {
+   "path": "osiedle/js/view_ufo.js",
+   "size": 3296,
+   "sha256": "1333e973c69d2331aac9d571921693c33cbb5c7a8b923336967822db6e6425eb"
+  },
+  {
+   "path": "osiedle/js/view_uklad.js",
+   "size": 7918,
+   "sha256": "64fc983edf32d194eb57a48cb010001b7dc734e75961591d3cff601982bf2b0c"
+  },
+  {
+   "path": "osiedle/js/view_venue.js",
+   "size": 5103,
+   "sha256": "4177e5530aec173da27d2fc5b86aa708d251b4ca3ee351c20c63b79be8fec3f9"
+  },
+  {
+   "path": "osiedle/js/view_warsztat.js",
+   "size": 7209,
+   "sha256": "c56f6ce0905eaddc2da8b17b400d5c4adb8f6ae3a86fc6722d0191694e8fd48e"
+  },
+  {
+   "path": "osiedle/js/view_water.js",
+   "size": 8505,
+   "sha256": "997bfb6d1792a6096c0bb5f5da7bab42e46c457649c100a537f6ca59217ece71"
+  },
+  {
+   "path": "osiedle/js/view_weather.js",
+   "size": 17411,
+   "sha256": "575ea78a5670a3856a0061891e81868cfdb8209a9b2f2ad6a217b976fe6ccac4"
+  },
+  {
+   "path": "osiedle/js/view_wicons.js",
+   "size": 6797,
+   "sha256": "e6e0db3e9ac1ede932fa96b79d66f22a4cb8d18fdacff5b0efc89fa0b0b2a36c"
+  },
+  {
+   "path": "osiedle/js/view_wies.js",
+   "size": 18976,
+   "sha256": "159e79730bddd378f828659d05dc7027bfc16a51f2685e2d818c50228ec8c1cf"
+  },
+  {
+   "path": "osiedle/js/view_wpoly.js",
+   "size": 20149,
+   "sha256": "812464b9f2e54542693503eb371557d704d389ddcce375795f96b22734a3c4fc"
+  },
+  {
+   "path": "osiedle/js/view_wychyl.js",
+   "size": 2137,
+   "sha256": "593fe9e2272923ff95213f55ca50faea158c82cfe32316c89c8c3bf2debb0e2e"
+  },
+  {
+   "path": "osiedle/js/view_wyjscie.js",
+   "size": 5419,
+   "sha256": "6845bf80e452bce0947306c47adf0d6e153504d7b9bd0a7eeda44b616e739d68"
+  },
+  {
+   "path": "osiedle/js/view_z514.js",
+   "size": 10406,
+   "sha256": "75e93cfdf276f477ee5abd00c68240b8bb520ecc40b60735f3a0542ca91f678a"
+  },
+  {
+   "path": "osiedle/js/view_zap.js",
+   "size": 5630,
+   "sha256": "46bfb37ccfc0b2b40dd6e97e558e39cd0f3d8655bfac8862ba6e03edf0709a0e"
+  },
+  {
+   "path": "osiedle/js/view_zawody.js",
+   "size": 6993,
+   "sha256": "daeb6351332b89607c30a7f77fe166d369d5546cdc4cd6c0e49dd7c92700c755"
+  },
+  {
+   "path": "osiedle/js/view_zjezdzalnia.js",
+   "size": 5879,
+   "sha256": "733946f58d93b06d6351583c90b752a2edf174a401e210083670033d1554e639"
+  },
+  {
+   "path": "osiedle/js/view_zoomout.js",
+   "size": 6822,
+   "sha256": "284478cfa3524a537f759cc69b78837989722ce93ff6b50523fc013c7d771be4"
+  },
+  {
+   "path": "osiedle/js/view_zport.js",
+   "size": 7161,
+   "sha256": "16f768248c59d3d53e7d04322d62c91380e906fb5edcabacbcf4366ed46c4096"
+  },
+  {
+   "path": "osiedle/js/view_zycie.js",
+   "size": 4400,
+   "sha256": "18f85bc3bb9a4e6f865bcbdd3d959821f2def6e30e6c1e51a4680cc6980edf54"
+  },
+  {
+   "path": "osiedle/js/warsztat.js",
+   "size": 11909,
+   "sha256": "0cac1581e90562cb3bfe2bac1d2188484d2b63f00ce0dfa00d63f36ba45ca270"
+  },
+  {
+   "path": "osiedle/js/water_city.js",
+   "size": 22897,
+   "sha256": "d9eee9b8b288368e6d2547567c611e90abb670dfbd1ed00b97389a959238e69a"
+  },
+  {
+   "path": "osiedle/js/water_poly.js",
+   "size": 24659,
+   "sha256": "3f2502ed76cb529147d5084d82b45a4179d3923a00a81aee227b90494eabb6cd"
+  },
+  {
+   "path": "osiedle/js/water_veh.js",
+   "size": 2233,
+   "sha256": "ae00ec7cbda7fb692d7392aa628cc212ef42a6a9d46cce371c923a588cdc9136"
+  },
+  {
+   "path": "osiedle/js/weapons.js",
+   "size": 28038,
+   "sha256": "ee403df1a1df1141e61ad3e6ff7700a0b3ea7129aa0a29ff2489d002ecca821c"
+  },
+  {
+   "path": "osiedle/js/werdykty.js",
+   "size": 7351,
+   "sha256": "5cba73f1540e6c9538f7dc2dba6a4e2d964c31cd77635654cfd450944e83a9ee"
+  },
+  {
+   "path": "osiedle/js/wheels.js",
+   "size": 14573,
+   "sha256": "299dcbc13378b6b8e2e739c0187dae19bf5ba0cd117ec16152b13f52f467a85c"
+  },
+  {
+   "path": "osiedle/js/wies.js",
+   "size": 29702,
+   "sha256": "75053ea202222dd12e813e76d1183c2c29df957411445a34754d1b03ff64c635"
+  },
+  {
+   "path": "osiedle/js/witness.js",
+   "size": 7623,
+   "sha256": "377b697ab7378ef0dff11af86cdc85123acb3fffce2479d76af9ff241fc2eb2c"
+  },
+  {
+   "path": "osiedle/js/world.js",
+   "size": 30271,
+   "sha256": "e0e00bc70668979ea99b5c73b24134b52c004b8e39aee1568000ddcea50f8a5f"
+  },
+  {
+   "path": "osiedle/js/world_city.js",
+   "size": 69110,
+   "sha256": "008ef28455c6858e9064e660829850a74f45f496f12f5fd65d4b9572a1aba300"
+  },
+  {
+   "path": "osiedle/js/wrak_brama.js",
+   "size": 1753,
+   "sha256": "092279738b0778228d4bddc4494bbbbe30e24a9486a22047c35a6a141ff4f6d1"
+  },
+  {
+   "path": "osiedle/js/wychyl.js",
+   "size": 4113,
+   "sha256": "e0d348d54476d9b3c6f0c9d713a14ce5dd1d13953b61d2cc498591747ac74b07"
+  },
+  {
+   "path": "osiedle/js/wyscig_sw.js",
+   "size": 13041,
+   "sha256": "1b7f5d22b48bc97a4c964c27cf2f1a0775c1b0385ece2b6be6a47c8f493a0417"
+  },
+  {
+   "path": "osiedle/js/zadyma.js",
+   "size": 10228,
+   "sha256": "05b14a8ecf3d5b8c6d35087a2e6e83f3bd2e312d277f26e2430a8ad95959bc4d"
+  },
+  {
+   "path": "osiedle/js/zamet.js",
+   "size": 8169,
+   "sha256": "636acf0cf36e3aad95d79065656eecf9acf7f7ac57c1c4714b4e2f3ebc542bdb"
+  },
+  {
+   "path": "osiedle/js/zaplecze.js",
+   "size": 10273,
+   "sha256": "f01e7c28b995e79e31c41dab5faa5625020201d8df5fdea9408ddc6c51c7b29e"
+  },
+  {
+   "path": "osiedle/js/zawody.js",
+   "size": 36526,
+   "sha256": "fe694606dc9ef35fd0d7cd99ddf00661f4ee2b5aeff1b846f0ddb650ec5ab5ef"
+  },
+  {
+   "path": "osiedle/js/zawody_mpo.js",
+   "size": 18029,
+   "sha256": "5b6c4ab59a1e87ea535f2747d17b80c16aff046bf16cc7c2784b5c4099baad0a"
+  },
+  {
+   "path": "osiedle/js/zawody_poscig.js",
+   "size": 16686,
+   "sha256": "c1ad35a6e3bf42e5211ef01a73c26857b97e6abc473715e0816fc655449ced91"
+  },
+  {
+   "path": "osiedle/js/zemsta.js",
+   "size": 7714,
+   "sha256": "d1b56b859be9ed61eb03860e2b1869de8db867ae1a23ebd9363a12e5484d338a"
+  },
+  {
+   "path": "osiedle/js/zgniot.js",
+   "size": 5735,
+   "sha256": "64824ffa90c6bff380973a15376e213dde440e4eb4105caac35085cbd604b1a5"
+  },
+  {
+   "path": "osiedle/js/zjezdzalnia.js",
+   "size": 12190,
+   "sha256": "a6ff5375e39868b42b9d110e515cb389c44977c1c5e48260a3dc52a582dc6302"
+  },
+  {
+   "path": "osiedle/js/zycie.js",
+   "size": 28560,
+   "sha256": "135c458abea5ab50c6b801a3080e4371cd4957c8fc94115699896dbeee6650bf"
+  },
+  {
+   "path": "osiedle/sceny.html",
+   "size": 597898,
+   "sha256": "29e963a603cc1b001998b050c089d092f193a7ad29a1c57e312da10f32a0a631"
+  },
+  {
+   "path": "osiedle/vendor/espeak-ng/COPYING",
+   "size": 35147,
+   "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+   "path": "osiedle/vendor/espeak-ng/SOURCE.md",
+   "size": 3855,
+   "sha256": "90e1d14fcce8a8eac4e80b41e1ced7b8b87728524c498cd4b5d5a0ceb12858ff"
+  },
+  {
+   "path": "osiedle/vendor/espeak-ng/espeak-ng.data",
+   "size": 735678,
+   "sha256": "c118fd4df8fc0ecb0e1563f83e858c6454463a795774d2ffe97b843c80aecf2c"
+  },
+  {
+   "path": "osiedle/vendor/espeak-ng/espeak-ng.js",
+   "size": 805972,
+   "sha256": "7c278a6187276dadcef843c08e7ea569b93e21e3458cb41524e79969cd505668"
+  },
+  {
+   "path": "osiedle/vendor/espeak-ng/trim.mjs",
+   "size": 3739,
+   "sha256": "3263b1b42923e0b98d49856081a2f6f989c6902b35f9317c004e7a7b3b4f9528"
+  }
+ ]
+}
